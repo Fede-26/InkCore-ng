@@ -3,6 +3,17 @@
 #include <helpers/ArduinoHelpers.h>
 #include <helpers/sensors/MicroNMEALocationProvider.h>
 
+// InkCore
+// ---------------------------
+#include "UI.h"
+
+#include "Applets/Examples/BasicExample/BasicExampleApplet.h"
+#include "Applets/Examples/TimerExample/TimerExample.h"
+
+#include "Inputs/TwoButton.h"
+#include "EInk/GDEY0154D67.h"
+
+
 ThinkNodeM1Board board;
 
 RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY, SPI);
@@ -151,3 +162,80 @@ bool ThinkNodeM1SensorManager::setSettingValue(const char* name, const char* val
   return false;  // not supported
 }
 
+void inkcore_init() {
+  using namespace InkCore;
+
+  // SPI
+  // -----------------------------
+  // For NRF52 platforms, SPI pins are defined in variant.h
+  SPI1.begin();
+
+  // E-Ink Driver
+  // -----------------------------
+  Drivers::EInk *driver = new Drivers::GDEY0154D67;
+  driver->begin(&SPI1, DISP_DC, DISP_CS, DISP_BUSY, DISP_RST);
+
+  // UI
+  // ----------------------------
+  UI *ui = UI::getInstance();
+
+  // Set the E-Ink driver
+  ui->setDriver(driver);
+
+  // Set how many FAST updates per FULL update
+  // Set how unhealthy additional FAST updates beyond this number are
+  ui->setDisplayResilience(10, 1.5);
+
+  // Select fonts
+  Applet::fontLarge = u8g2_font_courR12_tf;
+  Applet::fontMedium = u8g2_font_courR10_tf;
+  Applet::fontSmall = u8g2_font_courR08_tf;
+
+  // Customize default settings
+  ui->persistence->settings.userTiles.count = 2;
+  ui->persistence->settings.userTiles.maxCount = 2;              // Two applets side-by-side
+  ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device definitely has a battery
+
+  // Todo: frontlight
+
+  // Todo: applets
+  ui->addApplet("Basic", new InkCore::BasicExampleApplet, true, false, 0);
+  ui->addApplet("Timer", new InkCore::TimerExampleApplet, true, false, 1);
+
+  // Start running the InkCore UI
+  ui->begin();
+
+  // Buttons
+  // --------------------------
+
+  Inputs::TwoButton *buttons = Inputs::TwoButton::getInstance(); // Shared NicheGraphics component
+
+  // Elecrow diagram: https://www.elecrow.com/download/product/CIL12901M/ThinkNode-M1_User_Manual.pdf
+
+  // #0: Main User Button
+  // Labeled "Page Turn Button" by manual
+  buttons->setWiring(0, PIN_BUTTON1);
+  buttons->setTiming(0, 50, 500); // Todo: confirm 50ms is adequate debounce
+  buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
+  buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
+
+  /*
+  // #1: Aux Button
+  // Labeled "Function Button" by manual
+  // Todo: additional features
+  buttons->setWiring(1, PIN_BUTTON2);
+  buttons->setTiming(1, 50, 500); // 500ms before latch
+  buttons->setHandlerDown(1, [backlight]() { backlight->peek(); });
+  buttons->setHandlerLongPress(1, [backlight]() {
+      backlight->latch();
+      playBoop();
+  });
+  buttons->setHandlerShortPress(1, [backlight]() {
+      backlight->off();
+      playChirp();
+  });
+  */
+
+  // Begin handling button events
+  buttons->start();
+}

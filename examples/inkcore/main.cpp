@@ -1,6 +1,7 @@
 #include <Arduino.h>   // needed for PlatformIO
 #include <Mesh.h>
 #include "MyMesh.h"
+#include "Concurrency/OSThread.h"
 
 // Believe it or not, this std C function is busted on some platforms!
 static uint32_t _atoi(const char* sp) {
@@ -98,6 +99,13 @@ void halt() {
 void setup() {
   Serial.begin(115200);
 
+  #ifdef MESH_DEBUG
+  // Wait 4 seconds for serial to connect
+  delay(4000);
+  MESH_DEBUG_PRINTLN("InkCore Starting");
+  delay(4000);
+  #endif
+
   board.begin();
 
   if (!radio_init()) { halt(); }
@@ -175,10 +183,13 @@ void setup() {
 #if ENV_INCLUDE_GPS == 1
   the_mesh.applyGpsPrefs();
 #endif
+
+  inkcore_init();
 }
 
 void loop() {
   the_mesh.loop();
   sensors.loop();
+  InkCore::OSThread::loop(); // Pseudo-threading layer
   rtc_clock.tick();
 }

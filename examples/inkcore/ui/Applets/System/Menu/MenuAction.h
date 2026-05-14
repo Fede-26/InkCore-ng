@@ -1,0 +1,33 @@
+/*
+
+Set of end-point actions for the Menu Applet
+
+Added as menu entries in MenuApplet::showPage
+Behaviors assigned in MenuApplet::execute
+
+*/
+
+#pragma once
+
+namespace InkCore
+{
+
+enum MenuAction {
+    NO_ACTION,
+    SHUTDOWN,
+    NEXT_TILE,
+    TOGGLE_BACKLIGHT,
+    TOGGLE_GPS,
+    ENABLE_BLUETOOTH,
+    TOGGLE_APPLET,
+    TOGGLE_AUTOSHOW_APPLET,
+    ROTATE,
+    LAYOUT,
+    TOGGLE_BATTERY_ICON,
+    // TOGGLE_NOTIFICATIONS, -- Mothballed --
+    TOGGLE_INVERT_COLOR,
+    TOGGLE_12H_CLOCK,
+    SET_TIMEZONE,
+};
+
+} // namespace InkCore

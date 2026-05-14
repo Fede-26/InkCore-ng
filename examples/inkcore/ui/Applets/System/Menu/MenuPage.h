@@ -1,0 +1,24 @@
+/*
+
+Sub-menu for InkCore::MenuApplet
+Structure of the menu is defined in showPage()
+
+*/
+
+#pragma once
+
+#include <Arduino.h>
+
+namespace InkCore
+{
+
+// Sub-menu for MenuApplet
+enum MenuPage : uint8_t {
+    ROOT, // Initial menu page
+    OPTIONS,
+    APPLETS,
+    AUTOSHOW,
+    EXIT, // Dismiss the menu applet
+};
+
+} // namespace InkCore
