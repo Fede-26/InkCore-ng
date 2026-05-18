@@ -287,13 +287,13 @@ void InkCore::Applet::printAt(int16_t x, int16_t y, const char *text, Horizontal
 
     switch (va) {
     case TOP:
-        cursorY = y + getFontOffsetY() + getLineHeight();
+        cursorY = y + getFontAscent();
         break;
     case MIDDLE:
-        cursorY = y + getFontOffsetY() + (getLineHeight() / 2);
+        cursorY = y + getFontDescent() + (getLineHeight() / 2);
         break;
     case BOTTOM:
-        cursorY = y + getLineHeight();
+        cursorY = y + getFontDescent();
         break;
     }
 
@@ -349,6 +349,11 @@ bool InkCore::Applet::isPrintable(const std::string &text)
 
     // No unprintable characters found
     return true;
+}
+
+uint16_t InkCore::Applet::getLineHeight()
+{
+    return getFontAscent() - getFontDescent();
 }
 
 // Gets rendered width of a string

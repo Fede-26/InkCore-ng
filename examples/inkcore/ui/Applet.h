@@ -106,6 +106,7 @@ class Applet : public U8G2GFX
 
     // Text
 
+    uint16_t getLineHeight();
     uint16_t getTextWidth(const std::string &text);
     uint16_t getTextWidth(const char *text);
     uint32_t getWrappedTextHeight(int16_t left, uint16_t width, const std::string &text); // Result of printWrapped
