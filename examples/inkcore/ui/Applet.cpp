@@ -768,12 +768,16 @@ void InkCore::Applet::drawHeader(const std::string &text)
 // Applets use this value to avoid drawing overtop the header
 uint16_t InkCore::Applet::getHeaderHeight()
 {
-    // setFont(fontSmall);
+    const uint8_t *fontBefore = font;
+    setFont(fontMedium);
 
     // Y position for divider
     // - between header text and messages
     constexpr int16_t padDivH = 2;
-    const int16_t headerDivY = padDivH + 10 + padDivH - 1;
+    const int16_t headerDivY = padDivH + getLineHeight() + padDivH - 1;
+
+    // Restore the font
+    setFont(fontBefore);
 
     return headerDivY + 1; // "Plus one": height is always one more than Y position
 }

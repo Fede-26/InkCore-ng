@@ -391,16 +391,15 @@ void InkCore::WindowManager::placeSystemTiles()
         // BatteryIcon
         // - margin is outside tile: for positioning
         // - padding is inside tile: area around battery which will be overfilled with white
+        SystemApplet *batteryIconApplet = ui->getSystemApplet("BatteryIcon");
         constexpr uint16_t tileMarginY = 2;
-        const uint16_t batteryHeight = Applet::getHeaderHeight() - (2 * tileMarginY);
+        const uint16_t batteryHeight = batteryIconApplet->getHeaderHeight() - (2 * tileMarginY);
         const uint16_t batteryWidth = batteryHeight * 1.8; // (Aesthetic choice)
 
-        ui->getSystemApplet("BatteryIcon")
-            ->getTile()
-            ->setRegion(ui->width() - batteryWidth - BatteryIconApplet::hatchW, // x
-                        tileMarginY - BatteryIconApplet::paddingY,              // y
-                        batteryWidth + BatteryIconApplet::hatchW,               // width
-                        batteryHeight + (2 * BatteryIconApplet::paddingY));     // height
+        batteryIconApplet->getTile()->setRegion(ui->width() - batteryWidth - BatteryIconApplet::hatchW, // x
+                                                tileMarginY - BatteryIconApplet::paddingY,              // y
+                                                batteryWidth + BatteryIconApplet::hatchW,               // width
+                                                batteryHeight + (2 * BatteryIconApplet::paddingY));     // height
     }
 
     // Note: the tiles of placeholder and menu applets are manipulated specially

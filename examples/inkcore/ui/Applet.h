@@ -87,7 +87,7 @@ class Applet : public U8G2GFX
     /* -- Notification are mothballed --
     // virtual bool approveNotification(Notification &n); // Allow an applet to veto a notification
     */
-    static uint16_t getHeaderHeight(); // How tall the "standard" applet header is
+    uint16_t getHeaderHeight(); // How tall the "standard" applet header is
 
     static const uint8_t *fontSmall, *fontMedium, *fontLarge; // The general purpose fonts, used by all applets
 
