@@ -391,6 +391,8 @@ void InkCore::MenuApplet::onRender()
     if (items.size() == 0)
         MESH_DEBUG_PRINTLN("ERROR: Empty Menu");
 
+    setFont(fontMedium);
+
     // Dimensions for the slots where we will draw menuItems
     const float padding = 0.05;
     const uint16_t itemH = getLineHeight() * 2;
@@ -599,7 +601,7 @@ void InkCore::MenuApplet::drawSystemInfoPanel(int16_t left, int16_t top, uint16_
     // ====================
     std::string clockString = getTimeString();
     if (clockString.length() > 0) {
-        setFont(fontMedium);
+        setFont(fontLarge);
         printAt(width / 2, top, clockString, CENTER, TOP);
 
         height += getLineHeight();
@@ -609,7 +611,7 @@ void InkCore::MenuApplet::drawSystemInfoPanel(int16_t left, int16_t top, uint16_
     // Stats
     // ===================
 
-    setFont(fontSmall);
+    setFont(fontMedium);
 
     // Position of the label row for the system info
     const int16_t labelT = top + height;

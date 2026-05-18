@@ -746,6 +746,8 @@ bool InkCore::Applet::approveNotification(InkCore::Notification &n)
 */
 void InkCore::Applet::drawHeader(const std::string &text)
 {
+    setFont(fontMedium);
+
     // Y position for divider
     // - between header text and messages
     constexpr int16_t padDivH = 2;

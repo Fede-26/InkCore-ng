@@ -187,9 +187,9 @@ void inkcore_init() {
   ui->setDisplayResilience(10, 1.5);
 
   // Select fonts
-  Applet::fontLarge = u8g2_font_courR12_tf;
-  Applet::fontMedium = u8g2_font_courR10_tf;
-  Applet::fontSmall = u8g2_font_courR08_tf;
+  Applet::fontLarge = u8g2_font_helvR18_te;
+  Applet::fontMedium = u8g2_font_helvR10_te;
+  Applet::fontSmall = u8g2_font_helvR08_te;
 
   // Customize default settings
   ui->persistence->settings.userTiles.count = 2;
