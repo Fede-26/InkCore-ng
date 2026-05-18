@@ -1,6 +1,7 @@
 #include "./Events.h"
 
 #include "./Applet.h"
+#include "./NearbyRepeaters.h"
 #include "./SystemApplet.h"
 
 #include "MyMesh.h"
@@ -57,6 +58,11 @@ void InkCore::Events::onButtonLong()
         handler->onButtonLongPress();
     else
         ui->openMenu();
+}
+
+void InkCore::Events::onPacket(mesh::Packet *packet)
+{
+    // Todo
 }
 
 void InkCore::Events::onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)

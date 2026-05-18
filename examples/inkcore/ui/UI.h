@@ -28,6 +28,7 @@ enum Color : uint8_t {
 
 class Applet;
 class Events;
+class NearbyRepeaters;
 class Persistence;
 class Renderer;
 class SystemApplet;
@@ -70,6 +71,7 @@ class UI
 
     // Handle mesh events
 
+    void handlePacket(mesh::Packet *packet);
     void handleMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text);
 
     // Trigger UI changes
@@ -103,7 +105,7 @@ class UI
     uint16_t width();                    // From E-Ink driver
     uint16_t height();                   // From E-Ink driver
     std::vector<Tile *> getEmptyTiles(); // From WindowManager
-    uint8_t userRotation();              // From WindowManager
+    uint32_t getNearbyRepeaterCount();
 
     // Applets
 
@@ -120,9 +122,10 @@ class UI
   private:
     UI() {} // Constructor made private to force use of UI::getInstance
 
-    Events *events = nullptr;               // Handle non-specific firmware events
-    Renderer *renderer = nullptr;           // Co-ordinate display updates
-    WindowManager *windowManager = nullptr; // Multiplexing of applets
+    Events *events = nullptr;                   // Handle non-specific firmware events
+    NearbyRepeaters *nearbyRepeaters = nullptr; // Track number of direct repeaters
+    Renderer *renderer = nullptr;               // Co-ordinate display updates
+    WindowManager *windowManager = nullptr;     // Multiplexing of applets
 };
 
 } // namespace InkCore

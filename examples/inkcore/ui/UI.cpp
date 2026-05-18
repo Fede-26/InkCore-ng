@@ -2,6 +2,7 @@
 
 #include "./Applet.h"
 #include "./Events.h"
+#include "./NearbyRepeaters.h"
 #include "./Persistence.h"
 #include "./Renderer.h"
 #include "./SystemApplet.h"
@@ -22,6 +23,7 @@ InkCore::UI *InkCore::UI::getInstance()
         instance->windowManager = new WindowManager;
         instance->renderer = new Renderer;
         instance->events = new Events;
+        instance->nearbyRepeaters = new NearbyRepeaters;
     }
 
     return instance;
@@ -138,6 +140,12 @@ void InkCore::UI::joystickRelativeLeft()
 void InkCore::UI::joystickRelativeRight()
 {
     events->onJoystick(Events::JoystickInput::RIGHT, true);
+}
+
+void InkCore::UI::handlePacket(mesh::Packet *packet)
+{
+    nearbyRepeaters->onPacket(packet);
+    events->onPacket(packet); // Offer to applets
 }
 
 // Call this to pass a newly received Meshcore message to the UI
@@ -275,6 +283,11 @@ uint16_t InkCore::UI::height()
 std::vector<InkCore::Tile *> InkCore::UI::getEmptyTiles()
 {
     return windowManager->getEmptyTiles();
+}
+
+uint32_t InkCore::UI::getNearbyRepeaterCount()
+{
+    return nearbyRepeaters->getCount();
 }
 
 // Get a system applet by its name

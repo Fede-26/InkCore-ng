@@ -3,6 +3,8 @@
 #include <Arduino.h> // needed for PlatformIO
 #include <Mesh.h>
 
+#include <UI.h>
+
 #define CMD_APP_START                 1
 #define CMD_SEND_TXT_MSG              2
 #define CMD_SEND_CHANNEL_TXT_MSG      3
@@ -460,6 +462,9 @@ void MyMesh::queueMessage(const ContactInfo &from, uint8_t txt_type, mesh::Packe
 bool MyMesh::filterRecvFloodPacket(mesh::Packet* packet) {
   // REVISIT: try to determine which Region (from transport_codes[1]) that Sender is indicating for replies/responses
   //    if unknown, fallback to finding Region from transport_codes[0], the 'scope' used by Sender
+
+  InkCore::UI::getInstance()->handlePacket(packet);
+
   return false;
 }
 

@@ -626,7 +626,7 @@ void InkCore::MenuApplet::drawSystemInfoPanel(int16_t left, int16_t top, uint16_
     // Create a variable number of columns
     // Either 3 or 4, depending on whether we have GPS
     // Todo
-    constexpr uint8_t N_COL = 3;
+    constexpr uint8_t N_COL = 2;
     int16_t colL[N_COL];
     int16_t colC[N_COL];
     int16_t colR[N_COL];
@@ -638,32 +638,20 @@ void InkCore::MenuApplet::drawSystemInfoPanel(int16_t left, int16_t top, uint16_
 
     // Info blocks, left to right
 
-    // Todo - Voltage
+    // Voltage
     float voltage = board.getBattMilliVolts() / 1000.0;
-    char voltageStr[6]; // "XX.XV"
-    // sprintf(voltageStr, "%.2fV", voltage);
+    char voltageStr[6]; // "XX.XXV"
+    sprintf(voltageStr, "%.2fV", voltage);
     printAt(colC[0], labelT, "Bat", CENTER, TOP);
-    printAt(colC[0], valT, "0.0V", CENTER, TOP);
+    printAt(colC[0], valT, voltageStr, CENTER, TOP);
 
     // Divider
     for (int16_t y = valT; y <= divY; y += 3)
         drawPixel(colR[0], y, BLACK);
 
-    // Todo - Channel Util
-    char chUtilStr[4]; // "XX%"
-    sprintf(chUtilStr, "%2.f%%", /*airTime->channelUtilizationPercent()*/ 0);
-    printAt(colC[1], labelT, "Ch", CENTER, TOP);
-    printAt(colC[1], valT, chUtilStr, CENTER, TOP);
-
-    // Divider
-    for (int16_t y = valT; y <= divY; y += 3)
-        drawPixel(colR[1], y, BLACK);
-
-    // Todo - Duty Cycle (AirTimeTx)
-    char dutyUtilStr[4]; // "XX%"
-    sprintf(dutyUtilStr, "%2.f%%", /*airTime->utilizationTXPercent()*/ 0);
-    printAt(colC[2], labelT, "Duty", CENTER, TOP);
-    printAt(colC[2], valT, dutyUtilStr, CENTER, TOP);
+    // Nearby Repeaters
+    printAt(colC[1], labelT, "Near", CENTER, TOP);
+    printAt(colC[1], valT, to_string(ui->getNearbyRepeaterCount()), CENTER, TOP);
 
     /*
     // Divider
