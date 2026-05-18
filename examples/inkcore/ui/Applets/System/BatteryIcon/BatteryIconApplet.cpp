@@ -1,5 +1,7 @@
 #include "./BatteryIconApplet.h"
 
+#include "MyMesh.h"
+
 #include <assert.h>
 
 InkCore::BatteryIconApplet::BatteryIconApplet() : OSThread("BatteryIcon")

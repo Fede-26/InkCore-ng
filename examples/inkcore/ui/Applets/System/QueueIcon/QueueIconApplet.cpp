@@ -1,0 +1,55 @@
+#include "./QueueIconApplet.h"
+
+InkCore::QueueIconApplet::QueueIconApplet() : OSThread("QueueIcon")
+{
+    // Timer disabled by default
+    OSThread::disable();
+}
+
+void InkCore::QueueIconApplet::onOfflineQueueChange(uint32_t queueLength)
+{
+    this->queueLength = queueLength;
+
+    // If need to show
+    if (queueLength > 0 && !isForeground()) {
+        // Schedule to come to foreground shortly
+        // App doesn't *immediately* grab new messages
+        // This prevents the icon briefly blinking every time we receive.
+        OSThread::setIntervalFromNow(10 * 1000UL);
+        OSThread::enabled = true;
+    }
+
+    // If need to hide
+    else if (queueLength == 0 && isForeground()) {
+        sendToBackground();
+        ui->forceUpdate(); // Force update because renderer will ignore our request once we are background
+    }
+}
+
+int32_t InkCore::QueueIconApplet::runOnce()
+{
+    // Check if we still need to show the icon
+    // Phone may have grabbed the message and cleared the offline queue by now
+    if (queueLength > 0 && !isForeground()) {
+        bringToForeground();
+        requestUpdate();
+    }
+
+    return OSThread::disable();
+}
+
+void InkCore::QueueIconApplet::onRender()
+{
+    fillScreen(WHITE);
+
+    drawRect(paddingX,                // Left
+             paddingY,                // Top
+             X(1.0) - (2 * paddingX), // Width
+             Y(1.0) - (2 * paddingY), // Height
+             BLACK);
+
+    drawTriangle(paddingX, paddingY,                // Point 0
+                 X(0.5), Y(0.5),                    // Point 1
+                 X(1.0) - (2 * paddingX), paddingY, // Point 2
+                 BLACK);
+}

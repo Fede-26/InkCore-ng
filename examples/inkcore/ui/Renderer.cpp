@@ -358,6 +358,7 @@ void InkCore::Renderer::renderSystemApplets()
 {
     SystemApplet *battery = ui->getSystemApplet("BatteryIcon");
     SystemApplet *menu = ui->getSystemApplet("Menu");
+    SystemApplet *queue = ui->getSystemApplet("QueueIcon");
     /* -- Notifications are mothballed --
     SystemApplet *notifications = ui->getSystemApplet("Notification");
     */
@@ -375,7 +376,7 @@ void InkCore::Renderer::renderSystemApplets()
 
         // Don't draw the battery or notifications overtop the menu
         // Todo: smarter way to handle this
-        if (menu->isForeground() && (sa == battery /*|| sa == notifications*/))
+        if (menu->isForeground() && (sa == battery || sa == queue /*|| sa == notifications*/))
             continue;
 
         assert(sa->getTile());

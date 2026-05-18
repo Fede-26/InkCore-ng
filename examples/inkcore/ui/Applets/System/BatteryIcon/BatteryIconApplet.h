@@ -1,13 +1,12 @@
 /*
 
-This applet floats top-left, giving a graphical representation of battery remaining
+This applet floats top-right, giving a graphical representation of battery remaining
 It should be optional, enabled by the on-screen menu
 
 */
 
 #pragma once
 
-#include "MyMesh.h"
 #include "SystemApplet.h"
 
 namespace InkCore

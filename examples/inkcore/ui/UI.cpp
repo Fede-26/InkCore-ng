@@ -154,6 +154,11 @@ void InkCore::UI::handleMessage(const ContactInfo &from, mesh::Packet *pkt, uint
     events->onContactMessage(from, pkt, sender_timestamp, text);
 }
 
+void InkCore::UI::handleOfflineQueueChange(uint32_t queueLength)
+{
+    events->onOfflineQueueChange(queueLength);
+}
+
 // Cycle the next user applet to the foreground
 // Only activated applets are cycled
 // If user has a multi-applet layout, the applets will cycle on the "focused tile"

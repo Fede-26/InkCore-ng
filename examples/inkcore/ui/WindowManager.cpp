@@ -6,6 +6,7 @@
 #include "./Applets/System/Logo/LogoApplet.h"
 #include "./Applets/System/Menu/MenuApplet.h"
 #include "./Applets/System/Placeholder/PlaceholderApplet.h"
+#include "./Applets/System/QueueIcon/QueueIconApplet.h"
 
 #include <assert.h>
 
@@ -185,6 +186,9 @@ void InkCore::WindowManager::toggleBatteryIcon()
     else
         batteryIcon->sendToBackground();
 
+    // Move QueueIconApplet's tile over
+    changeLayout();
+
     // Force-render
     // - redraw all applets
     ui->forceUpdate(EInk::UpdateTypes::FAST);
@@ -356,9 +360,10 @@ void InkCore::WindowManager::createSystemApplets()
 
     addSystemApplet("Menu", new MenuApplet, nullptr);
 
-    // Battery and notifications *behind* the menu
+    // Battery, queue, notifications *behind* the menu
     /* addSystemApplet("Notification", new NotificationApplet, new Tile); - Mothballed */
     addSystemApplet("BatteryIcon", new BatteryIconApplet, new Tile);
+    addSystemApplet("QueueIcon", new QueueIconApplet, new Tile);
 
     // Special handling only, via Rendering::renderPlaceholders
     addSystemApplet("Placeholder", new PlaceholderApplet, nullptr);
@@ -387,20 +392,49 @@ void InkCore::WindowManager::placeSystemTiles()
     ui->getSystemApplet("Notification")->getTile()->setRegion(0, 0, ui->width(), 20);
     */
 
-    {
-        // BatteryIcon
-        // - margin is outside tile: for positioning
-        // - padding is inside tile: area around battery which will be overfilled with white
-        SystemApplet *batteryIconApplet = ui->getSystemApplet("BatteryIcon");
-        constexpr uint16_t tileMarginY = 2;
-        const uint16_t batteryHeight = batteryIconApplet->getHeaderHeight() - (2 * tileMarginY);
-        const uint16_t batteryWidth = batteryHeight * 1.8; // (Aesthetic choice)
+    // BatteryIcon
+    // - margin is outside tile: for positioning
+    // - padding is inside tile: area around battery which will be overfilled with white
+    SystemApplet *batteryIconApplet = ui->getSystemApplet("BatteryIcon");
+    constexpr uint16_t tileMarginY = 2;
+    const uint16_t batteryHeight = batteryIconApplet->getHeaderHeight() - (2 * tileMarginY);
+    const uint16_t batteryWidth = batteryHeight * 1.8; // (Aesthetic choice)
 
-        batteryIconApplet->getTile()->setRegion(ui->width() - batteryWidth - BatteryIconApplet::hatchW, // x
-                                                tileMarginY - BatteryIconApplet::paddingY,              // y
-                                                batteryWidth + BatteryIconApplet::hatchW,               // width
-                                                batteryHeight + (2 * BatteryIconApplet::paddingY));     // height
+    const int16_t batteryTileX = ui->width() - batteryWidth - BatteryIconApplet::hatchW;
+    const int16_t batteryTileY = tileMarginY - BatteryIconApplet::paddingY;
+    const uint16_t batteryTileWidth = batteryWidth + BatteryIconApplet::hatchW;
+    const uint16_t batteryTileHeight = batteryHeight + (2 * BatteryIconApplet::paddingY);
+
+    batteryIconApplet->getTile()->setRegion(batteryTileX, batteryTileY, batteryTileWidth, batteryTileHeight);
+
+    // QueueIcon
+    // Todo: tidy all this
+    SystemApplet *queueIconApplet = ui->getSystemApplet("QueueIcon");
+    const uint16_t queueHeight = batteryHeight;
+    const uint16_t queueWidth = queueHeight * 1.5; // (Aesthetic choice)
+
+    uint16_t queueTileX;
+    uint16_t queueTileY;
+    uint16_t queueTileWidth;
+    uint16_t queueTileHeight;
+
+    if (settings->optionalFeatures.batteryIcon) {
+        queueTileX = batteryTileX - queueWidth - (2 * QueueIconApplet::paddingX);
+        queueTileY = batteryTileY;
+        queueTileWidth = queueWidth;
+        queueTileHeight = batteryTileHeight;
+    } else {
+        queueTileX = ui->width() - queueWidth - (2 * QueueIconApplet::paddingX);
+        queueTileY = batteryTileY;
+        queueTileWidth = queueWidth;
+        queueTileHeight = queueHeight;
     }
+
+    // Make sure icon has even width, for symmetry
+    if (queueTileWidth % 2)
+        queueTileWidth + 1;
+
+    queueIconApplet->getTile()->setRegion(queueTileX, queueTileY, queueTileWidth, queueTileHeight);
 
     // Note: the tiles of placeholder and menu applets are manipulated specially
     // - menuApplet borrows user tiles

@@ -229,6 +229,7 @@ void MyMesh::addToOfflineQueue(const uint8_t frame[], int len) {
         MESH_DEBUG_PRINTLN("INFO: removed oldest channel message from queue.");
         offline_queue[offline_queue_len - 1].len = len;
         memcpy(offline_queue[offline_queue_len - 1].buf, frame, len);
+        InkCore::UI::getInstance()->handleOfflineQueueChange(offline_queue_len);
         return;
       }
       pos++;
@@ -238,6 +239,7 @@ void MyMesh::addToOfflineQueue(const uint8_t frame[], int len) {
     offline_queue[offline_queue_len].len = len;
     memcpy(offline_queue[offline_queue_len].buf, frame, len);
     offline_queue_len++;
+    InkCore::UI::getInstance()->handleOfflineQueueChange(offline_queue_len);
   }
 }
 
@@ -250,6 +252,7 @@ int MyMesh::getFromOfflineQueue(uint8_t frame[]) {
     for (int i = 0; i < offline_queue_len; i++) { // delete top item from queue
       offline_queue[i] = offline_queue[i + 1];
     }
+    InkCore::UI::getInstance()->handleOfflineQueueChange(offline_queue_len);
     return len;
   }
   return 0; // queue is empty

@@ -101,6 +101,19 @@ void InkCore::Events::onChannelMessage(const mesh::GroupChannel &channel, mesh::
     }
 }
 
+void InkCore::Events::onOfflineQueueChange(uint32_t queueLength)
+{
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onOfflineQueueChange(queueLength);
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onOfflineQueueChange(queueLength);
+    }
+}
+
 void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
 {
     /*     // Rotate joystick directions to match display rotation
