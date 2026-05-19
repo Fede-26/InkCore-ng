@@ -395,7 +395,7 @@ void InkCore::MenuApplet::onRender()
 
     // Dimensions for the slots where we will draw menuItems
     const float padding = 0.05;
-    const uint16_t itemH = getLineHeight() * 2;
+    const uint16_t itemH = getLineHeight() * 1.5;
     const int16_t itemW = width() - X(padding) - X(padding);
     const int16_t itemL = X(padding);
     const int16_t itemR = X(1 - padding);

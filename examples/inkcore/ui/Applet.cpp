@@ -11,9 +11,9 @@ const inline uint32_t SEC_PER_MIN = 60;
 const inline uint32_t SEC_PER_HOUR = 60 * 60;
 const inline uint32_t SEC_PER_DAY = 60 * 60 * 24;
 
-InkCore::AppletFont InkCore::Applet::fontLarge = AppletFont(u8g2_font_helvR18_te);
-InkCore::AppletFont InkCore::Applet::fontMedium = AppletFont(u8g2_font_helvR10_te);
-InkCore::AppletFont InkCore::Applet::fontSmall = AppletFont(u8g2_font_helvR08_te);
+InkCore::AppletFont InkCore::Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
+InkCore::AppletFont InkCore::Applet::fontMedium = AppletFont(u8g2_font_helvR10_te, 5, 16);
+InkCore::AppletFont InkCore::Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
 
 InkCore::Applet::Applet() : U8G2GFX(0, 0)
 {
@@ -294,13 +294,13 @@ void InkCore::Applet::printAt(int16_t x, int16_t y, const char *text, Horizontal
 
     switch (va) {
     case TOP:
-        cursorY = y + getFontAscent() + currentFont.paddingTop;
+        cursorY = y + currentFont.yAdjust + (getLineHeight() / 2);
         break;
     case MIDDLE:
-        cursorY = y + getFontDescent() + currentFont.paddingBottom + (getLineHeight() / 2);
+        cursorY = y + currentFont.yAdjust;
         break;
     case BOTTOM:
-        cursorY = y + getFontDescent() + currentFont.paddingBottom;
+        cursorY = y + currentFont.yAdjust - (getLineHeight() / 2);
         break;
     }
 
@@ -358,9 +358,14 @@ bool InkCore::Applet::isPrintable(const std::string &text)
     return true;
 }
 
+// Get height of a line of text
+// Custom line height may be set when constructing AppletFont
 uint16_t InkCore::Applet::getLineHeight()
 {
-    return getFontAscent() - getFontDescent();
+    if (currentFont.customLineHeight)
+        return currentFont.customLineHeight;
+    else
+        return getFontAscent() + getFontDescent(); // Reasonable approximation of our shrunk line height
 }
 
 // Gets rendered width of a string
