@@ -12,6 +12,7 @@
 #include <U8G2GFX.h> // Drawing lib
 #include <string>
 
+#include "./AppletFont.h"
 #include "./EInk/EInk.h"
 #include "./Persistence.h"
 #include "./Tile.h"
@@ -90,7 +91,10 @@ class Applet : public U8G2GFX
     */
     uint16_t getHeaderHeight(); // How tall the "standard" applet header is
 
-    static const uint8_t *fontSmall, *fontMedium, *fontLarge; // The general purpose fonts, used by all applets
+    // The general purpose fonts, used by all applets
+    static AppletFont fontSmall;
+    static AppletFont fontMedium;
+    static AppletFont fontLarge;
 
     const char *name = nullptr; // Shown in applet selection menu. Also used as an identifier by InkCore::getSystemApplet
 
@@ -107,6 +111,7 @@ class Applet : public U8G2GFX
 
     // Text
 
+    void setFont(AppletFont font);
     uint16_t getLineHeight();
     uint16_t getTextWidth(const std::string &text);
     uint16_t getTextWidth(const char *text);
@@ -144,6 +149,9 @@ class Applet : public U8G2GFX
     Persistence::Settings *settings = nullptr;
 
   private:
+    using U8G2GFX::setFont;     // Make sure derived classes use the AppletFont struct
+    using U8G2GFX::setRotation; // Block setRotation calls. Rotation is handled globally by WindowManager.
+
     Tile *assignedTile = nullptr; // Rendered pixels are fed into a Tile object, which translates them, then passes to WM
     bool active = false;          // Has the user enabled this applet (at run-time)?
     bool foreground = false;      // Is the applet currently drawn on a tile?
@@ -153,8 +161,7 @@ class Applet : public U8G2GFX
     Drivers::EInk::UpdateTypes wantUpdateType =
         Drivers::EInk::UpdateTypes::UNSPECIFIED; // Which update method we'd prefer when redrawing the display
 
-    // using U8G2GFX::setFont;     // Make sure derived classes use AppletFont instead of AdafruitGFX fonts directly
-    using U8G2GFX::setRotation; // Block setRotation calls. Rotation is handled globally by WindowManager.
+    AppletFont currentFont = fontMedium;
 
     // As set by setCrop
     int16_t cropLeft = 0;

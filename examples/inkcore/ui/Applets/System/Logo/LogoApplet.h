@@ -29,7 +29,7 @@ class LogoApplet : public SystemApplet, public OSThread
     std::string textLeft;
     std::string textRight;
     std::string textTitle;
-    const uint8_t *fontTitle;
+    AppletFont fontTitle;
     bool inverted = false; // Invert colors. Used during shutdown, to restore display health.
 };
 

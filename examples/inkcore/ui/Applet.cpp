@@ -11,9 +11,9 @@ const inline uint32_t SEC_PER_MIN = 60;
 const inline uint32_t SEC_PER_HOUR = 60 * 60;
 const inline uint32_t SEC_PER_DAY = 60 * 60 * 24;
 
-const uint8_t *InkCore::Applet::fontLarge = u8g2_font_7x13_tf;
-const uint8_t *InkCore::Applet::fontMedium = u8g2_font_7x13_tf;
-const uint8_t *InkCore::Applet::fontSmall = u8g2_font_6x10_tf;
+InkCore::AppletFont InkCore::Applet::fontLarge = AppletFont(u8g2_font_helvR18_te);
+InkCore::AppletFont InkCore::Applet::fontMedium = AppletFont(u8g2_font_helvR10_te);
+InkCore::AppletFont InkCore::Applet::fontSmall = AppletFont(u8g2_font_helvR08_te);
 
 InkCore::Applet::Applet() : U8G2GFX(0, 0)
 {
@@ -262,6 +262,13 @@ uint16_t InkCore::Applet::Y(float f)
     return height() * f;
 }
 
+void InkCore::Applet::setFont(AppletFont font)
+{
+    assert(font.u8g2Font != nullptr); // Ensure applet font is valid
+    currentFont = font;
+    U8G2GFX::setFont(font.u8g2Font);
+}
+
 // Print text, specifying the position of any edge / corner of the textbox
 void InkCore::Applet::printAt(int16_t x, int16_t y, const char *text, HorizontalAlignment ha, VerticalAlignment va)
 {
@@ -287,13 +294,13 @@ void InkCore::Applet::printAt(int16_t x, int16_t y, const char *text, Horizontal
 
     switch (va) {
     case TOP:
-        cursorY = y + getFontAscent();
+        cursorY = y + getFontAscent() + currentFont.paddingTop;
         break;
     case MIDDLE:
-        cursorY = y + getFontDescent() + (getLineHeight() / 2);
+        cursorY = y + getFontDescent() + currentFont.paddingBottom + (getLineHeight() / 2);
         break;
     case BOTTOM:
-        cursorY = y + getFontDescent();
+        cursorY = y + getFontDescent() + currentFont.paddingBottom;
         break;
     }
 
