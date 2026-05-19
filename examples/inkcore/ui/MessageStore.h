@@ -6,6 +6,8 @@ and methods for serializing them to flash.
 
 */
 
+/* Message persistence is mothballed
+
 #pragma once
 
 #include <deque>
@@ -38,3 +40,4 @@ class MessageStore
 };
 
 } // namespace InkCore
+*/

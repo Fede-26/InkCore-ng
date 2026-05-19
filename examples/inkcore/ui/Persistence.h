@@ -94,11 +94,14 @@ class Persistence
             bool safeShutdownSeen = false;
         } tips;
 
+        /* Message persistence is mothballed
         // Values are updated by InkCore::Events, as a courtesy to applets
         struct Message {
             char from[31] = "";  // Tied to max name size (helpers/ContactInfo)
             char text[172] = ""; // Tied to max frame length
+            uint32_t timestamp = 0;
         } latestContactMessage, latestChannelMessage;
+        */
 
         // Rotation of the display
         // Multiples of 90 degrees clockwise

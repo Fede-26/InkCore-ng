@@ -1,3 +1,5 @@
+/* Message persistence is mothballed
+
 #include "./MessageStore.h"
 
 #include "DataStore.h"
@@ -161,3 +163,5 @@ void InkCore::MessageStore::loadFromFlash()
 
     return;
 }
+
+*/

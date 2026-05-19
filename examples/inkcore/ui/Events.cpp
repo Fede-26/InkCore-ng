@@ -67,10 +67,6 @@ void InkCore::Events::onPacket(mesh::Packet *packet)
 
 void InkCore::Events::onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)
 {
-    // Store latest message as a courtesy to other applets
-    strcpy(settings->latestContactMessage.from, from.name);
-    strcpy(settings->latestContactMessage.text, text);
-
     // Notify all applets
     for (Applet *ua : ui->userApplets) {
         if (ua->isActive())
@@ -84,12 +80,6 @@ void InkCore::Events::onContactMessage(const ContactInfo &from, mesh::Packet *pk
 
 void InkCore::Events::onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text)
 {
-    // Store latest message as a courtesy to other applets
-    ChannelDetails channelDetails;
-    the_mesh.getChannel(the_mesh.findChannelIdx(channel), channelDetails);
-    strcpy(settings->latestChannelMessage.from, channelDetails.name);
-    strcpy(settings->latestChannelMessage.text, text);
-
     // Notify all applets
     for (Applet *ua : ui->userApplets) {
         if (ua->isActive())
