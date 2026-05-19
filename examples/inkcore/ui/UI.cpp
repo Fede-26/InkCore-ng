@@ -148,10 +148,16 @@ void InkCore::UI::handlePacket(mesh::Packet *packet)
     events->onPacket(packet); // Offer to applets
 }
 
-// Call this to pass a newly received Meshcore message to the UI
+// Call this to pass a Meshcore text message received from a contact
 void InkCore::UI::handleMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)
 {
     events->onContactMessage(from, pkt, sender_timestamp, text);
+}
+
+// Call this to pass a Meshcore text message received via channel
+void InkCore::UI::handleMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text)
+{
+    events->onChannelMessage(channel, pkt, timestamp, text);
 }
 
 void InkCore::UI::handleOfflineQueueChange(uint32_t queueLength)

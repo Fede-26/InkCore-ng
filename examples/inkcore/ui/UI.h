@@ -73,6 +73,7 @@ class UI
 
     void handlePacket(mesh::Packet *packet);
     void handleMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text);
+    void handleMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text);
     void handleOfflineQueueChange(uint32_t queueLength);
 
     // Trigger UI changes

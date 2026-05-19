@@ -9,6 +9,9 @@
 
 #include "Applets/Examples/BasicExample/BasicExampleApplet.h"
 #include "Applets/Examples/TimerExample/TimerExample.h"
+#include "Applets/User/ContactMessage/ContactMessageApplet.h"
+#include "Applets/User/AllMessage/AllMessageApplet.h"
+#include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
 
 #include "Inputs/TwoButton.h"
 #include "EInk/GDEY0154D67.h"
@@ -184,7 +187,7 @@ void inkcore_init() {
 
   // Set how many FAST updates per FULL update
   // Set how unhealthy additional FAST updates beyond this number are
-  ui->setDisplayResilience(10, 1.5);
+  ui->setDisplayResilience(10, 2);
 
   // Select fonts
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te);
@@ -201,6 +204,9 @@ void inkcore_init() {
   // Todo: applets
   ui->addApplet("Basic", new InkCore::BasicExampleApplet, true, false, 0);
   ui->addApplet("Timer", new InkCore::TimerExampleApplet, true, false, 1);
+  ui->addApplet("Contact Messages", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Messages", new InkCore::ChannelMessageApplet, true, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, true, true);
 
   // Start running the InkCore UI
   ui->begin();
