@@ -1,8 +1,6 @@
 #include "./E0213A367.h"
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-using namespace NicheGraphics::Drivers;
+using namespace InkCore::Drivers;
 
 // Map the display controller IC's output to the connected panel
 void E0213A367::configScanning()
@@ -80,5 +78,3 @@ void E0213A367::detachFromUpdate()
         return beginPolling(100, 1500); // At least 1.5 seconds for full refresh
     }
 }
-
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS

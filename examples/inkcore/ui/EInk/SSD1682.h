@@ -9,13 +9,9 @@ to avoid re-implementing them every time we need to add a new SSD1682-based disp
 
 #pragma once
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-#include "configuration.h"
-
 #include "./SSD16XX.h"
 
-namespace NicheGraphics::Drivers
+namespace InkCore::Drivers
 {
 
 class SSD1682 : public SSD16XX
@@ -26,6 +22,4 @@ class SSD1682 : public SSD16XX
     virtual void deepSleep() {}      // Not usable (image memory not retained)
 };
 
-} // namespace NicheGraphics::Drivers
-
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS
+} // namespace InkCore::Drivers

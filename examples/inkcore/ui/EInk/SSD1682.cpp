@@ -1,8 +1,6 @@
 #include "./SSD1682.h"
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-using namespace NicheGraphics::Drivers;
+using namespace InkCore::Drivers;
 
 SSD1682::SSD1682(uint16_t width, uint16_t height, EInk::UpdateTypes supported, uint8_t bufferOffsetX)
     : SSD16XX(width, height, supported, bufferOffsetX)
@@ -37,5 +35,3 @@ void SSD1682::configFullscreen()
     sendCommand(0x4F); // Memory cursor y
     sendData(sy);
 }
-
-#endif

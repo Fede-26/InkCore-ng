@@ -11,13 +11,9 @@ E-Ink display driver
 
 #pragma once
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-#include "configuration.h"
-
 #include "./SSD1682.h"
 
-namespace NicheGraphics::Drivers
+namespace InkCore::Drivers
 {
 class E0213A367 : public SSD1682
 {
@@ -37,5 +33,4 @@ class E0213A367 : public SSD1682
     void detachFromUpdate() override;
 };
 
-} // namespace NicheGraphics::Drivers
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS
+} // namespace InkCore::Drivers

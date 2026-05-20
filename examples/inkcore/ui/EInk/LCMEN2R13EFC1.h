@@ -14,13 +14,9 @@ It is implemented as a "one-off", directly inheriting the EInk base class, unlik
 
 #pragma once
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-#include "configuration.h"
-
 #include "./EInk.h"
 
-namespace NicheGraphics::Drivers
+namespace InkCore::Drivers
 {
 
 class LCMEN213EFC1 : public EInk
@@ -66,6 +62,4 @@ class LCMEN213EFC1 : public EInk
     SPISettings spiSettings = SPISettings(6000000, MSBFIRST, SPI_MODE0);
 };
 
-} // namespace NicheGraphics::Drivers
-
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS
+} // namespace InkCore::Drivers

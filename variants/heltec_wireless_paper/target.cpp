@@ -1,6 +1,24 @@
 #include "target.h"
 #include <Arduino.h>
 
+// InkCore
+// ---------------------------
+#include "UI.h"
+
+#include "Applets/Examples/BasicExample/BasicExampleApplet.h"
+#include "Applets/Examples/TimerExample/TimerExample.h"
+#include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
+#include "Applets/User/ContactMessage/ContactMessageApplet.h"
+#include "Applets/User/AllMessage/AllMessageApplet.h"
+#include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
+
+#include "Inputs/TwoButton.h"
+
+#include "einkDetect.h"
+#include "EInk/E0213A367.h"
+#include "EInk/LCMEN2R13EFC1.h"
+
+
 HeltecV3Board board;
 
 #if defined(P_LORA_SCLK)
@@ -52,3 +70,92 @@ mesh::LocalIdentity radio_new_identity() {
   return mesh::LocalIdentity(&rng); // create new random identity
 }
 
+void inkcore_init() {
+  using namespace InkCore;
+
+  // Connect display to power
+  // Quirk of Wireless Paper board
+  // ------------------------------
+  pinMode(PIN_VEXT_EN, OUTPUT);
+  digitalWrite(PIN_VEXT_EN, LOW);
+  delay(50); // Wait for power to stabilize
+
+
+  // Detect E-Ink Model
+  // -------------------
+
+  EInkDetectionResult displayModel = detectEInk();
+
+  // SPI
+  // -----------------------------
+
+  // Display is connected to HSPI
+  SPIClass *hspi = new SPIClass(HSPI);
+  hspi->begin(DISP_SCLK, -1, DISP_MOSI, DISP_CS); // Complains about unspecified MISO pin, but works just fine
+
+
+  // E-Ink Driver
+  // -----------------------------
+
+  Drivers::EInk *driver;
+
+  if (displayModel == EInkDetectionResult::LCMEN213EFC1) // V1.1
+      driver = new Drivers::LCMEN213EFC1;
+  else if (displayModel == EInkDetectionResult::E0213A367) // V1.1.1, V1.2
+      driver = new Drivers::E0213A367;
+
+  driver->begin(hspi, DISP_DC, DISP_CS, DISP_BUSY, DISP_RST);
+
+  // UI
+  // ----------------------------
+  UI *ui = UI::getInstance();
+
+  // Set the E-Ink driver
+  ui->setDriver(driver);
+
+  // Set how many FAST updates per FULL update
+  // Set how unhealthy additional FAST updates beyond this number are
+
+  if (displayModel == EInkDetectionResult::LCMEN213EFC1) // V1.1 (unmarked)
+    ui->setDisplayResilience(10, 1.5);
+  else if (displayModel == EInkDetectionResult::E0213A367) // V1.1.1, V1.2
+    ui->setDisplayResilience(15, 3);
+
+  // Select fonts
+  Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
+  Applet::fontMedium = AppletFont(u8g2_font_helvR10_te, 5, 16);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
+
+  // Customize default settings
+  ui->persistence->settings.userTiles.maxCount = 2; // How many tiles can the display handle?
+  ui->persistence->settings.rotation = 3;           // 270 degrees clockwise
+  ui->persistence->settings.userTiles.count = 1;    // One tile only by default, keep things simple for new users
+
+  // Todo: applets
+  ui->addApplet("Basic", new InkCore::BasicExampleApplet, true, false, 0);
+  ui->addApplet("Timer", new InkCore::TimerExampleApplet, true, false, 1);
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), true, true);
+  ui->addApplet("Contact Messages", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Messages", new InkCore::ChannelMessageApplet, true, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, true, true);
+
+  // Start running the InkCore UI
+  ui->begin();
+
+  // Buttons
+  // --------------------------
+
+  Inputs::TwoButton *buttons = Inputs::TwoButton::getInstance(); // Shared NicheGraphics component
+
+  // #0: Main User Button
+  // Labeled "Page Turn Button" by manual
+  buttons->setWiring(0, PIN_USER_BTN);
+  buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
+  buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
+
+  // No aux button on this board
+
+  // Begin handling button events
+  buttons->start();
+}
