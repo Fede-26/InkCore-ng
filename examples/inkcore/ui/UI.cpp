@@ -149,13 +149,13 @@ void InkCore::UI::handlePacket(mesh::Packet *packet)
 }
 
 // Call this to pass a Meshcore text message received from a contact
-void InkCore::UI::handleMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)
+void InkCore::UI::handleContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)
 {
     events->onContactMessage(from, pkt, sender_timestamp, text);
 }
 
 // Call this to pass a Meshcore text message received via channel
-void InkCore::UI::handleMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text)
+void InkCore::UI::handleChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text)
 {
     events->onChannelMessage(channel, pkt, timestamp, text);
 }

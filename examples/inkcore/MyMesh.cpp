@@ -464,7 +464,7 @@ void MyMesh::queueMessage(const ContactInfo &from, uint8_t txt_type, mesh::Packe
   // we only want to show text messages on display, not cli data
   bool should_display = txt_type == TXT_TYPE_PLAIN || txt_type == TXT_TYPE_SIGNED_PLAIN;
   if (should_display) {
-    InkCore::UI::getInstance()->handleMessage(from, pkt, sender_timestamp, text);
+    InkCore::UI::getInstance()->handleContactMessage(from, pkt, sender_timestamp, text);
   }
 }
 
@@ -562,7 +562,7 @@ void MyMesh::onChannelMessageRecv(const mesh::GroupChannel &channel, mesh::Packe
     _serial->writeFrame(frame, 1);
   }
 
-  InkCore::UI::getInstance()->handleMessage(channel, pkt, timestamp, text);
+  InkCore::UI::getInstance()->handleChannelMessage(channel, pkt, timestamp, text);
 }
 
 void MyMesh::onChannelDataRecv(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint16_t data_type,
