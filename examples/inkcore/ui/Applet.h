@@ -83,7 +83,10 @@ class Applet : public U8G2GFX
     virtual void onBackground() {}
     virtual void onShutdown() {}
     virtual void onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text) {}
-    virtual void onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text) {}
+    virtual void onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, std::string sender,
+                                  std::string text)
+    {
+    }
     virtual void onOfflineQueueChange(uint32_t queueLength) {}
 
     /* -- Notification are mothballed --

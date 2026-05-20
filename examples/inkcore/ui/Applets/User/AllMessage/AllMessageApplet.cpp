@@ -11,7 +11,7 @@ void InkCore::AllMessageApplet::onContactMessage(const ContactInfo &from, mesh::
 
     // Store message content
     this->text = text;
-    this->from = from.name;
+    this->sender = from.name;
     this->timestamp = sender_timestamp;
     hasMessage = true;
 
@@ -23,7 +23,7 @@ void InkCore::AllMessageApplet::onContactMessage(const ContactInfo &from, mesh::
 }
 
 void InkCore::AllMessageApplet::onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp,
-                                                 const char *text)
+                                                 std::string sender, std::string text)
 {
     // Abort if applet fully deactivated
     if (!isActive())
@@ -32,12 +32,14 @@ void InkCore::AllMessageApplet::onChannelMessage(const mesh::GroupChannel &chann
     // Try get the channel name
     ChannelDetails channel_details;
     if (the_mesh.getChannel(the_mesh.findChannelIdx(channel), channel_details)) {
-        this->from = channel_details.name;
+        this->channel = channel_details.name;
     } else {
-        this->from = "Unknown";
+        this->channel = "Unknown";
     }
 
-    this->text = text; // Companion firmware automatically appends sender name to text?
+    this->inChannel = true;
+    this->sender = sender;
+    this->text = text;
     this->timestamp = timestamp;
     hasMessage = true;
 
@@ -73,9 +75,15 @@ void InkCore::AllMessageApplet::onRender()
         header += ": ";
     }
 
-    // If contact message, this is sender's name
-    // If channel message, this is the channel name
-    header += from;
+    // Sender (and maybe channel)
+    if (inChannel) {
+        header += '(';
+        header += channel;
+        header += ") ";
+        header += sender;
+    } else {
+        header += sender;
+    }
 
     // Draw a "standard" applet header
     drawHeader(header);

@@ -80,6 +80,24 @@ void InkCore::Events::onContactMessage(const ContactInfo &from, mesh::Packet *pk
 
 void InkCore::Events::onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text)
 {
+    // Attempt to extract sender's name
+    // Note that the identity is unverified
+    std::string rawText = text;
+    int32_t delimeter = rawText.find(':');
+    std::string sender = rawText.substr(0, delimeter);
+    std::string processedText = rawText.substr(delimeter + 2); // Drop the ": " characters
+
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onChannelMessage(channel, pkt, timestamp, sender, processedText);
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onChannelMessage(channel, pkt, timestamp, sender, processedText);
+    }
+}
+
     // Notify all applets
     for (Applet *ua : ui->userApplets) {
         if (ua->isActive())
