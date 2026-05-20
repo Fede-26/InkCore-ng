@@ -428,7 +428,7 @@ std::string InkCore::Applet::hexifyNodeNum(NodeNum num)
 void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text)
 {
     // Place the AdafruitGFX cursor to suit our "top" coord
-    setCursor(left, top + getLineHeight());
+    setCursor(left, top + currentFont.yAdjust + (currentFont.customLineHeight / 2));
 
     // How wide a space character is
     // Used when simulating print, for dimensioning
@@ -475,15 +475,14 @@ void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, co
             // (wider than applet)
             else {
                 char cstr[] = {0, 0};
-                int16_t bx, by;
-                uint16_t bw, bh;
                 for (uint16_t c = 0; c < word.length(); c++) {
                     // Shove next char into a c string
                     cstr[0] = word[c];
 
                     // Manual newline, if next character will spill beyond screen edge
-                    if ((bx + bw) > left + width)
+                    if ((getCursorX() + getUTF8Width(cstr)) > left + width) {
                         setCursor(left, getCursorY() + getLineHeight());
+                    }
 
                     // Print next character
                     print(word[c]);
@@ -518,9 +517,9 @@ uint32_t InkCore::Applet::getWrappedTextHeight(int16_t left, uint16_t width, con
     cropWidth = cW;
     cropHeight = cH;
 
-    // Note: printWrapped() offsets the initial cursor position by heightAboveCursor() val,
+    // Note: printWrapped() offsets the initial cursor position for our custom AppletFont offsets,
     // so we need to account for that when determining the height
-    return (getCursorY() + getLineHeight() + getFontOffsetY());
+    return (getCursorY() - currentFont.yAdjust + (currentFont.customLineHeight / 2));
 }
 
 // Fill a region with sparse diagonal lines, to create a pseudo-translucent fill
