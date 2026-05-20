@@ -40,8 +40,6 @@ void InkCore::Events::onButtonShort()
 // Long press of the user button
 void InkCore::Events::onButtonLong()
 {
-    MESH_DEBUG_PRINTLN("Events::onButtonLong");
-
     // Todo: audio feedback
     // playBoop();
 

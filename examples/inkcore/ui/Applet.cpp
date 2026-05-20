@@ -197,7 +197,6 @@ bool InkCore::Applet::isActive()
 // The Renderer will also now honor requestUpdate() calls from this applet
 void InkCore::Applet::bringToForeground()
 {
-    MESH_DEBUG_PRINTLN("%s bringToForeground", name);
     if (!foreground) {
         foreground = true;
         onForeground(); // Run derived applet class' handler
@@ -272,7 +271,6 @@ void InkCore::Applet::setFont(AppletFont font)
 // Print text, specifying the position of any edge / corner of the textbox
 void InkCore::Applet::printAt(int16_t x, int16_t y, const char *text, HorizontalAlignment ha, VerticalAlignment va)
 {
-    MESH_DEBUG_PRINTLN("printAt%s", text);
     int16_t cursorX = 0;
     int16_t cursorY = 0;
 
@@ -288,8 +286,6 @@ void InkCore::Applet::printAt(int16_t x, int16_t y, const char *text, Horizontal
         break;
     }
 
-    MESH_DEBUG_PRINTLN("ha done");
-
     // We're using a fixed line height, rather than sizing to text (getTextBounds)
 
     switch (va) {
@@ -304,10 +300,7 @@ void InkCore::Applet::printAt(int16_t x, int16_t y, const char *text, Horizontal
         break;
     }
 
-    MESH_DEBUG_PRINTLN("va done");
-
     setCursor(cursorX, cursorY);
-    MESH_DEBUG_PRINTLN("printAt ready to print");
     print(text);
 }
 

@@ -140,7 +140,6 @@ uint16_t InkCore::Renderer::height()
 // - queuing another render: while one is already is progress
 int32_t InkCore::Renderer::runOnce()
 {
-    MESH_DEBUG_PRINTLN("Renderer::runOnce");
     // If an applet asked to render, and hardware is able, lets try now
     if (requested && !driver->busy()) {
         render();
@@ -229,7 +228,6 @@ void InkCore::Renderer::render(bool async)
                 } */
 
         // Tell display to begin process of drawing new image
-        MESH_DEBUG_PRINTLN("Updating display");
         driver->update(imageBuffer, updateType);
 
         // If not async, wait here until the update is complete
@@ -344,10 +342,14 @@ void InkCore::Renderer::renderUserApplets()
     // Render any user applets which are currently visible
     for (Applet *ua : ui->userApplets) {
         if (ua && ua->isActive() && ua->isForeground()) {
+#ifdef MESH_DEBUG
             uint32_t start = millis();
+#endif
             ua->render(); // Draw!
+#ifdef MESH_DEBUG
             uint32_t stop = millis();
             MESH_DEBUG_PRINTLN("%s took %dms to render", ua->name, stop - start);
+#endif
         }
     }
 }
@@ -381,10 +383,14 @@ void InkCore::Renderer::renderSystemApplets()
 
         assert(sa->getTile());
 
-        // uint32_t start = millis();
+#ifdef MESH_DEBUG
+        uint32_t start = millis();
+#endif
         sa->render(); // Draw!
-        // uint32_t stop = millis();
-        // MESH_DEBUG_PRINTLN("%s took %dms to render", sa->name, stop - start);
+#ifdef MESH_DEBUG
+        uint32_t stop = millis();
+        MESH_DEBUG_PRINTLN("%s took %dms to render", sa->name, stop - start);
+#endif
     }
 }
 
@@ -406,12 +412,18 @@ void InkCore::Renderer::renderPlaceholders()
 
     SystemApplet *placeholder = ui->getSystemApplet("Placeholder");
 
-    // uint32_t start = millis();
+#ifdef MESH_DEBUG
+    uint32_t start = millis();
+#endif
+
     for (Tile *t : emptyTiles) {
         t->assignApplet(placeholder);
         placeholder->render();
         t->assignApplet(nullptr);
     }
-    // uint32_t stop = millis();
-    // MESH_DEBUG_PRINTLN("Placeholders took %dms to render", stop - start);
+
+#ifdef MESH_DEBUG
+    uint32_t stop = millis();
+    MESH_DEBUG_PRINTLN("Placeholders took %dms to render", stop - start);
+#endif
 }

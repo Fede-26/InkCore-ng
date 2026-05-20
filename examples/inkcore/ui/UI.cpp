@@ -191,7 +191,6 @@ void InkCore::UI::previousApplet()
 // The applet previously displayed there will be restored once the menu closes
 void InkCore::UI::openMenu()
 {
-    MESH_DEBUG_PRINTLN("openMenu");
     windowManager->openMenu();
 }
 
@@ -234,7 +233,6 @@ void InkCore::UI::shutdown()
 // This is because they *might* be automatically brought to foreground by WindowManager::autoshow
 void InkCore::UI::requestUpdate()
 {
-    MESH_DEBUG_PRINTLN("UI::requestUpdate()");
     renderer->requestUpdate();
 }
 

@@ -103,7 +103,6 @@ void InkCore::WindowManager::nextTile(bool reverse)
 // The applet previously displayed there will be restored once the menu closes
 void InkCore::WindowManager::openMenu()
 {
-    MESH_DEBUG_PRINTLN("WindowManager::OpenMenu");
     MenuApplet *menu = (MenuApplet *)ui->getSystemApplet("Menu");
     menu->show(userTiles.at(settings->userTiles.focused));
 }

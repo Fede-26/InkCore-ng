@@ -38,8 +38,6 @@ void InkCore::MenuApplet::onForeground()
     // We do need this before we render, but we can optimize by just calculating it once now
     systemInfoPanelHeight = getSystemInfoPanelHeight();
 
-    MESH_DEBUG_PRINTLN("getSystemInfoPanelHeight done");
-
     // Display initial menu page
     assert(pagePath.empty());
     showPage(MenuPage::ROOT);
