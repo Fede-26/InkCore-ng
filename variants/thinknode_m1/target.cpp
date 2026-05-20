@@ -9,6 +9,7 @@
 
 #include "Applets/Examples/BasicExample/BasicExampleApplet.h"
 #include "Applets/Examples/TimerExample/TimerExample.h"
+#include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
 #include "Applets/User/ContactMessage/ContactMessageApplet.h"
 #include "Applets/User/AllMessage/AllMessageApplet.h"
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
@@ -204,6 +205,8 @@ void inkcore_init() {
   // Todo: applets
   ui->addApplet("Basic", new InkCore::BasicExampleApplet, true, false, 0);
   ui->addApplet("Timer", new InkCore::TimerExampleApplet, true, false, 1);
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), true, true);
   ui->addApplet("Contact Messages", new InkCore::ContactMessageApplet, true, true);
   ui->addApplet("Channel Messages", new InkCore::ChannelMessageApplet, true, true);
   ui->addApplet("Messages", new InkCore::AllMessageApplet, true, true);

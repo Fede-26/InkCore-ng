@@ -1,5 +1,3 @@
-/* Message persistence is mothballed
-
 #include "./MessageStore.h"
 
 #include "DataStore.h"
@@ -26,6 +24,7 @@ InkCore::MessageStore::MessageStore(const std::string &label)
     filename += ".msgs";
 }
 
+/*
 // Write the contents of the MessageStore::messages object to flash
 void InkCore::MessageStore::saveToFlash()
 {
@@ -163,5 +162,4 @@ void InkCore::MessageStore::loadFromFlash()
 
     return;
 }
-
 */
