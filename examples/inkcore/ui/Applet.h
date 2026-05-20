@@ -88,6 +88,9 @@ class Applet : public U8G2GFX
     {
     }
     virtual void onOfflineQueueChange(uint32_t queueLength) {}
+    virtual void onSendChannelMessage(uint32_t timestamp, mesh::GroupChannel &channel, const char *sender_name, std::string text)
+    {
+    }
 
     /* -- Notification are mothballed --
     // virtual bool approveNotification(Notification &n); // Allow an applet to veto a notification

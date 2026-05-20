@@ -160,6 +160,13 @@ void InkCore::UI::handleChannelMessage(const mesh::GroupChannel &channel, mesh::
     events->onChannelMessage(channel, pkt, timestamp, text);
 }
 
+// Call this when our node is sending a text message to a channel
+void InkCore::UI::handleSendChannelMessage(uint32_t timestamp, mesh::GroupChannel &channel, const char *sender_name,
+                                           const char *text, int text_len)
+{
+    events->onSendChannelMessage(timestamp, channel, sender_name, text, text_len);
+}
+
 void InkCore::UI::handleOfflineQueueChange(uint32_t queueLength)
 {
     events->onOfflineQueueChange(queueLength);

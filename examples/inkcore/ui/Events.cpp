@@ -98,14 +98,21 @@ void InkCore::Events::onChannelMessage(const mesh::GroupChannel &channel, mesh::
     }
 }
 
+void InkCore::Events::onSendChannelMessage(uint32_t timestamp, mesh::GroupChannel &channel, const char *sender_name,
+                                           const char *text, int text_len)
+{
+    // Make sure we only use the specified length
+    // The text c-string we are passed is not cleared between messages
+    std::string messageText = std::string(text).substr(0, text_len);
+
     // Notify all applets
     for (Applet *ua : ui->userApplets) {
         if (ua->isActive())
-            ua->onChannelMessage(channel, pkt, timestamp, text);
+            ua->onSendChannelMessage(timestamp, channel, sender_name, messageText);
     }
     for (SystemApplet *sa : ui->systemApplets) {
         // Note: System applets are always active.
-        sa->onChannelMessage(channel, pkt, timestamp, text);
+        sa->onSendChannelMessage(timestamp, channel, sender_name, messageText);
     }
 }
 
