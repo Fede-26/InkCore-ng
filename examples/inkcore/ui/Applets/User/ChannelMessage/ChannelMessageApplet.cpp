@@ -17,8 +17,7 @@ void InkCore::ChannelMessageApplet::onChannelMessage(const mesh::GroupChannel &c
         this->channel = "Unknown";
     }
 
-    this->sender = sender;
-    this->text = text;
+    this->text = sender + ": " + text;
     this->timestamp = timestamp;
     hasMessage = true;
 
@@ -33,10 +32,10 @@ void InkCore::ChannelMessageApplet::onRender()
 {
     // Abort if no text message
     if (!hasMessage) {
-        printAt(X(0.5), Y(0.5), "No message", CENTER, MIDDLE);
+        printAt(X(0.5), Y(0.5), "No message", CENTER, BOTTOM);
+        printAt(X(0.5), Y(0.5) + getLineHeight(), "in channels", CENTER, BOTTOM);
         return;
     }
-
     // ===========================
     // Header (timestamp, channel)
     // ===========================
@@ -55,12 +54,7 @@ void InkCore::ChannelMessageApplet::onRender()
     }
 
     // Channel name
-    header += '(';
     header += channel;
-    header += ") ";
-
-    // Sender (unverified)
-    header += sender;
 
     // Draw a "standard" applet header
     drawHeader(header);

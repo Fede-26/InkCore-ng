@@ -23,8 +23,7 @@ class AllMessageApplet : public Applet
     bool hasMessage = false;
     bool inChannel = false;
     std::string text = "";
-    std::string sender = "";
-    std::string channel = "";
+    std::string from = "";
     uint32_t timestamp = 0;
 };
 

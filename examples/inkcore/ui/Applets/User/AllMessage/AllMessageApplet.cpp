@@ -11,7 +11,7 @@ void InkCore::AllMessageApplet::onContactMessage(const ContactInfo &from, mesh::
 
     // Store message content
     this->text = text;
-    this->sender = from.name;
+    this->from = from.name;
     this->timestamp = sender_timestamp;
     hasMessage = true;
 
@@ -32,14 +32,13 @@ void InkCore::AllMessageApplet::onChannelMessage(const mesh::GroupChannel &chann
     // Try get the channel name
     ChannelDetails channel_details;
     if (the_mesh.getChannel(the_mesh.findChannelIdx(channel), channel_details)) {
-        this->channel = channel_details.name;
+        this->from = channel_details.name;
     } else {
-        this->channel = "Unknown";
+        this->from = "Unknown Channel";
     }
 
     this->inChannel = true;
-    this->sender = sender;
-    this->text = text;
+    this->text = sender + ": " + text; // Recombine sender name with text.. no room to print in header
     this->timestamp = timestamp;
     hasMessage = true;
 
@@ -75,15 +74,9 @@ void InkCore::AllMessageApplet::onRender()
         header += ": ";
     }
 
-    // Sender (and maybe channel)
-    if (inChannel) {
-        header += '(';
-        header += channel;
-        header += ") ";
-        header += sender;
-    } else {
-        header += sender;
-    }
+    // Sender name, if contact message
+    // Channel name, if in channel
+    header += from;
 
     // Draw a "standard" applet header
     drawHeader(header);

@@ -22,7 +22,6 @@ class ChannelMessageApplet : public Applet
     bool hasMessage = false;
     std::string text = "";
     std::string channel = "";
-    std::string sender = "";
     uint32_t timestamp = 0;
 };
 
