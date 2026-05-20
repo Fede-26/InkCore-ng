@@ -782,8 +782,9 @@ uint16_t InkCore::Applet::getHeaderHeight()
     constexpr int16_t padDivH = 2;
     const int16_t headerDivY = padDivH + getLineHeight() + padDivH - 1;
 
-    // Restore the font
-    setFont(fontBefore);
+    // Restore the font (if was originally set)
+    if (fontBefore)
+        setFont(fontBefore);
 
     return headerDivY + 1; // "Plus one": height is always one more than Y position
 }
