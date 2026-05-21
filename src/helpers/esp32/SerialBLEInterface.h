@@ -15,6 +15,7 @@ class SerialBLEInterface : public BaseSerialInterface, BLESecurityCallbacks, BLE
   bool _isEnabled;
   uint16_t last_conn_id;
   uint32_t _pin_code;
+  char dev_name[32+16];
   unsigned long _last_write;
   unsigned long adv_restart_time;
 

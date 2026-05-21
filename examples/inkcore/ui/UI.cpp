@@ -167,9 +167,30 @@ void InkCore::UI::handleSendChannelMessage(uint32_t timestamp, mesh::GroupChanne
     events->onSendChannelMessage(timestamp, channel, sender_name, text, text_len);
 }
 
+// Call this when messages are stored or retrieved for a disconnected client app
 void InkCore::UI::handleOfflineQueueChange(uint32_t queueLength)
 {
     events->onOfflineQueueChange(queueLength);
+}
+
+// Call when bluetooth pairing begins
+void InkCore::UI::handleBLEPairing(std::string deviceName, std::string passKey)
+{
+    events->onBLEPairing(deviceName, passKey);
+}
+
+// Call when bluetooth is connected
+// May be *after* pairing complete
+void InkCore::UI::handleBLEConnect()
+{
+    events->onBLEConnect();
+}
+
+// Call when bluetooth is disconnected
+// May be after pairing fails
+void InkCore::UI::handleBLEDisconnect()
+{
+    events->onBLEDisconnect();
 }
 
 // Cycle the next user applet to the foreground

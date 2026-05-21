@@ -15,6 +15,7 @@ class SerialBLEInterface : public BaseSerialInterface {
   uint16_t _conn_handle;
   unsigned long _last_health_check;
   unsigned long _last_retry_attempt;
+  char dev_name[32+16];
 
   struct Frame {
     uint8_t len;

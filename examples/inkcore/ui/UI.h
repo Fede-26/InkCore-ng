@@ -13,6 +13,7 @@
 #include "Mesh.h"
 #include "helpers/ContactInfo.h"
 
+#include <string>
 #include <u8g2_fonts.h>
 #include <vector>
 
@@ -77,6 +78,9 @@ class UI
     void handleSendChannelMessage(uint32_t timestamp, mesh::GroupChannel &channel, const char *sender_name, const char *text,
                                   int text_len);
     void handleOfflineQueueChange(uint32_t queueLength);
+    void handleBLEPairing(std::string deviceName, std::string passKey);
+    void handleBLEConnect();
+    void handleBLEDisconnect();
 
     // Trigger UI changes
     // - called by various UI components

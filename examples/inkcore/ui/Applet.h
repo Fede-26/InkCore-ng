@@ -82,12 +82,15 @@ class Applet : public U8G2GFX
     virtual void onForeground() {}
     virtual void onBackground() {}
     virtual void onShutdown() {}
+    virtual void onOfflineQueueChange(uint32_t queueLength) {}
+    virtual void onBLEPairing(std::string deviceName, std::string passKey) {}
+    virtual void onBLEConnect() {}
+    virtual void onBLEDisconnect() {}
     virtual void onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text) {}
     virtual void onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, std::string sender,
                                   std::string text)
     {
     }
-    virtual void onOfflineQueueChange(uint32_t queueLength) {}
     virtual void onSendChannelMessage(uint32_t timestamp, mesh::GroupChannel &channel, const char *sender_name, std::string text)
     {
     }

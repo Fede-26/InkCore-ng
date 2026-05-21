@@ -3,6 +3,7 @@
 #include <string.h>
 #include "ble_gap.h"
 #include "ble_hci.h"
+#include "UI.h"
 
 // Magic numbers came from actual testing
 #define BLE_HEALTH_CHECK_INTERVAL  10000  // Advertising watchdog check every 10 seconds
@@ -31,6 +32,7 @@ void SerialBLEInterface::onConnect(uint16_t connection_handle) {
     instance->_isDeviceConnected = false;
     instance->clearBuffers();
   }
+  InkCore::UI::getInstance()->handleBLEConnect();
 }
 
 void SerialBLEInterface::onDisconnect(uint16_t connection_handle, uint8_t reason) {
@@ -42,6 +44,7 @@ void SerialBLEInterface::onDisconnect(uint16_t connection_handle, uint8_t reason
       instance->clearBuffers();
     }
   }
+    InkCore::UI::getInstance()->handleBLEDisconnect();
 }
 
 void SerialBLEInterface::onSecured(uint16_t connection_handle) {
@@ -76,6 +79,15 @@ void SerialBLEInterface::onSecured(uint16_t connection_handle) {
 }
 
 bool SerialBLEInterface::onPairingPasskey(uint16_t connection_handle, uint8_t const passkey[6], bool match_request) {
+
+  // Pass to InkCore UI as a printable string
+  std::string digits;
+  for(uint8_t i = 0; i < 6; i++) {
+    digits.push_back((char)passkey[i]);
+    MESH_DEBUG_PRINTLN("%c: %s", passkey[i], digits.c_str());
+  }
+  InkCore::UI::getInstance()->handleBLEPairing(instance->dev_name, digits);
+
   (void)connection_handle;
   (void)passkey;
   BLE_DEBUG_PRINTLN("SerialBLEInterface: pairing passkey request match=%d", match_request);
@@ -96,6 +108,7 @@ void SerialBLEInterface::onPairingComplete(uint16_t connection_handle, uint8_t a
       BLE_DEBUG_PRINTLN("onPairingComplete: ignoring stale callback");
     }
   }
+  InkCore::UI::getInstance()->handleBLEConnect();
 }
 
 void SerialBLEInterface::onBLEEvent(ble_evt_t* evt) {
@@ -134,7 +147,6 @@ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code
   Bluefruit.configPrphBandwidth(BANDWIDTH_MAX);
   Bluefruit.begin();
  
-  char dev_name[32+16];
   if (strcmp(name, "@@MAC") == 0) {
     ble_gap_addr_t addr;
     if (sd_ble_gap_addr_get(&addr) == NRF_SUCCESS) {

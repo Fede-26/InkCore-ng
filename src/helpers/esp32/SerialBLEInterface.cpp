@@ -1,5 +1,6 @@
 #include "SerialBLEInterface.h"
 #include "esp_mac.h"
+#include "UI.h"
 
 // See the following for generating UUIDs:
 // https://www.uuidgenerator.net/
@@ -20,7 +21,6 @@ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code
     sprintf(name, "%02X%02X%02X%02X%02X%02X",    // modify (IN-OUT param)
           addr[5], addr[4], addr[3], addr[2], addr[1], addr[0]);
   }
-  char dev_name[32+16];
   sprintf(dev_name, "%s%s", prefix, name);
 
   // Create the BLE Device
@@ -62,6 +62,13 @@ uint32_t SerialBLEInterface::onPassKeyRequest() {
 
 void SerialBLEInterface::onPassKeyNotify(uint32_t pass_key) {
   BLE_DEBUG_PRINTLN("onPassKeyNotify(%u)", pass_key);
+
+  // With leading zeros
+  // Probably not relevant here. ESP32 seems to never generate keys with a leading zero?
+  char digits[7] = {0};
+  sprintf(digits, "%06u", pass_key);
+
+  InkCore::UI::getInstance()->handleBLEPairing(dev_name, digits);
 }
 
 bool SerialBLEInterface::onConfirmPIN(uint32_t pass_key) {
@@ -78,12 +85,14 @@ void SerialBLEInterface::onAuthenticationComplete(esp_ble_auth_cmpl_t cmpl) {
   if (cmpl.success) {
     BLE_DEBUG_PRINTLN(" - SecurityCallback - Authentication Success");
     deviceConnected = true;
+    InkCore::UI::getInstance()->handleBLEConnect();
   } else {
     BLE_DEBUG_PRINTLN(" - SecurityCallback - Authentication Failure*");
 
     //pServer->removePeerDevice(pServer->getConnId(), true);
     pServer->disconnect(pServer->getConnId());
     adv_restart_time = millis() + ADVERT_RESTART_DELAY;
+    InkCore::UI::getInstance()->handleBLEDisconnect();
   }
 }
 
@@ -95,6 +104,7 @@ void SerialBLEInterface::onConnect(BLEServer* pServer) {
 void SerialBLEInterface::onConnect(BLEServer* pServer, esp_ble_gatts_cb_param_t *param) {
   BLE_DEBUG_PRINTLN("onConnect(), conn_id=%d, mtu=%d", param->connect.conn_id, pServer->getPeerMTU(param->connect.conn_id));
   last_conn_id = param->connect.conn_id;
+  InkCore::UI::getInstance()->handleBLEConnect();
 }
 
 void SerialBLEInterface::onMtuChanged(BLEServer* pServer, esp_ble_gatts_cb_param_t* param) {
@@ -108,6 +118,7 @@ void SerialBLEInterface::onDisconnect(BLEServer* pServer) {
 
     // loop() will detect this on next loop, and set deviceConnected to false
   }
+  InkCore::UI::getInstance()->handleBLEDisconnect();
 }
 
 // -------- BLECharacteristicCallbacks methods

@@ -31,6 +31,9 @@ class Events
     void onSendChannelMessage(uint32_t timestamp, mesh::GroupChannel &channel, const char *sender_name, const char *text,
                               int text_len);
     void onOfflineQueueChange(uint32_t queueLength);
+    void onBLEPairing(std::string deviceName, std::string passKey);
+    void onBLEConnect();
+    void onBLEDisconnect();
 
     enum class JoystickInput {
         UP = 0,

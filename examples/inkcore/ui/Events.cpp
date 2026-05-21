@@ -127,6 +127,45 @@ void InkCore::Events::onOfflineQueueChange(uint32_t queueLength)
     }
 }
 
+void InkCore::Events::onBLEPairing(std::string passKey, std::string deviceName)
+{
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onBLEPairing(passKey, deviceName);
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onBLEPairing(passKey, deviceName);
+    }
+}
+
+void InkCore::Events::onBLEConnect()
+{
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onBLEConnect();
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onBLEConnect();
+    }
+}
+
+void InkCore::Events::onBLEDisconnect()
+{
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onBLEDisconnect();
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onBLEDisconnect();
+    }
+}
+
 void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
 {
     /*     // Rotate joystick directions to match display rotation
