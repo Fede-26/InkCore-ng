@@ -172,7 +172,7 @@ void LCMEN213EFC1::sendData(const uint8_t *data, uint32_t size)
     // Mothballing. This display model is only used by Heltec Wireless Paper (ESP32)
 #if defined(ESP32)
     spi->transferBytes(data, NULL, size); // NULL for a "write only" transfer
-#elif defined(ARCH_NRF52)
+#elif defined(NRF52_PLATFORM)
     spi->transfer(data, NULL, size); // NULL for a "write only" transfer
 #else
 #error Not implemented yet? Feel free to add other platforms here.
