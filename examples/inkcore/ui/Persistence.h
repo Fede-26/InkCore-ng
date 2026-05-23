@@ -108,9 +108,12 @@ class Persistence
         // Most commonly: rotation is 0 when flex connector is oriented below display
         uint8_t rotation = 0;
 
-        // How long do we consider another node to be "active"?
-        // Used when applets want to filter for "active nodes" only
-        uint32_t recentlyActiveSeconds = 2 * 60;
+        // Stores the time zone used by Applet::applyTimeZone
+        struct TimeZone {
+            bool ahead = false; // Ahead: UTC -X, Behind: UTC +X
+            uint8_t hours = 0;
+            uint8_t minutes = 0;
+        } timezone;
     };
 
     void load();

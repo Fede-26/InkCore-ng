@@ -254,13 +254,7 @@ void InkCore::MenuApplet::execute(MenuItem item)
         break;
 
     case SET_TIMEZONE:
-        // Todo
-        ui->persistence->save();
-        delay(2000);
-        listDir("/InkCore/", 3);
-        delay(2000);
-        ui->persistence->load();
-        delay(2000);
+        ui->getSystemApplet("TimeZone")->bringToForeground();
         break;
 
     default:
@@ -290,8 +284,6 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         // items.push_back(MenuItem("Display Off", MenuPage::EXIT)); // TODO
         items.push_back(MenuItem("Save & Shut Down", MenuAction::SHUTDOWN));
         items.push_back(MenuItem("Exit", MenuPage::EXIT));
-
-        items.push_back(MenuItem("(Test)", MenuAction::SET_TIMEZONE, MenuPage::EXIT));
         break;
 
     case OPTIONS:
@@ -317,6 +309,8 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         if (!config.bluetooth.enabled || config.network.wifi_enabled)
             items.push_back(MenuItem("Enable Bluetooth", MenuAction::ENABLE_BLUETOOTH, MenuPage::EXIT));
         */
+
+        items.push_back(MenuItem("Time Zone", MenuAction::SET_TIMEZONE, MenuPage::EXIT));
 
         items.push_back(MenuItem("Applets", MenuPage::APPLETS));
         items.push_back(MenuItem("Auto-show", MenuPage::AUTOSHOW));

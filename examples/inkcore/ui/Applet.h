@@ -144,6 +144,7 @@ class Applet : public U8G2GFX
     SignalStrength getSignalStrength(float snr, float rssi); // Interpret SNR and RSSI, as an easy to understand value
     std::string getTimeString(uint32_t epochSeconds);        // Human readable
     std::string getTimeString();                             // Current time, human readable
+    uint32_t applyTimeZone(uint32_t epochSeconds);           // Convert time from UTC to our saved time zone
     uint16_t getActiveNodeCount();                           // Duration determined by user, in onscreen menu
     std::string localizeDistance(uint32_t meters);           // Human readable distance, imperial or metric
     std::string parse(const std::string &text);              // Handle text which might contain special chars

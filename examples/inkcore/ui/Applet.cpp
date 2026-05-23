@@ -555,13 +555,12 @@ void InkCore::Applet::hatchRegion(int16_t x, int16_t y, uint16_t w, uint16_t h, 
 // If time is invalid, this will be an empty string
 std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
 {
-#ifdef BUILD_EPOCH
-    constexpr uint32_t validAfterEpoch = BUILD_EPOCH - (SEC_PER_DAY * 30 * 6); // 6 Months prior to build
-#else
-    constexpr uint32_t validAfterEpoch = 1738368000 - (SEC_PER_DAY * 30 * 6); // 6 Months prior to Feb 1, 2025 12:00:00 AM GMT
-#endif
+    constexpr uint32_t validAfterEpoch = 1777593600 - (SEC_PER_DAY * 30 * 6); // May 1st, 2026 12:00:00 AM GMT
 
     uint32_t epochNow = the_mesh.getRTCClock()->getCurrentTime();
+
+    epochSeconds = applyTimeZone(epochSeconds);
+    epochNow = applyTimeZone(epochNow);
 
     int32_t daysAgo = (epochNow - epochSeconds) / SEC_PER_DAY;
     int32_t hoursAgo = (epochNow - epochSeconds) / SEC_PER_HOUR;
@@ -611,6 +610,16 @@ std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
 std::string InkCore::Applet::getTimeString()
 {
     return getTimeString(the_mesh.getRTCClock()->getCurrentTime());
+}
+
+// Convert epoch time from UTC to our saved time zone
+uint32_t InkCore::Applet::applyTimeZone(uint32_t epochSeconds)
+{
+    int32_t offset = (settings->timezone.hours * SEC_PER_HOUR) + (settings->timezone.minutes * SEC_PER_MIN);
+    if (!settings->timezone.ahead)
+        offset *= -1; // Make earlier
+
+    return epochSeconds + offset;
 }
 
 /* // Calculate how many nodes have been seen within our preferred window of activity
