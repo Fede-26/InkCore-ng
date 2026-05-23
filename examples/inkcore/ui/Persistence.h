@@ -1,10 +1,7 @@
 /*
 
-A quick and dirty alternative to storing "device only" settings using the protobufs
-Convenient during development.
-Potentially a polite option, to avoid polluting the generated code with values for obscure use cases like this.
-
-The save / load mechanism is a shared NicheGraphics feature.
+    InkCore's UI settings
+    Saves to flash
 
 */
 
@@ -25,7 +22,7 @@ class Persistence
 
     // Used to invalidate old settings, if needed
     // Version 0 is reserved for testing, and will always load defaults
-    static constexpr uint32_t SETTINGS_VERSION = 2;
+    static constexpr uint32_t SETTINGS_VERSION = 1;
 
     struct Settings {
         struct Meta {
@@ -87,11 +84,6 @@ class Persistence
             // Enables the longer "tutorial" shown only on first boot
             // Once tutorial has been completed, it is no longer shown
             bool firstBoot = true;
-
-            // User is advised to shut down before removing device power
-            // Once user executes a shutdown (either via menu or client app),
-            // this tip is no longer shown
-            bool safeShutdownSeen = false;
         } tips;
 
         /* Message persistence is mothballed
@@ -118,8 +110,6 @@ class Persistence
 
     void load();
     void save();
-
-    // void printSettings(Settings *settings); // Debugging use only
 
     Settings settings;
     Settings defaultSettings; // As set in nicheGraphics.h

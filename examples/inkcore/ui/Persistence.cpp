@@ -3,7 +3,7 @@
 // Load settings and latestMessage data
 void InkCore::Persistence::load()
 {
-    // A copy of the defaults set in nicheGraphics.h
+    // A copy of the defaults set in inkcore_init()
     defaultSettings = settings;
 
     // Load the InkCore settings from flash, and check version number
