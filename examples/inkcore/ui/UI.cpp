@@ -142,10 +142,17 @@ void InkCore::UI::joystickRelativeRight()
     events->onJoystick(Events::JoystickInput::RIGHT, true);
 }
 
+// Call this when *any* packet arrives
 void InkCore::UI::handlePacket(mesh::Packet *packet)
 {
     nearbyRepeaters->onPacket(packet);
     events->onPacket(packet); // Offer to applets
+}
+
+// Call this when we receive an advert
+void InkCore::UI::handleAdvert(ContactInfo &contact)
+{
+    events->onAdvert(contact);
 }
 
 // Call this to pass a Meshcore text message received from a contact

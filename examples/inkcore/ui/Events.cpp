@@ -60,7 +60,28 @@ void InkCore::Events::onButtonLong()
 
 void InkCore::Events::onPacket(mesh::Packet *packet)
 {
-    // Todo
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onPacket(packet);
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onPacket(packet);
+    }
+}
+
+void InkCore::Events::onAdvert(ContactInfo &contact)
+{
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onAdvert(contact);
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onAdvert(contact);
+    }
 }
 
 void InkCore::Events::onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)
