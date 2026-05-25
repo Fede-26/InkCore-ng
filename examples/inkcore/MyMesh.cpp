@@ -384,6 +384,8 @@ void MyMesh::onDiscoveredContact(ContactInfo &contact, bool is_new, uint8_t path
   }
 
   if (!is_new) dirty_contacts_expiry = futureMillis(LAZY_CONTACTS_WRITE_DELAY); // only schedule lazy write for contacts that are in contacts[]
+
+  InkCore::UI::getInstance()->handleAdvert(contact);
 }
 
 static int sort_by_recent(const void *a, const void *b) {
