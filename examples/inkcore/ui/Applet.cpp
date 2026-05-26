@@ -16,7 +16,7 @@ const inline uint32_t SEC_PER_DAY = 60 * 60 * 24;
 
 InkCore::AppletFont InkCore::Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
 InkCore::AppletFont InkCore::Applet::fontMedium = AppletFont(u8g2_font_helvR10_te, 5, 16);
-InkCore::AppletFont InkCore::Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
+InkCore::AppletFont InkCore::Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
 
 InkCore::Applet::Applet() : U8G2GFX(0, 0)
 {
