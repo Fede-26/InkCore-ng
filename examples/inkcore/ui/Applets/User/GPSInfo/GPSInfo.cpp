@@ -1,0 +1,212 @@
+#include "./GPSInfo.h"
+
+InkCore::GPSInfo::GPSInfo() : OSThread("GPS Info")
+{
+    // Don't start running our thread just yet
+    OSThread::disable();
+
+    // Attempt to get the LocationProvider instance, for accessing info about the gps
+    lp = sensors.getLocationProvider();
+}
+
+void InkCore::GPSInfo::onForeground()
+{
+    // Begin calling runOnce periodically
+    OSThread::setIntervalFromNow(3 * 100UL); // Every three seconds
+    OSThread::enabled = true;
+}
+
+void InkCore::GPSInfo::onBackground()
+{
+    OSThread::disable();
+}
+
+// Poll GPS. If any values have changed update display
+int32_t InkCore::GPSInfo::runOnce()
+{
+    bool update = false;
+
+    // Check power state
+#ifdef PIN_GPS_SWITCH
+    bool isSwitchOn = digitalRead(PIN_GPS_SWITCH);
+    bool isAppOn = getGPSState();
+    if ((isSwitchOn != wasSwitchOn) || (isAppOn != wasAppOn)) { // Has the power state changed
+        update = true;                                          // Need to update display
+        wasSwitchOn = isSwitchOn;                               // Cache for next run
+        wasAppOn = isAppOn;
+    }
+#else
+    bool isAppOn = getGPSState();
+    if (isAppOn != wasAppOn) { // Has the power state changed
+        update = true;         // Need to update display
+        wasAppOn = isAppOn;    // Cache for next run
+    }
+#endif
+
+    // Only if we actually have a gps
+    if (lp) {
+        bool hasFix = lp->isValid();
+        uint32_t sats = lp->satellitesCount();
+        uint32_t lat = lp->getLatitude();
+        uint32_t lon = lp->getLongitude();
+        uint32_t alt = lp->getAltitude();
+
+        // Check if any of the remaining gps values changed
+        if (hasFix != hadFix || // GPS
+            sats != prevSats || // Sats
+            lat != prevLat ||   // Latitude
+            lon != prevLon ||   // Longitude
+            alt != prevAlt)     // Altitude
+        {
+            update = true;   // Need to update display
+            hadFix = hasFix; // Store changed values
+            prevSats = sats;
+            prevLat = lat;
+            prevLon = lon;
+            prevAlt = alt;
+        }
+    }
+
+    // Actually request the update, if needed
+    if (update) {
+        requestUpdate();
+        requestAutoshow(); // Not sure why anyone would want this, but allow for it regardless
+    }
+
+    return OSThread::interval; // Same delay before next execution
+}
+
+void InkCore::GPSInfo::onRender()
+{
+    // Applet name, in bar at top of our canvas
+    drawHeader("GPS Info");
+
+    uint16_t infoHeight = height() - getHeaderHeight();
+    int16_t top = getHeaderHeight();
+
+    // Decide whether we can fit medium font
+    setFont(fontMedium);
+    bool squish = false;
+    if (infoHeight < 6 * getLineHeight()) {
+        setFont(fontSmall);
+        squish = true;
+    }
+
+#ifdef PIN_GPS_SWITCH
+    bool hasSwitch = true;
+    bool isSwitchOn = digitalRead(PIN_GPS_SWITCH);
+    bool isAppOn = getGPSState();
+    bool isOn = (isSwitchOn && isAppOn);
+#else
+    bool hasSwitch = false;
+    bool isAppOn = getGPSState();
+    bool isSwitchOn = false;
+    bool isOn = (isAppOn);
+#endif
+
+    // Titles, left side
+    // ------------------
+
+    const char *strPower = "Power";
+    const char *strState = "State";
+    const char *strSats = "Sats";
+    const char *strLat = "Lat";
+    const char *strLong = "Long";
+    const char *strAlt = "Alt";
+
+    const uint16_t wStrPower = getUTF8Width(strPower);
+    const uint16_t wStrState = getUTF8Width(strState);
+    const uint16_t wStrSats = getUTF8Width(strSats);
+    const uint16_t wStrLat = getUTF8Width(strLat);
+    const uint16_t wStrLong = getUTF8Width(strLong);
+    const uint16_t wStrAlt = getUTF8Width(strAlt);
+
+    uint16_t wTitle = 0;
+    wTitle = max(wTitle, wStrPower);
+    wTitle = max(wTitle, wStrState);
+    if (isOn) {
+        wTitle = max(wTitle, wStrSats);
+        wTitle = max(wTitle, wStrLat);
+        wTitle = max(wTitle, wStrLong);
+        wTitle = max(wTitle, wStrAlt);
+    }
+
+    const uint16_t lh = getLineHeight();
+    const uint16_t xPad = lh / 3;
+    const uint16_t yPad = squish ? 0 : lh / 4; // Pack lines closer together if we don't have much room
+    const uint16_t ySp = lh + yPad;            // Y Spacing
+
+    printAt(0, top + yPad, strPower);
+    printAt(0, top + yPad + (1 * ySp), strState);
+    if (isOn) {
+        printAt(0, top + yPad + (2 * ySp), strSats);
+        printAt(0, top + yPad + (3 * ySp), strLat);
+        printAt(0, top + yPad + (4 * ySp), strLong);
+        printAt(0, top + yPad + (5 * ySp), strAlt);
+    }
+
+    // Draw a dashed divider between title and value section
+    // ------------------------------------------------------
+
+    const int16_t xDiv = wTitle + xPad;
+    for (int16_t y = top + 3; y < Y(1.0); ++y) { // Manual padding at top, in case squash
+        if (!(y % 5))
+            drawPixel(xDiv, y, BLACK); // Every fifth pixel
+    }
+
+    // Print info on right
+    // -------------------
+
+    const int16_t xInfo = xDiv + (2 * xPad);
+
+    // Power
+    const char *strPowerVal;
+    if (isOn)
+        strPowerVal = "On";
+    else if (hasSwitch && isSwitchOn && !isAppOn)
+        strPowerVal = "Off (App)";
+    else
+        strPowerVal = "Off";
+
+    // State
+    const char *strStateVal;
+    if (lp == NULL)
+        strStateVal = "Failure";
+    else if (!lp->isValid())
+        strStateVal = "No Fix";
+    else
+        strStateVal = "Fix";
+
+    printAt(xInfo, top + yPad, strPowerVal);
+    printAt(xInfo, top + yPad + (1 * ySp), strStateVal);
+
+    // Only print gps data if it's powered on and working
+    if (isOn && lp) {
+        // Note: divide by 1E6 because lat and lon are stored as integers
+
+        // Latitude
+        char strLatVal[9] = {0}; // -XX.XXXX'\0'
+        snprintf(strLatVal, 8, "%.4lf", lp->getLatitude() / 1E6);
+
+        // Longitude
+        char strLongVal[9] = {0};
+        snprintf(strLongVal, 8, "%.4lf", lp->getLongitude() / 1E6);
+
+        printAt(xInfo, top + yPad + (2 * ySp), to_string(lp->satellitesCount()));
+        printAt(xInfo, top + yPad + (3 * ySp), strLatVal);
+        printAt(xInfo, top + yPad + (4 * ySp), strLongVal);
+        printAt(xInfo, top + yPad + (5 * ySp), to_string(lp->getAltitude()) + "m"); // TODO: imperial units
+    }
+}
+
+// From the stock companion radio UI (UITask::getGPSState)
+bool InkCore::GPSInfo::getGPSState()
+{
+    int32_t num = sensors.getNumSettings();
+    for (int32_t i = 0; i < num; i++) {
+        if (strcmp(sensors.getSettingName(i), "gps") == 0) {
+            return !strcmp(sensors.getSettingValue(i), "1");
+        }
+    }
+    return false;
+}
