@@ -123,24 +123,21 @@ void InkCore::NoiseFloorApplet::onRender()
     const uint16_t wLabelQuiet = getUTF8Width(labelQuiet.c_str());
     const uint16_t wPadLabel = 2;
 
-    // Print max and min labels
-    // Bolden if current value is either max or min
+    // Print max and/or min labels
     // Todo: tidy this?
-    printAt(X(1.0) - wPadLabel, yTop - 2, "Max " + to_string(loudest) + "dBm", RIGHT, BOTTOM);
-    if (noiseObservations.front() == loudest)
-        printAt(X(1.0) - wPadLabel - 1, yTop - 2, "Max " + to_string(loudest) + "dBm", RIGHT, BOTTOM);
+    if (noiseObservations.front() != loudest)
+        printAt(X(1.0) - wPadLabel, yTop - 2, "Max " + to_string(loudest) + "dBm", RIGHT, BOTTOM);
 
-    printAt(X(1.0) - wPadLabel, yBot + 2, "Min " + to_string(quietest) + "dBm", RIGHT, TOP);
-    if (noiseObservations.front() == quietest)
-        printAt(X(1.0) - wPadLabel - 1, yBot + 2, "Min " + to_string(quietest) + "dBm", RIGHT, TOP);
+    if (noiseObservations.front() != quietest)
+        printAt(X(1.0) - wPadLabel, yBot + 2, "Min " + to_string(quietest) + "dBm", RIGHT, TOP);
 
     // Print the current noise floor right of the rightmost marker
     // ------------------------------------------------------------
 
     setFont(fontLabel);
     uint16_t lhLabel = getLineHeight(); // Need to measure this now too, before font changes again
-    printAt(X(1.0) - wPadLabel, (yTop + yBot) / 2, label, RIGHT, MIDDLE);
-    printAt(X(1.0) - wPadLabel - 1, (yTop + yBot) / 2, label, RIGHT, MIDDLE); // Double print for faux bold
+    printAt(X(1.0) - wPadLabel, yPoint, label, RIGHT, MIDDLE);
+    printAt(X(1.0) - wPadLabel - 1, yPoint, label, RIGHT, MIDDLE); // Double print for faux bold
 }
 
 // Our thread's task, to be run periodically
