@@ -24,6 +24,7 @@ void InkCore::GPSInfo::onBackground()
 // Poll GPS. If any values have changed update display
 int32_t InkCore::GPSInfo::runOnce()
 {
+    uint32_t now = millis();
     bool update = false;
 
     // Check power state
@@ -45,30 +46,53 @@ int32_t InkCore::GPSInfo::runOnce()
 
     // Only if we actually have a gps
     if (lp) {
-        bool hasFix = lp->isValid();
-        uint32_t sats = lp->satellitesCount();
-        uint32_t lat = lp->getLatitude();
-        uint32_t lon = lp->getLongitude();
-        uint32_t alt = lp->getAltitude();
+        const bool hasFix = lp->isValid();
+        const uint32_t sats = lp->satellitesCount();
+        const double lat = lp->getLatitude() / 1E6;
+        const double lon = lp->getLongitude() / 1E6;
+        const double alt = lp->getAltitude() / 1000.0;
 
-        // Check if any of the remaining gps values changed
-        if (hasFix != hadFix || // GPS
-            sats != prevSats || // Sats
-            lat != prevLat ||   // Latitude
-            lon != prevLon ||   // Longitude
-            alt != prevAlt)     // Altitude
-        {
-            update = true;   // Need to update display
-            hadFix = hasFix; // Store changed values
-            prevSats = sats;
-            prevLat = lat;
-            prevLon = lon;
-            prevAlt = alt;
+        // Check if lost or found GPS lock
+        if (hasFix != hadFix) {
+            update = true;
+            hadFix = hasFix;
+        }
+
+        // Rate limit updating the remaining values
+        const bool tooSoonForUpdate = (now - prevUpdateMs < 60 * 1000UL);
+        if (!tooSoonForUpdate) {
+            // Satellite count
+            if (sats != prevSats) {
+                update = true;
+                prevSats = sats;
+            }
+
+            // Check if following values have changed enough that they will draw differently
+            // (as a result of rounding)
+
+            // Latitude
+            if (lat - prevLat >= 0.001 || lat - prevLat <= -0.001) {
+                update = true;
+                prevLat = lat;
+            }
+
+            // Longitude
+            if (lon - prevLon >= 0.001 || lon - prevLon <= -0.001) {
+                update = true;
+                prevLon = lon;
+            }
+
+            // Altitude
+            if (alt - prevAlt >= 1 || alt - prevAlt <= -1) {
+                update = true;
+                prevAlt = alt;
+            }
         }
     }
 
     // Actually request the update, if needed
     if (update) {
+        prevUpdateMs = now;
         requestUpdate();
         requestAutoshow(); // Not sure why anyone would want this, but allow for it regardless
     }
@@ -138,7 +162,7 @@ void InkCore::GPSInfo::onRender()
 
     printAt(0, top + yPad, strPower);
     printAt(0, top + yPad + (1 * ySp), strState);
-    if (isOn) {
+    if (isOn && lp && lp->isValid()) { // If on, and has gps lock
         printAt(0, top + yPad + (2 * ySp), strSats);
         printAt(0, top + yPad + (3 * ySp), strLat);
         printAt(0, top + yPad + (4 * ySp), strLong);
@@ -180,8 +204,8 @@ void InkCore::GPSInfo::onRender()
     printAt(xInfo, top + yPad, strPowerVal);
     printAt(xInfo, top + yPad + (1 * ySp), strStateVal);
 
-    // Only print gps data if it's powered on and working
-    if (isOn && lp) {
+    // Only print gps data if it's powered on and has lock
+    if (isOn && lp && lp->isValid()) {
         // Note: divide by 1E6 because lat and lon are stored as integers
 
         // Latitude
@@ -195,7 +219,9 @@ void InkCore::GPSInfo::onRender()
         printAt(xInfo, top + yPad + (2 * ySp), to_string(lp->satellitesCount()));
         printAt(xInfo, top + yPad + (3 * ySp), strLatVal);
         printAt(xInfo, top + yPad + (4 * ySp), strLongVal);
-        printAt(xInfo, top + yPad + (5 * ySp), to_string(lp->getAltitude()) + "m"); // TODO: imperial units
+        printAt(xInfo, top + yPad + (5 * ySp), to_string(lp->getAltitude() / 1000) + "m"); // TODO: imperial units
+
+        MESH_DEBUG_PRINTLN("alt=%d", lp->getAltitude());
     }
 }
 
