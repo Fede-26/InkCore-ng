@@ -13,6 +13,7 @@
 #include "Mesh.h"
 #include "helpers/ContactInfo.h"
 
+#include <list>
 #include <string>
 #include <u8g2_fonts.h>
 #include <vector>

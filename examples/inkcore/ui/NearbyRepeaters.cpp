@@ -132,7 +132,7 @@ void InkCore::NearbyRepeaters::storeObservation(uint8_t *pathHash, uint8_t pathH
 
     // Add the new entry
     if (observations.size() < MAX_NEARBY_REPEATER_OBS) {
-        observations.push_front(RepeaterObservation());
+        observations.push_front(NodeObservation());
         observations.front().id = bestMatch.id;
         observations.front().timestamp = the_mesh.getRTCClock()->getCurrentTime();
     }
@@ -146,7 +146,7 @@ int32_t InkCore::NearbyRepeaters::runOnce()
     uint8_t sizeBefore = observations.size();
     auto toErase = std::remove_if(observations.begin(), // Start
                                   observations.end(),   // End
-                                  [rtcNow](RepeaterObservation obs) {
+                                  [rtcNow](NodeObservation obs) {
                                       return (rtcNow > obs.timestamp + OBSERVATION_LIFETIME_SECONDS); // Delete if
                                   });
     observations.erase(toErase, observations.end());
@@ -158,4 +158,9 @@ int32_t InkCore::NearbyRepeaters::runOnce()
 uint32_t InkCore::NearbyRepeaters::getCount()
 {
     return observations.size();
+}
+
+std::list<InkCore::NodeObservation> InkCore::NearbyRepeaters::getList()
+{
+    return observations;
 }

@@ -334,6 +334,11 @@ uint32_t InkCore::UI::getNearbyRepeaterCount()
     return nearbyRepeaters->getCount();
 }
 
+std::list<InkCore::NodeObservation> InkCore::UI::getNearbyRepeaterObservations()
+{
+    return nearbyRepeaters->getList();
+}
+
 // Get a system applet by its name
 // This isn't particularly elegant, but it does avoid:
 // - passing around a big set of references
