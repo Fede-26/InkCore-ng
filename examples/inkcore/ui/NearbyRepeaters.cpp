@@ -86,9 +86,9 @@ void InkCore::NearbyRepeaters::storeObservation(uint8_t *pathHash, uint8_t pathH
         }
 
         // Compare by distances, if known
-        if (bestMatch.gps_lat != 0 && bestMatch.gps_lon != 0       // best match has position
-            && candidate.gps_lat != 0 && candidate.gps_lon != 0    // candidate has position
-            && sensors.node_lat != 0.0 && sensors.node_lon != 0.0) // our node has position
+        if ((bestMatch.gps_lat != 0 || bestMatch.gps_lon != 0)       // best match has position
+            && (candidate.gps_lat != 0 || candidate.gps_lon != 0)    // candidate has position
+            && (sensors.node_lat != 0.0 || sensors.node_lon != 0.0)) // our node has position
         {
             double distanceToBestMatch =
                 MapUtils::latLongToMeter(sensors.node_lat, sensors.node_lon, bestMatch.gps_lat / 1E6, bestMatch.gps_lon / 1E6);
