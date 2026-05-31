@@ -50,10 +50,10 @@ void InkCore::NearbyRepeaters::onPacket(mesh::Packet *packet)
     // Grab the hash of the last hop
     memcpy(&hash, path, hash_size);
 
-    storeObservation(hash, hash_size);
+    storeObservation(hash, hash_size, packet->getSNR());
 }
 
-void InkCore::NearbyRepeaters::storeObservation(uint8_t *pathHash, uint8_t pathHashSize)
+void InkCore::NearbyRepeaters::storeObservation(uint8_t *pathHash, uint8_t pathHashSize, float snr)
 {
     // Find best matching contact (possible path conflict)
     // ===================================================
@@ -135,6 +135,7 @@ void InkCore::NearbyRepeaters::storeObservation(uint8_t *pathHash, uint8_t pathH
         observations.push_front(NodeObservation());
         observations.front().id = bestMatch.id;
         observations.front().timestamp = the_mesh.getRTCClock()->getCurrentTime();
+        observations.front().snr = snr;
     }
 }
 

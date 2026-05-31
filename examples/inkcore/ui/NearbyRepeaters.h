@@ -31,7 +31,7 @@ class NearbyRepeaters : OSThread
 
   private:
     int32_t runOnce() override; // To purge expired entries from list
-    void storeObservation(uint8_t *pathHash, uint8_t pathHashSize);
+    void storeObservation(uint8_t *pathHash, uint8_t pathHashSize, float snr);
 
     std::list<NodeObservation> observations;
 };
