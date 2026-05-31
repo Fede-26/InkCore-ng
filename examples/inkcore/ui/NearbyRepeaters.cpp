@@ -1,5 +1,6 @@
 #include "./NearbyRepeaters.h"
 #include "./MapUtils.h"
+#include "./UI.h"
 
 #include "MyMesh.h"
 #include "helpers/ContactInfo.h"
@@ -137,6 +138,9 @@ void InkCore::NearbyRepeaters::storeObservation(uint8_t *pathHash, uint8_t pathH
         observations.front().timestamp = the_mesh.getRTCClock()->getCurrentTime();
         observations.front().snr = snr;
     }
+
+    // Allow applets to react to this event
+    UI::getInstance()->handleNearbyRepeater(bestMatch);
 }
 
 // Periodically purge old observations

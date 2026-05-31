@@ -155,6 +155,11 @@ void InkCore::UI::handleAdvert(ContactInfo &contact)
     events->onAdvert(contact);
 }
 
+void InkCore::UI::handleNearbyRepeater(ContactInfo &contact)
+{
+    events->onNearbyRepeater(contact);
+}
+
 // Call this to pass a Meshcore text message received from a contact
 void InkCore::UI::handleContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)
 {
