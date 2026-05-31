@@ -378,36 +378,74 @@ uint16_t InkCore::Applet::getTextWidth(const std::string &text)
     return getTextWidth(text.c_str());
 }
 
-// Evaluate SNR and RSSI to qualify signal strength at one of four discrete levels
-// Roughly comparable to values used by the iOS app;
-// I didn't actually go look up the code, just fit to a sample graphic I have of the iOS signal indicator
-InkCore::Applet::SignalStrength InkCore::Applet::getSignalStrength(float snr, float rssi)
+// Evaluate SNR to qualify signal strength at one of four discrete levels
+// Matches values used by Meshcore Open app
+InkCore::Applet::SignalStrength InkCore::Applet::getSignalStrength(float snr)
 {
-    uint8_t score = 0;
+    // Spreading factor
+    uint8_t sf = the_mesh.getNodePrefs()->sf;
 
-    // Give a score for the SNR
-    if (snr > -17.5)
-        score += 2;
-    else if (snr > -26.0)
-        score += 1;
+    switch (sf) {
+    case 7:
+        if (snr >= -2.0)
+            return SignalStrength::SIGNAL_GOOD;
+        if (snr >= -4.0)
+            return SignalStrength::SIGNAL_FAIR;
+        if (snr >= -6.0)
+            return SignalStrength::SIGNAL_BAD;
+        // else
+        return SignalStrength::SIGNAL_NONE;
 
-    // Give a score for the RSSI
-    if (rssi > -115.0)
-        score += 3;
-    else if (rssi > -120.0)
-        score += 2;
-    else if (rssi > -126.0)
-        score += 1;
-
-    // Combine scores, then give a result
-    if (score >= 5)
-        return SIGNAL_GOOD;
-    else if (score >= 4)
-        return SIGNAL_FAIR;
-    else if (score > 0)
-        return SIGNAL_BAD;
-    else
-        return SIGNAL_NONE;
+        // return [ 4.0, -2.0, -4.0, -6.0 ];
+    case 8:
+        if (snr >= -4.0)
+            return SignalStrength::SIGNAL_GOOD;
+        if (snr >= -6.0)
+            return SignalStrength::SIGNAL_FAIR;
+        if (snr >= -8.0)
+            return SignalStrength::SIGNAL_BAD;
+        // else
+        return SignalStrength::SIGNAL_NONE;
+    case 9:
+        if (snr >= -6.0)
+            return SignalStrength::SIGNAL_GOOD;
+        if (snr >= -8.0)
+            return SignalStrength::SIGNAL_FAIR;
+        if (snr >= -10.0)
+            return SignalStrength::SIGNAL_BAD;
+        // else
+        return SignalStrength::SIGNAL_NONE;
+    case 10:
+        if (snr >= -8.0)
+            return SignalStrength::SIGNAL_GOOD;
+        if (snr >= -10.0)
+            return SignalStrength::SIGNAL_FAIR;
+        if (snr >= -13.0)
+            return SignalStrength::SIGNAL_BAD;
+        // else
+        return SignalStrength::SIGNAL_NONE;
+    case 11:
+        if (snr >= -10.0)
+            return SignalStrength::SIGNAL_GOOD;
+        if (snr >= -12.5)
+            return SignalStrength::SIGNAL_FAIR;
+        if (snr >= -15.0)
+            return SignalStrength::SIGNAL_BAD;
+        // else
+        return SignalStrength::SIGNAL_NONE;
+    case 12:
+        if (snr >= -12.5)
+            return SignalStrength::SIGNAL_GOOD;
+        if (snr >= -15.0)
+            return SignalStrength::SIGNAL_FAIR;
+        if (snr >= -18.0)
+            return SignalStrength::SIGNAL_BAD;
+        // else
+        return SignalStrength::SIGNAL_NONE;
+    default:
+        MESH_DEBUG_PRINTLN("WARN: spreading factor not handled by getSignalStrength");
+        return SignalStrength::SIGNAL_UNKNOWN;
+    };
 }
 
 /* // Apply the standard "node id" formatting to a nodenum int: !0123abdc
@@ -646,7 +684,7 @@ uint16_t InkCore::Applet::getActiveNodeCount()
     return count;
 } */
 
-/* // Get an abbreviated, human readable, distance string
+// Get an abbreviated, human readable, distance string
 // Honors config.display.units, to offer both metric and imperial
 std::string InkCore::Applet::localizeDistance(uint32_t meters)
 {
@@ -657,7 +695,7 @@ std::string InkCore::Applet::localizeDistance(uint32_t meters)
     std::string localized;
 
     // Imperial
-    if (config.display.units == meshtastic_Config_DisplayConfig_DisplayUnits_IMPERIAL) {
+    if (false /*todo: setting for imperial units*/) {
         uint32_t feet = meters * FEET_PER_METER;
         // Distant (miles, rounded)
         if (feet > FEET_PER_MILE / 2) {
@@ -686,7 +724,7 @@ std::string InkCore::Applet::localizeDistance(uint32_t meters)
     }
 
     return localized;
-} */
+}
 
 // Print text with a "faux bold" effect, by drawing it multiple times, offsetting slightly
 void InkCore::Applet::printThick(int16_t xCenter, int16_t yCenter, const std::string &text, uint8_t thicknessX,
