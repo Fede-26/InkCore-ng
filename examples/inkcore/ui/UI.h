@@ -10,6 +10,8 @@
 
 #include "./EInk/EInk.h"
 
+#include "NearbyRepeaters.h"
+
 #include "Mesh.h"
 #include "helpers/ContactInfo.h"
 
@@ -117,6 +119,7 @@ class UI
     uint16_t height();                   // From E-Ink driver
     std::vector<Tile *> getEmptyTiles(); // From WindowManager
     uint32_t getNearbyRepeaterCount();
+    std::list<NodeObservation> getNearbyRepeaterObservations();
 
     // Applets
 
