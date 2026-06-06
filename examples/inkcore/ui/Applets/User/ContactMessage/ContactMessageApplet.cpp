@@ -9,7 +9,7 @@ void InkCore::ContactMessageApplet::onContactMessage(const ContactInfo &from, me
 
     // Store message content
     this->text = text;
-    this->name = name;
+    this->name = from.name;
     this->timestamp = sender_timestamp;
     hasMessage = true;
 
