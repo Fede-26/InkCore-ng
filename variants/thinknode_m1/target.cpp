@@ -14,6 +14,8 @@
 #include "Applets/User/AllMessage/AllMessageApplet.h"
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
 
+#include "Fonts/NotoUniMoji20px.h"
+
 #include "Inputs/TwoButton.h"
 #include "EInk/GDEY0154D67.h"
 
@@ -192,12 +194,12 @@ void inkcore_init() {
 
   // Select fonts
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
-  Applet::fontMedium = AppletFont(u8g2_font_helvR10_te, 5, 16);
-  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
+  Applet::fontMedium = AppletFont(NotoUniMoji20px, 6, 20);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
 
   // Customize default settings
-  ui->persistence->settings.userTiles.count = 2;
-  ui->persistence->settings.userTiles.maxCount = 2;              // Two applets side-by-side
+  ui->persistence->settings.userTiles.count = 1;
+  ui->persistence->settings.userTiles.maxCount = 1;              // Two applets side-by-side
   ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device definitely has a battery
 
   // Todo: frontlight
