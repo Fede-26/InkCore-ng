@@ -69,16 +69,6 @@ void InkCore::ContactMessageApplet::onRender()
     // Extra gap below the header
     int16_t textTop = headerDivY + padDivH;
 
-    // Attempt to print with fontMedium
-    uint32_t textHeight;
     setFont(fontMedium);
-    textHeight = getWrappedTextHeight(0, width(), text);
-    if (headerDivY + 1 + textHeight <= (uint32_t)height()) {
-        printWrapped(0, textTop, width(), text);
-        return;
-    }
-
-    // Fallback (too large): print with fontSmall
-    setFont(fontSmall);
     printWrapped(0, textTop, width(), text);
 }
