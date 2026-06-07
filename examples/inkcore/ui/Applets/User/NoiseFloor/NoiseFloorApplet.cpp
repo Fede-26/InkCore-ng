@@ -65,8 +65,9 @@ void InkCore::NoiseFloorApplet::onRender()
         noiseObservations.resize(numPoints);
 
     // Find scale for the graph
-    int32_t loudest = noiseObservations.front();
-    int32_t quietest = noiseObservations.back();
+    // This scale persists between runs
+    static int32_t loudest = noiseObservations.front();
+    static int32_t quietest = noiseObservations.back();
     for (auto noise : noiseObservations) {
         loudest = max(loudest, noise);
         quietest = min(quietest, noise);
