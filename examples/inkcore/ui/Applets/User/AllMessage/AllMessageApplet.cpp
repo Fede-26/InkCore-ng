@@ -2,6 +2,8 @@
 
 #include "MyMesh.h"
 
+#include "assert.h"
+
 void InkCore::AllMessageApplet::onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp,
                                                  const char *text)
 {
@@ -98,24 +100,17 @@ void InkCore::AllMessageApplet::onRender()
     // Extra gap below the header
     int16_t textTop = headerDivY + padDivH;
 
-    // Attempt to print with fontLarge
+    // Attempt to print with fontMedium
     uint32_t textHeight;
-    setFont(fontLarge);
-    textHeight = getWrappedTextHeight(0, width(), text);
-    if (textHeight <= (uint32_t)height()) {
-        printWrapped(0, textTop, width(), text);
-        return;
-    }
-
-    // Fallback (too large): attempt to print with fontMedium
     setFont(fontMedium);
     textHeight = getWrappedTextHeight(0, width(), text);
-    if (textHeight <= (uint32_t)height()) {
+    if (headerDivY + 1 + textHeight <= (uint32_t)height()) {
         printWrapped(0, textTop, width(), text);
         return;
     }
 
     // Fallback (too large): print with fontSmall
+    // Note that this font likely has no extended character support
     setFont(fontSmall);
     printWrapped(0, textTop, width(), text);
 }

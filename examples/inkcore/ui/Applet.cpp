@@ -553,7 +553,7 @@ uint32_t InkCore::Applet::getWrappedTextHeight(int16_t left, uint16_t width, con
 
     // Note: printWrapped() offsets the initial cursor position for our custom AppletFont offsets,
     // so we need to account for that when determining the height
-    return (getCursorY() - currentFont.yAdjust + (currentFont.customLineHeight / 2));
+    return (getCursorY() + currentFont.yAdjust + (currentFont.customLineHeight / 2));
 }
 
 // Fill a region with sparse diagonal lines, to create a pseudo-translucent fill
