@@ -24,7 +24,7 @@ void InkCore::ThreadedMessageApplet::onRender()
 
     // Header text
     std::string headerText;
-    headerText += "Channel ";
+    headerText += "Channel";
     headerText += ": ";
 
     // Grab info about channel
