@@ -136,7 +136,7 @@ void InkCore::Applet::resetDrawingSpace()
     resetCrop();         // Allow pixel from any region of the applet to draw
     setTextColor(BLACK); // Reset text params
     setCursor(0, 0);
-    setFont(fontSmall);
+    setFont(fontMedium);
 }
 
 // Tell InkCore::Renderer that we want to render now
