@@ -49,21 +49,12 @@ class Events
     void onJoystick(JoystickInput direction, bool relative = false); // Input from a 4-direction "joystick style" input device
 
     void shutdown();
-    int beforeReboot(void *unused); // Prepare for reboot
-
-#ifdef ARCH_ESP32
-    int beforeLightSleep(void *unused); // Prepare for light sleep
-#endif
+    void reboot();
 
   private:
     // For convenience
     UI *ui = nullptr;
     Persistence::Settings *settings = nullptr;
-
-    /* #ifdef ESP32
-        // Get notified when the system is entering light sleep
-        CallbackObserver<Events, void *> lightSleepObserver = CallbackObserver<Events, void *>(this, &Events::beforeLightSleep);
-    #endif */
 
     // Get which system applet is currently handling input (if any)
     SystemApplet *getHandler();

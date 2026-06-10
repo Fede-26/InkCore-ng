@@ -102,6 +102,7 @@ class UI
     void rotate();
     void toggleBatteryIcon();
     void shutdown(); // Safe shutdown. Call this.
+    void reboot();
 
     // Updating the display
     // - called by various UI components

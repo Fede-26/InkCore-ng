@@ -1440,6 +1440,7 @@ void MyMesh::handleCmdFrame(size_t len) {
     if (dirty_contacts_expiry) { // is there are pending dirty contacts write needed?
       saveContacts();
     }
+    InkCore::UI::getInstance()->reboot();
     board.reboot();
   } else if (cmd_frame[0] == CMD_GET_BATT_AND_STORAGE) {
     uint8_t reply[11];
@@ -1879,6 +1880,7 @@ void MyMesh::handleCmdFrame(size_t len) {
     if (success) {
       writeOKFrame();
       delay(1000);
+      InkCore::UI::getInstance()->reboot();
       board.reboot();  // doesn't return
     } else {
       writeErrFrame(ERR_CODE_FILE_IO_ERROR);
@@ -2121,6 +2123,7 @@ void MyMesh::checkCLIRescueCmd() {
       }
 
     } else if (strcmp(cli_command, "reboot") == 0) {
+      InkCore::UI::getInstance()->reboot();
       board.reboot();  // doesn't return
     } else {
       Serial.println("  Error: unknown command");

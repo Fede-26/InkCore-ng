@@ -274,6 +274,11 @@ void InkCore::UI::shutdown()
     events->shutdown();
 }
 
+void InkCore::UI::reboot()
+{
+    events->reboot();
+}
+
 // An applet asking for the display to be updated
 // This does not occur immediately
 // Instead, rendering is scheduled ASAP, for the next Renderer::runOnce call

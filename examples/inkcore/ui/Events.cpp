@@ -337,10 +337,6 @@ void InkCore::Events::shutdown()
         sa->onShutdown();
     }
 
-    // User has successful executed a safe shutdown
-    // We don't need to nag at boot anymore
-    settings->tips.safeShutdownSeen = true;
-
     ui->persistence->save();
 
     // No need to save MeshCore datastore at this point
@@ -358,106 +354,22 @@ void InkCore::Events::shutdown()
     board.powerOff();
 }
 
-// Same as shutdown, without drawing the logoApplet
-// Makes sure we don't lose message history / InkCore config
-int InkCore::Events::beforeReboot(void *unused)
+void InkCore::Events::reboot()
 {
-    /*
-        // Notify all applets that we're "shutting down"
-        // They don't need to know that it's really a reboot
-        for (Applet *a : ui->userApplets) {
-            a->onDeactivate();
-            a->onShutdown();
-        }
-        for (SystemApplet *sa : ui->systemApplets) {
-            // Note: no onDeactivate. System applets are always active.
-            sa->onReboot();
-        }
+    // Notify all applets that we're "shutting down"
+    // They don't need to know that it's really a reboot
+    for (Applet *a : ui->userApplets) {
+        a->onDeactivate();
+        a->onShutdown();
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: no onDeactivate. System applets are always active.
+        sa->onReboot();
+    }
 
-        // Save settings to flash, or erase if factory reset in progress
-        if (!eraseOnReboot) {
-            ui->persistence->save();
-            ui->persistence->saveLatestMessage();
-        } else {
-            NicheGraphics::clearFlashData();
-        }
-
-        // Note: no forceUpdate call here
-        // We don't have any final screen to draw, although LogoApplet::onReboot did already display a "rebooting" screen
-
-        return 0; // No special status to report. Ignored anyway by this Observable */
+    // Note: no forceUpdate call here
+    // We don't have any final screen to draw, although LogoApplet::onReboot did already display a "rebooting" screen
 }
-
-// // Callback when a new text message is received
-// // Caches the most recently received message, for use by applets
-// // Rx does not trigger a save to flash, however the data *will* be saved alongside other during shutdown, etc.
-// // Note: this is different from devicestate.rx_text_message, which may contain an *outgoing* message
-// int InkCore::Events::onReceiveTextMessage(const meshtastic_MeshPacket *packet)
-// {
-//     /*    // Short circuit: don't store outgoing messages
-//        if (getFrom(packet) == nodeDB->getNodeNum())
-//            return 0;
-
-//        // Determine whether the message is broadcast or a DM
-//        // Store this info to prevent confusion after a reboot
-//        // Avoids need to compare timestamps, because of situation where "future" messages block newly received, if time
-//        // not set
-//        ui->persistence->latestMessage.wasBroadcast = isBroadcast(packet->to);
-
-//        // Pick the appropriate variable to store the message in
-//        MessageStore::Message *storedMessage = ui->persistence->latestMessage.wasBroadcast
-//                                                   ? &ui->persistence->latestMessage.broadcast
-//                                                   : &ui->persistence->latestMessage.dm;
-
-//        // Store nodenum of the sender
-//        // Applets can use this to fetch user data from nodedb, if they want
-//        storedMessage->sender = packet->from;
-
-//        // Store the time (epoch seconds) when message received
-//        storedMessage->timestamp = getValidTime(RTCQuality::RTCQualityDevice, true); // Current RTC time
-
-//        // Store the channel
-//        // - (potentially) used to determine whether notification shows
-//        // - (potentially) used to determine which applet to focus
-//        storedMessage->channelIndex = packet->channel;
-
-//        // Store the text
-//        // Need to specify manually how many bytes, because source not null-terminated
-//        storedMessage->text =
-//            std::string(&packet->decoded.payload.bytes[0], &packet->decoded.payload.bytes[packet->decoded.payload.size]);
-
-//        return 0; // Tell caller to continue notifying other observers. (No reason to abort this event) */
-// }
-
-// int InkCore::Events::onAdminMessage(AdminModule_ObserverData *data)
-// {
-//     switch (data->request->which_payload_variant) {
-//     // Factory reset
-//     // Two possible messages. One preserves BLE bonds, other wipes. Both should clear InkCore data.
-//     case meshtastic_AdminMessage_factory_reset_device_tag:
-//     case meshtastic_AdminMessage_factory_reset_config_tag:
-//         eraseOnReboot = true;
-//         *data->result = AdminMessageHandleResult::HANDLED;
-//         break;
-
-//     default:
-//         break;
-//     }
-
-//     return 0; // Tell caller to continue notifying other observers. (No reason to abort this event)
-// }
-
-#ifdef ARCH_ESP32
-// Callback for lightSleepObserver
-// Make sure the display is not partway through an update when we begin light sleep
-// This is because some displays require active input from us to terminate the update process, and protect the panel
-// hardware
-int InkCore::Events::beforeLightSleep(void *unused)
-{
-    ui->awaitUpdate();
-    return 0; // No special status to report. Ignored anyway by this Observable
-}
-#endif
 
 InkCore::SystemApplet *InkCore::Events::getHandler()
 {
