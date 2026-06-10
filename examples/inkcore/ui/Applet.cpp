@@ -462,7 +462,7 @@ std::string InkCore::Applet::hexifyNodeNum(NodeNum num)
 void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text)
 {
     // Place the AdafruitGFX cursor to suit our "top" coord
-    setCursor(left, top + currentFont.yAdjust + (currentFont.customLineHeight / 2));
+    setCursor(left, top + currentFont.yAdjust + (getLineHeight() / 2));
 
     // How wide a space character is
     // Used when simulating print, for dimensioning
@@ -553,7 +553,7 @@ uint32_t InkCore::Applet::getWrappedTextHeight(int16_t left, uint16_t width, con
 
     // Note: printWrapped() offsets the initial cursor position for our custom AppletFont offsets,
     // so we need to account for that when determining the height
-    return (getCursorY() + currentFont.yAdjust + (currentFont.customLineHeight / 2));
+    return (getCursorY() - currentFont.yAdjust + (getLineHeight() / 2));
 }
 
 // Fill a region with sparse diagonal lines, to create a pseudo-translucent fill
