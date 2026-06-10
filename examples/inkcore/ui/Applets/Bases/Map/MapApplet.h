@@ -1,12 +1,7 @@
 /*
 
 Base class for Applets which show nodes on a map
-
-Plots position of for a selection of nodes, with north facing up.
-Size of cross represents hops away.
-Our own node is identified with a faded label.
-
-The base applet doesn't handle any events; this is left to the derived applets.
+Tools to plot the relative position of nodes, with north facing up.
 
 */
 
@@ -24,14 +19,27 @@ namespace InkCore
 class MapApplet : public Applet
 {
   public:
-    void onRender() override;
+    virtual void onRender() override = 0;
 
   protected:
+    // A point on the applet's canvas
+    struct Point {
+        int16_t x;
+        int16_t y;
+    };
+
+    void prepare();
+
     virtual bool shouldDrawNode(ContactInfo node) { return true; } // Allow derived applets to filter the nodes
     virtual void getMapCenter(float *lat, float *lng);
     virtual void getMapSize(uint32_t *widthMeters, uint32_t *heightMeters);
 
     bool enoughMarkers(); // Anything to draw?
+    Point getMarkerPoint(float lat, float lng);
+    void plotAllContacts();
+    void drawCross(int16_t x, int16_t y, uint8_t size);
+    uint16_t getMapHeight();
+    int16_t getMapVCenter();
 
   private:
     // Position and size of a marker to be drawn
@@ -42,14 +50,11 @@ class MapApplet : public Applet
 
     Marker calculateMarker(float lat, float lng);
     void calculateAllMarkers();
-    void calculateMapScale();                           // Conversion factor for meters to pixels
-    void drawCross(int16_t x, int16_t y, uint8_t size); // Draw the X used for most markers
+    void calculateMapScale();
 
     float metersToPx = 0; // Conversion factor for meters to pixels
     float latCenter = 0;  // Map center: latitude
     float lngCenter = 0;  // Map center: longitude
-
-    const uint8_t crossSize = 5; // Todo: make this part of a virtual method
 
     std::list<Marker> markers;
     uint32_t widthMeters = 0;  // Map width: meters

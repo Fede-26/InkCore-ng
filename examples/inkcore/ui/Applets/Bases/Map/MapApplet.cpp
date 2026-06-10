@@ -5,23 +5,14 @@
 
 #include <assert.h>
 
-void InkCore::MapApplet::onRender()
+// Call at beginning of onRender
+// Calculates map size and scale
+void InkCore::MapApplet::prepare()
 {
-    // Abort if no markers to render
-    if (!enoughMarkers()) {
-        printAt(X(0.5), Y(0.5) - (getLineHeight() / 2), "Node positions", CENTER, MIDDLE);
-        printAt(X(0.5), Y(0.5) + (getLineHeight() / 2), "will appear here", CENTER, MIDDLE);
-        return;
-    }
-
     // Find center of map
     // - latitude and longitude
-    // - will be placed at X(0.5), Y(0.5)
+    // - will be placed at X(0.5), getMapVCenter()
     getMapCenter(&latCenter, &lngCenter);
-
-    // Calculate North+East distance of each node to map center
-    // - which nodes to use controlled by virtual shouldDrawNode method
-    calculateAllMarkers();
 
     // Set the region shown on the map
     // - default: fit all nodes, plus padding
@@ -31,14 +22,6 @@ void InkCore::MapApplet::onRender()
 
     // Set the metersToPx conversion value
     calculateMapScale();
-
-    // Draw all markers
-    for (Marker m : markers) {
-        int16_t x = X(0.5) + (m.eastMeters * metersToPx);
-        int16_t y = Y(0.5) - (m.northMeters * metersToPx);
-
-        drawCross(x, y, crossSize);
-    }
 }
 
 // Find the center point, in the middle of all node positions
@@ -201,6 +184,10 @@ void InkCore::MapApplet::getMapSize(uint32_t *widthMeters, uint32_t *heightMeter
     *widthMeters = 0;
     *heightMeters = 0;
 
+    // Calculate North+East distance of each node to map center
+    // - which nodes to use controlled by virtual shouldDrawNode method
+    calculateAllMarkers();
+
     // Find the greatest distance horizontally and vertically from map center
     for (Marker m : markers) {
         *widthMeters = max(*widthMeters, (uint32_t)abs(m.eastMeters) * 2);
@@ -255,6 +242,51 @@ bool InkCore::MapApplet::enoughMarkers()
     return false; // No nodes would be drawn (or just the one, uselessly at 0,0)
 }
 
+// Get x and y coords for a specific latitude and longitude
+// Used by derived applets to place specific markers
+InkCore::MapApplet::Point InkCore::MapApplet::getMarkerPoint(float lat, float lng)
+{
+    assert(metersToPx); // Ensure scale in set
+
+    Marker m = calculateMarker(lat, lng);
+
+    Point p;
+    p.x = X(0.5) + (m.eastMeters * metersToPx);
+    p.y = getMapVCenter() - (m.northMeters * metersToPx);
+
+    return p;
+}
+
+void InkCore::MapApplet::plotAllContacts()
+{
+    if (!enoughMarkers()) {
+        printAt(X(0.5), Y(0.5), "Paths will", CENTER, BOTTOM);
+        printAt(X(0.5), Y(0.5), "appear here", CENTER, TOP);
+        return;
+    }
+
+    // Draw all markers
+    for (Marker m : markers) {
+        int16_t x = X(0.5) + (m.eastMeters * metersToPx);
+        int16_t y = getMapVCenter() - (m.northMeters * metersToPx);
+
+        drawCross(x, y, 2);
+        // drawPixel(x, y, BLACK);
+    }
+}
+
+// Offsetting for header
+uint16_t InkCore::MapApplet::getMapHeight()
+{
+    return height() - getHeaderHeight();
+}
+
+// Center of the applet's available area below the header
+int16_t InkCore::MapApplet::getMapVCenter()
+{
+    return getHeaderHeight() + (getMapHeight() / 2);
+}
+
 // Calculate how far north and east of map center each node is
 // Derived applets can control which nodes to calculate (and later, draw) by overriding MapApplet::shouldDrawNode
 void InkCore::MapApplet::calculateAllMarkers()
@@ -267,7 +299,7 @@ void InkCore::MapApplet::calculateAllMarkers()
     ContactInfo node;
     while (iter.hasNext(&the_mesh, node)) {
         // Skip if no position
-        if (!node.gps_lat || !node.gps_lon)
+        if (!node.gps_lat && !node.gps_lon)
             continue;
 
         // Skip if derived applet doesn't want to show this node on the map
@@ -287,7 +319,7 @@ void InkCore::MapApplet::calculateMapScale()
     // - larger = wide, smaller = tall
     // - used to set scale, so that widest map dimension fits in applet
     float mapAspectRatio = (float)widthMeters / heightMeters;
-    float appletAspectRatio = (float)width() / height();
+    float appletAspectRatio = (float)width() / getMapHeight();
 
     // "Shrink to fit"
     // Scale the map so that the largest dimension is fully displayed
@@ -295,7 +327,7 @@ void InkCore::MapApplet::calculateMapScale()
     if (mapAspectRatio > appletAspectRatio)
         metersToPx = (float)width() / widthMeters; // Too wide for applet. Constrain to fit width.
     else
-        metersToPx = (float)height() / heightMeters; // Too tall for applet. Constrain to fit height.
+        metersToPx = (float)getMapHeight() / heightMeters; // Too tall for applet. Constrain to fit height.
 }
 
 // Draw an x, centered on a specific point
