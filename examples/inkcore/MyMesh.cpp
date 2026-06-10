@@ -511,6 +511,22 @@ void MyMesh::sendFloodScoped(const mesh::GroupChannel& channel, mesh::Packet* pk
   sendFloodScoped(*scope, pkt, delay_millis);
 }
 
+void MyMesh::onPeerDataRecv(mesh::Packet* packet, uint8_t type, int sender_idx, const uint8_t* secret, uint8_t* data, size_t len) {
+  BaseChatMesh::onPeerDataRecv(packet, type, sender_idx, secret, data, len);
+
+  // Attempt to find sender and pass to InkCore UI
+  ContactInfo from;
+  if (getContactByIdx(sender_idx, from))
+    InkCore::UI::getInstance()->handlePeerData(packet, type, from);
+}
+
+void MyMesh::onGroupDataRecv(mesh::Packet* packet, uint8_t type, const mesh::GroupChannel& channel, uint8_t* data, size_t len) {
+  BaseChatMesh::onGroupDataRecv(packet, type, channel, data, len);
+
+  // Pass to InkCore UI
+  InkCore::UI::getInstance()->handleGroupData(packet, type, channel);
+}
+
 void MyMesh::onMessageRecv(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp,
                            const char *text) {
   markConnectionActive(from); // in case this is from a server, and we have a connection

@@ -26,6 +26,8 @@ class Events
     void onButtonLong();  // User button: long press
 
     void onPacket(mesh::Packet *packet);
+    void onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from);
+    void onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel);
     void onAdvert(ContactInfo &contact);
     void onNearbyRepeater(ContactInfo &contact);
     void onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text);

@@ -82,7 +82,11 @@ class Applet : public U8G2GFX
     virtual void onForeground() {}
     virtual void onBackground() {}
     virtual void onShutdown() {}
+
     virtual void onPacket(mesh::Packet *packet) {}
+    virtual void onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from) {}
+    virtual void onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel) {}
+
     virtual void onAdvert(ContactInfo &contact) {}
     virtual void onNearbyRepeater(ContactInfo &contact) {}
     virtual void onOfflineQueueChange(uint32_t queueLength) {}

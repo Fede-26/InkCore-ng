@@ -71,6 +71,36 @@ void InkCore::Events::onPacket(mesh::Packet *packet)
     }
 }
 
+void InkCore::Events::onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from)
+{
+    MESH_DEBUG_PRINTLN("InkCore::Events::onPeerData");
+
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onPeerData(packet, type, from);
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onPeerData(packet, type, from);
+    }
+}
+
+void InkCore::Events::onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel)
+{
+    MESH_DEBUG_PRINTLN("InkCore::Events::onGroupData");
+
+    // Notify all applets
+    for (Applet *ua : ui->userApplets) {
+        if (ua->isActive())
+            ua->onGroupData(packet, type, channel);
+    }
+    for (SystemApplet *sa : ui->systemApplets) {
+        // Note: System applets are always active.
+        sa->onGroupData(packet, type, channel);
+    }
+}
+
 void InkCore::Events::onAdvert(ContactInfo &contact)
 {
     // Notify all applets

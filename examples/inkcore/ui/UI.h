@@ -76,6 +76,9 @@ class UI
     // Handle mesh events
 
     void handlePacket(mesh::Packet *packet);
+    void handlePeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from);
+    void handleGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel);
+
     void handleAdvert(ContactInfo &contact);
     void handleNearbyRepeater(ContactInfo &contact);
     void handleContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text);
