@@ -103,6 +103,7 @@ class UI
     void toggleBatteryIcon();
     void shutdown(); // Safe shutdown. Call this.
     void reboot();
+    void erase(); // Remove InkCore's prefs and data
 
     // Updating the display
     // - called by various UI components
