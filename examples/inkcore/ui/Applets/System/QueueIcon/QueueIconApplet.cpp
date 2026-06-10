@@ -40,14 +40,17 @@ int32_t InkCore::QueueIconApplet::runOnce()
 
 void InkCore::QueueIconApplet::onRender()
 {
+    // Need to fill background, seeing how we're drawing overtop another applet
     fillScreen(WHITE);
 
+    // Envelope outline
     drawRect(paddingX,                // Left
              paddingY,                // Top
              X(1.0) - (2 * paddingX), // Width
              Y(1.0) - (2 * paddingY), // Height
              BLACK);
 
+    // Envelope flap
     drawTriangle(paddingX, paddingY,                // Point 0
                  X(0.5), Y(0.5),                    // Point 1
                  X(1.0) - (2 * paddingX), paddingY, // Point 2
