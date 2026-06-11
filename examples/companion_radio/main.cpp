@@ -1,6 +1,7 @@
 #include <Arduino.h>   // needed for PlatformIO
 #include <Mesh.h>
 #include "MyMesh.h"
+#include "Concurrency/OSThread.h"
 
 // Believe it or not, this std C function is busted on some platforms!
 static uint32_t _atoi(const char* sp) {
@@ -85,19 +86,9 @@ static uint32_t _atoi(const char* sp) {
   #error "need to define a serial interface"
 #endif
 
-/* GLOBAL OBJECTS */
-#ifdef DISPLAY_CLASS
-  #include "UITask.h"
-  UITask ui_task(&board, &serial_interface);
-#endif
-
 StdRNG fast_rng;
 SimpleMeshTables tables;
-MyMesh the_mesh(radio_driver, fast_rng, rtc_clock, tables, store
-   #ifdef DISPLAY_CLASS
-      , &ui_task
-   #endif
-);
+MyMesh the_mesh(radio_driver, fast_rng, rtc_clock, tables, store);
 
 /* END GLOBAL OBJECTS */
 
@@ -108,20 +99,14 @@ void halt() {
 void setup() {
   Serial.begin(115200);
 
-  board.begin();
-
-#ifdef DISPLAY_CLASS
-  DisplayDriver* disp = NULL;
-  if (display.begin()) {
-    disp = &display;
-    disp->startFrame();
-  #ifdef ST7789
-    disp->setTextSize(2);
+  #ifdef MESH_DEBUG
+  // Wait 4 seconds for serial to connect
+  delay(4000);
+  MESH_DEBUG_PRINTLN("InkCore Starting");
+  delay(4000);
   #endif
-    disp->drawTextCentered(disp->width() / 2, 28, "Loading...");
-    disp->endFrame();
-  }
-#endif
+
+  board.begin();
 
   if (!radio_init()) { halt(); }
 
@@ -142,13 +127,7 @@ void setup() {
   #endif
   #endif
   store.begin();
-  the_mesh.begin(
-    #ifdef DISPLAY_CLASS
-        disp != NULL
-    #else
-        false
-    #endif
-  );
+  the_mesh.begin();
 
 #ifdef BLE_PIN_CODE
   serial_interface.begin(BLE_NAME_PREFIX, the_mesh.getNodePrefs()->node_name, the_mesh.getBLEPin());
@@ -159,13 +138,7 @@ void setup() {
 #elif defined(RP2040_PLATFORM)
   LittleFS.begin();
   store.begin();
-  the_mesh.begin(
-    #ifdef DISPLAY_CLASS
-        disp != NULL
-    #else
-        false
-    #endif
-  );
+  the_mesh.begin();
 
   //#ifdef WIFI_SSID
   //  WiFi.begin(WIFI_SSID, WIFI_PWD);
@@ -185,13 +158,7 @@ void setup() {
 #elif defined(ESP32)
   SPIFFS.begin(true);
   store.begin();
-  the_mesh.begin(
-    #ifdef DISPLAY_CLASS
-        disp != NULL
-    #else
-        false
-    #endif
-  );
+  the_mesh.begin();
 
 #ifdef WIFI_SSID
   board.setInhibitSleep(true);   // prevent sleep when WiFi is active
@@ -217,16 +184,12 @@ void setup() {
   the_mesh.applyGpsPrefs();
 #endif
 
-#ifdef DISPLAY_CLASS
-  ui_task.begin(disp, &sensors, the_mesh.getNodePrefs());  // still want to pass this in as dependency, as prefs might be moved
-#endif
+  inkcore_init();
 }
 
 void loop() {
   the_mesh.loop();
   sensors.loop();
-#ifdef DISPLAY_CLASS
-  ui_task.loop();
-#endif
+  InkCore::OSThread::loop(); // Pseudo-threading layer
   rtc_clock.tick();
 }
