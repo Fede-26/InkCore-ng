@@ -33,10 +33,10 @@ int32_t InkCore::BatteryIconApplet::runOnce()
 #endif
     const uint32_t minMilliVolts = BATT_MIN_MILLIVOLTS;
     const uint32_t maxMilliVolts = BATT_MAX_MILLIVOLTS;
-    const uint8_t newSoc = ((board.getBattMilliVolts() - minMilliVolts) * 100) / (maxMilliVolts - minMilliVolts);
+    const int8_t newSoc = max(0, ((board.getBattMilliVolts() - minMilliVolts) * 100) / (maxMilliVolts - minMilliVolts));
 
     // Round to the nearest 10%
-    const uint8_t newSocRounded = ((newSoc + 5) / 10) * 10;
+    const int8_t newSocRounded = max(0, ((newSoc + 5) / 10) * 10);
 
     // If rounded value has changed, trigger a display update
     // It's okay to requestUpdate before we store the new value, as the update won't run until next loop()
