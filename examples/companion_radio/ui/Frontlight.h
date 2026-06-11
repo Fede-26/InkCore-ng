@@ -1,0 +1,41 @@
+/*
+
+    Singleton class
+    On-demand control of a display's light, connected to a GPIO
+    Initial use case is control of T-Echo's frontlight, via the capacitive touch button
+
+*/
+
+#pragma once
+
+#include <Arduino.h>
+
+namespace InkCore
+{
+
+class Frontlight
+{
+  public:
+    static Frontlight *getInstance(); // Create or get the singleton instance
+    void setPin(uint8_t pin, bool activeWhen = HIGH);
+
+    void onShutdown(); // On device shutdown
+
+    void peek();  // Frontlight on temporarily, e.g. while button held
+    void latch(); // Frontlight on permanently, e.g. toggled via menu
+    void off();   // Frontlight off. Suitable for both peek and latch
+
+    bool isOn(); // Either peek or latch
+    bool isLatched();
+
+  private:
+    Frontlight() {} // Constructor made private: force use of getInstance
+
+    uint8_t pin = -1;
+    bool logicActive = HIGH; // Is light active HIGH or active LOW
+
+    bool on = false;      // Is light on (either peek or latched)
+    bool latched = false; // Is light latched on
+};
+
+} // namespace InkCore

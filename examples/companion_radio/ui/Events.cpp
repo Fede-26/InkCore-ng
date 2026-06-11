@@ -1,6 +1,7 @@
 #include "./Events.h"
 
 #include "./Applet.h"
+#include "./Frontlight.h"
 #include "./NearbyRepeaters.h"
 #include "./SystemApplet.h"
 
@@ -337,7 +338,10 @@ void InkCore::Events::shutdown()
         sa->onShutdown();
     }
 
-    ui->persistence->save();
+    // Turn off display light, if on
+    Frontlight::getInstance()->onShutdown();
+
+    ui->persistence->save(); // Todo: remove
 
     // No need to save MeshCore datastore at this point
     // Seems that no device-state info is kept
@@ -366,6 +370,9 @@ void InkCore::Events::reboot()
         // Note: no onDeactivate. System applets are always active.
         sa->onReboot();
     }
+
+    // Turn off display light, if on
+    Frontlight::getInstance()->onShutdown();
 
     // Note: no forceUpdate call here
     // We don't have any final screen to draw, although LogoApplet::onReboot did already display a "rebooting" screen

@@ -17,6 +17,7 @@
 #include "Fonts/NotoUniMoji20px.h"
 
 #include "Inputs/TwoButton.h"
+#include "Frontlight.h"
 #include "EInk/GDEY0154D67.h"
 
 
@@ -187,7 +188,10 @@ void inkcore_init() {
   ui->persistence->settings.userTiles.maxCount = 1;              // Two applets side-by-side
   ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device definitely has a battery
 
-  // Todo: frontlight
+  // Setup display frontlight controller
+  // Note: button is attached further down
+  Frontlight *frontlight = Frontlight::getInstance();
+  frontlight->setPin(DISP_BACKLIGHT);
 
   // Todo: applets
   ui->addApplet("Basic", new InkCore::BasicExampleApplet, true, false, 0);
@@ -211,26 +215,24 @@ void inkcore_init() {
   // #0: Main User Button
   // Labeled "Page Turn Button" by manual
   buttons->setWiring(0, PIN_BUTTON1);
-  buttons->setTiming(0, 50, 500); // Todo: confirm 50ms is adequate debounce
+  buttons->setTiming(0, 50, 500);
   buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
   buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
 
-  /*
   // #1: Aux Button
   // Labeled "Function Button" by manual
-  // Todo: additional features
+  // Frontlight for display
   buttons->setWiring(1, PIN_BUTTON2);
   buttons->setTiming(1, 50, 500); // 500ms before latch
-  buttons->setHandlerDown(1, [backlight]() { backlight->peek(); });
-  buttons->setHandlerLongPress(1, [backlight]() {
-      backlight->latch();
-      playBoop();
+  buttons->setHandlerDown(1, [frontlight]() { frontlight->peek(); });
+  buttons->setHandlerLongPress(1, [frontlight]() {
+      frontlight->latch();
+      // playBoop();
   });
-  buttons->setHandlerShortPress(1, [backlight]() {
-      backlight->off();
-      playChirp();
+  buttons->setHandlerShortPress(1, [frontlight]() {
+      frontlight->off();
+      // playChirp();
   });
-  */
 
   // Begin handling button events
   buttons->start();

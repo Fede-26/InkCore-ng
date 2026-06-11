@@ -1,3 +1,4 @@
+#include "Frontlight.h"
 #include "Persistence.h"
 #include "SystemApplet.h"
 #include "UI.h"
@@ -31,7 +32,7 @@ class MenuApplet : public SystemApplet, public OSThread
     void goBack();      // Up one menu layer
 
   protected:
-    // Drivers::LatchingBacklight *backlight = nullptr; // Convenient access to the backlight singleton
+    Frontlight *frontlight = nullptr; // Convenient access to the backlight singleton
 
     int32_t runOnce() override;
 

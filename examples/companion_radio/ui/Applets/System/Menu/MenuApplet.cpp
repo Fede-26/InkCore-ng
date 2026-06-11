@@ -14,13 +14,9 @@ InkCore::MenuApplet::MenuApplet() : OSThread("MenuApplet")
     // No timer tasks at boot
     OSThread::disable();
 
-    /*
-    // Note: don't get instance if we're not actually using the backlight,
-    // or else you will unintentionally instantiate it
-    if (settings->optionalMenuItems.backlight) {
-        backlight = Drivers::LatchingBacklight::getInstance();
+    if (settings->optionalMenuItems.frontlight) {
+        frontlight = Frontlight::getInstance();
     }
-    */
 
     /*
     // Initialize the Canned Message store
@@ -42,16 +38,14 @@ void InkCore::MenuApplet::onForeground()
     assert(pagePath.empty());
     showPage(MenuPage::ROOT);
 
-    /*
-    // If device has a backlight which isn't controlled by aux button:
-    // backlight on always when menu opens.
+    // If device has a display light which isn't controlled by aux button:
+    // frontlight on always when menu opens.
     // Courtesy to T-Echo users who removed the capacitive touch button
-    if (settings->optionalMenuItems.backlight) {
-        assert(backlight);
-        if (!backlight->isOn())
-            backlight->peek();
+    if (settings->optionalMenuItems.frontlight) {
+        assert(frontlight);
+        if (!frontlight->isOn())
+            frontlight->peek();
     }
-    */
 
     // Prevent user applets requesting update while menu is open
     // Handle button input with this applet
@@ -78,16 +72,14 @@ void InkCore::MenuApplet::onBackground()
     // We had collected this data in case we needed to goBack, up one menu layer (joystick etc)
     pagePath.clear();
 
-    /*
     // If device has a backlight which isn't controlled by aux button:
     // Item in options submenu allows keeping backlight on after menu is closed
     // If this item is deselected we will turn backlight off again, now that menu is closing
-    if (settings->optionalMenuItems.backlight) {
-        assert(backlight);
-        if (!backlight->isLatched())
-            backlight->off();
+    if (settings->optionalMenuItems.frontlight) {
+        assert(frontlight);
+        if (!frontlight->isLatched())
+            frontlight->off();
     }
-    */
 
     // Stop the auto-timeout
     OSThread::disable();
@@ -228,17 +220,15 @@ void InkCore::MenuApplet::execute(MenuItem item)
         ui->toggleBatteryIcon();
         break;
 
-    case TOGGLE_BACKLIGHT:
-        /*
-        // Note: backlight is already on in this situation
+    case TOGGLE_FRONTLIGHT:
+        // Note: light is already on in this situation
         // We're marking that it should *remain* on once menu closes
-        assert(backlight);
-        if (backlight->isLatched())
-            backlight->off();
+        assert(frontlight);
+        if (frontlight->isLatched())
+            frontlight->off();
         else
-            backlight->latch();
+            frontlight->latch();
         break;
-        */
 
     case TOGGLE_12H_CLOCK:
         // Todo
@@ -287,14 +277,12 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         break;
 
     case OPTIONS:
-        /*
-        // Optional: backlight
-        if (settings->optionalMenuItems.backlight)
-            items.push_back(MenuItem(backlight->isLatched() ? "Backlight Off" : "Keep Backlight On", // Label
-                                     MenuAction::TOGGLE_BACKLIGHT,                                   // Action
-                                     MenuPage::EXIT                                                  // Exit once complete
+        // Optional: frontlight
+        if (settings->optionalMenuItems.frontlight)
+            items.push_back(MenuItem(frontlight->isLatched() ? "Front Light Off" : "Keep Front Light On", // Label
+                                     MenuAction::TOGGLE_FRONTLIGHT,                                       // Action
+                                     MenuPage::EXIT                                                       // Exit once complete
                                      ));
-        */
 
         /*
         // Optional: GPS

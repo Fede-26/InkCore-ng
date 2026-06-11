@@ -73,10 +73,10 @@ class Persistence
             // If aux button is used to swap between tiles, we have no need for this menu item
             bool nextTile = true;
 
-            // Used if backlight present, and not controlled by AUX button
-            // If this item is added to menu: backlight is always active when menu is open
-            // The added menu items then allows the user to "Keep Backlight On", globally.
-            bool backlight = false;
+            // Used if frontlight present, and not controlled by AUX button
+            // If this item is added to menu: frontlight is always active when menu is open
+            // The added menu items then allows the user to "Keep Front Light On", globally.
+            bool frontlight = false;
         } optionalMenuItems;
 
         // Allows tips to be run once only
