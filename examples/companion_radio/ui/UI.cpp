@@ -45,6 +45,14 @@ void InkCore::UI::setDisplayResilience(uint8_t fastPerFull, float stressMultipli
     renderer->setDisplayResilience(fastPerFull, stressMultiplier);
 }
 
+// Pass MeshCore's serial interface to the InkCore UI
+// This object lives in the example's main.cpp, and there doesn't seem to be a more convenient way to get at it
+// We only need it to enable / disable bluetooth
+void InkCore::UI::setSerialInterface(BaseSerialInterface *serial)
+{
+    this->serial = serial;
+}
+
 // Register a user applet with InkCore
 // A variant's nicheGraphics.h file should instantiate your chosen applets, then pass them to this method
 // Passing an applet to this method is all that is required to make it available to the user in your InkCore build
@@ -360,14 +368,23 @@ std::vector<InkCore::Tile *> InkCore::UI::getEmptyTiles()
     return windowManager->getEmptyTiles();
 }
 
+// The number of heard repeaters to which we have a direct connection
 uint32_t InkCore::UI::getNearbyRepeaterCount()
 {
     return nearbyRepeaters->getCount();
 }
 
+// Names of repeaters we have heard, to which we have a direct connection
 std::list<InkCore::NodeObservation> InkCore::UI::getNearbyRepeaterObservations()
 {
     return nearbyRepeaters->getList();
+}
+
+// MeshCore's serial interface, created in the example's main.cpp file
+BaseSerialInterface *InkCore::UI::getSerialInterface()
+{
+    assert(serial); // Make sure serial was passed during inkcore_init
+    return serial;
 }
 
 // Get a system applet by its name

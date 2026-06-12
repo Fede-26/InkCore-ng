@@ -13,6 +13,7 @@ public:
 #include <helpers/radiolib/CustomSX1262Wrapper.h>
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/SensorManager.h>
+#include <helpers/BaseSerialInterface.h>
 #ifdef DISPLAY_CLASS
 #include <helpers/ui/E213Display.h>
 #include <helpers/ui/MomentaryButton.h>
@@ -31,4 +32,4 @@ extern MomentaryButton user_btn;
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
 
-void inkcore_init();
+void inkcore_init(BaseSerialInterface *serial);

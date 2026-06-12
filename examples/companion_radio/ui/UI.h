@@ -13,6 +13,7 @@
 #include "NearbyRepeaters.h"
 
 #include "Mesh.h"
+#include "helpers/BaseSerialInterface.h"
 #include "helpers/ContactInfo.h"
 
 #include <list>
@@ -49,6 +50,7 @@ class UI
 
     void setDriver(Drivers::EInk *driver);
     void setDisplayResilience(uint8_t fastPerFull = 5, float stressMultiplier = 2.0);
+    void setSerialInterface(BaseSerialInterface *serial);
     void addApplet(const char *name, Applet *a, bool defaultActive = false, bool defaultAutoshow = false, uint8_t onTile = -1);
 
     void begin();
@@ -125,6 +127,7 @@ class UI
     std::vector<Tile *> getEmptyTiles(); // From WindowManager
     uint32_t getNearbyRepeaterCount();
     std::list<NodeObservation> getNearbyRepeaterObservations();
+    BaseSerialInterface *getSerialInterface(); // From main.cpp
 
     // Applets
 
@@ -145,6 +148,8 @@ class UI
     NearbyRepeaters *nearbyRepeaters = nullptr; // Track number of direct repeaters
     Renderer *renderer = nullptr;               // Co-ordinate display updates
     WindowManager *windowManager = nullptr;     // Multiplexing of applets
+
+    BaseSerialInterface *serial; // MeshCore's serial interface
 };
 
 } // namespace InkCore

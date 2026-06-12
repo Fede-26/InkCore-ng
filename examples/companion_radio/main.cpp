@@ -202,7 +202,7 @@ void setup() {
   the_mesh.applyGpsPrefs();
 #endif
 
-  inkcore_init();
+  inkcore_init(&serial_interface);
 
   board.onBootComplete();
 }

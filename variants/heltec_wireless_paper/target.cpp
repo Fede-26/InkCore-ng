@@ -54,7 +54,7 @@ mesh::LocalIdentity radio_new_identity() {
   return mesh::LocalIdentity(&rng); // create new random identity
 }
 
-void inkcore_init() {
+void inkcore_init(BaseSerialInterface *serial) {
   using namespace InkCore;
 
   // Connect display to power
@@ -104,6 +104,9 @@ void inkcore_init() {
     ui->setDisplayResilience(10, 1.5);
   else if (displayModel == EInkDetectionResult::E0213A367) // V1.1.1, V1.2
     ui->setDisplayResilience(15, 3);
+
+  // Pass MeshCore's serial interface, from main.cpp
+  ui->setSerialInterface(serial);
 
   // Select fonts
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);

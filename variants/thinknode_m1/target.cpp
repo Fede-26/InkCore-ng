@@ -154,7 +154,7 @@ bool ThinkNodeM1SensorManager::setSettingValue(const char* name, const char* val
   return false;  // not supported
 }
 
-void inkcore_init() {
+void inkcore_init(BaseSerialInterface *serial) {
   using namespace InkCore;
 
   // SPI
@@ -177,6 +177,9 @@ void inkcore_init() {
   // Set how many FAST updates per FULL update
   // Set how unhealthy additional FAST updates beyond this number are
   ui->setDisplayResilience(10, 2);
+
+  // Pass MeshCore's serial interface, from main.cpp
+  ui->setSerialInterface(serial);
 
   // Select fonts
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);

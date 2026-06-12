@@ -16,7 +16,9 @@ InkCore::MenuApplet::MenuApplet() : OSThread("MenuApplet")
 
     if (settings->optionalMenuItems.frontlight) {
         frontlight = Frontlight::getInstance();
-    }
+
+    // For disable/enable bluetooth
+    serial = ui->getSerialInterface();
 
     /*
     // Initialize the Canned Message store
@@ -51,6 +53,9 @@ void InkCore::MenuApplet::onForeground()
     // Handle button input with this applet
     SystemApplet::lockRequests = true;
     SystemApplet::handleInput = true;
+
+    // Update state of toggles
+    bleEnabled = serial->isEnabled();
 
     // Begin the auto-close timeout
     OSThread::setIntervalFromNow(MENU_TIMEOUT_SEC * 1000UL);
@@ -238,9 +243,14 @@ void InkCore::MenuApplet::execute(MenuItem item)
         // Todo
         break;
 
-    case ENABLE_BLUETOOTH:
-        MESH_DEBUG_PRINTLN("Enabling Bluetooth");
-        // Todo
+    case TOGGLE_BLUETOOTH:
+        if (bleEnabled) {
+            serial->disable();
+            bleEnabled = false;
+        } else {
+            serial->enable();
+            bleEnabled = true;
+        }
         break;
 
     case SET_TIMEZONE:
@@ -280,9 +290,9 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         // Optional: frontlight
         if (settings->optionalMenuItems.frontlight)
             items.push_back(MenuItem(frontlight->isLatched() ? "Front Light Off" : "Keep Front Light On", // Label
-                                     MenuAction::TOGGLE_FRONTLIGHT,                                       // Action
-                                     MenuPage::EXIT                                                       // Exit once complete
-                                     ));
+
+        // Bluetooth
+        items.push_back(MenuItem("Bluetooth", MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
 
         /*
         // Optional: GPS
