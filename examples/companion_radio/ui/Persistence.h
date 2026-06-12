@@ -79,13 +79,6 @@ class Persistence
             bool frontlight = false;
         } optionalMenuItems;
 
-        // Allows tips to be run once only
-        struct Tips {
-            // Enables the longer "tutorial" shown only on first boot
-            // Once tutorial has been completed, it is no longer shown
-            bool firstBoot = true;
-        } tips;
-
         /* Message persistence is mothballed
         // Values are updated by InkCore::Events, as a courtesy to applets
         struct Message {
@@ -106,6 +99,10 @@ class Persistence
             uint8_t hours = 0;
             uint8_t minutes = 0;
         } timezone;
+
+        // Whether times should be printed in 12-hour format
+        // 11:00PM rather than 23:00
+        bool twelveHourTime = false;
     };
 
     void load();

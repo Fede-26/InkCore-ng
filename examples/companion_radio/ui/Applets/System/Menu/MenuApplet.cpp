@@ -242,7 +242,7 @@ void InkCore::MenuApplet::execute(MenuItem item)
         break;
 
     case TOGGLE_12H_CLOCK:
-        // Todo
+        settings->twelveHourTime = !settings->twelveHourTime;
         break;
 
     case TOGGLE_GPS:
@@ -339,10 +339,8 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         items.push_back(MenuItem("Invert Color", MenuAction::TOGGLE_INVERT_COLOR, MenuPage::DISPLAY_OPTIONS));
         */
 
-        /*
         items.push_back(
-            MenuItem("12-Hour Clock", MenuAction::TOGGLE_12H_CLOCK, MenuPage::DISPLAY_OPTIONS, &config.display.use_12h_clock));
-        */
+            MenuItem("12H Clock", MenuAction::TOGGLE_12H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twelveHourTime));
 
         items.push_back(MenuItem("Exit", MenuPage::EXIT));
         break;
