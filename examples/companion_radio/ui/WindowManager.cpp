@@ -4,6 +4,7 @@
 
 #include "./Applets/System/BatteryIcon/BatteryIconApplet.h"
 #include "./Applets/System/Logo/LogoApplet.h"
+#include "./Applets/System/LowBattery/LowBatteryApplet.h"
 #include "./Applets/System/Menu/MenuApplet.h"
 #include "./Applets/System/Pairing/PairingApplet.h"
 #include "./Applets/System/Placeholder/PlaceholderApplet.h"
@@ -354,6 +355,9 @@ void InkCore::WindowManager::addSystemApplet(const char *name, SystemApplet *app
 // Order of initialization here sets the z-index (first = topmost)
 void InkCore::WindowManager::createSystemApplets()
 {
+#ifdef AUTO_SHUTDOWN_MILLIVOLTS
+    addSystemApplet("LowBattery", new LowBatteryApplet, new Tile);
+#endif
 
     addSystemApplet("Logo", new LogoApplet, new Tile);
     addSystemApplet("Pairing", new PairingApplet, new Tile);
@@ -379,10 +383,9 @@ void InkCore::WindowManager::createSystemApplets()
 // Most system applets have their own tile. We manually set the region this tile occupies
 void InkCore::WindowManager::placeSystemTiles()
 {
-    /*
-    ui->getSystemApplet("Timezone")->getTile()->setRegion(0, 0, ui->width(), ui->height());
-    ui->getSystemApplet("Tips")->getTile()->setRegion(0, 0, ui->width(), ui->height());
-    */
+#ifdef AUTO_SHUTDOWN_MILLIVOLTS
+    ui->getSystemApplet("LowBattery")->getTile()->setRegion(0, 0, ui->width(), ui->height());
+#endif
 
     ui->getSystemApplet("Logo")->getTile()->setRegion(0, 0, ui->width(), ui->height());
     ui->getSystemApplet("Pairing")->getTile()->setRegion(0, 0, ui->width(), ui->height());
