@@ -57,6 +57,8 @@ void InkCore::MenuApplet::onForeground()
 
     // Update state of toggles
     bleEnabled = serial->isEnabled();
+    if (settings->optionalMenuItems.gps)
+        gpsEnabled = the_mesh.getNodePrefs()->gps_enabled; // May need to do this the long way... See GPSInfoApplet
     if (settings->optionalMenuItems.frontlight)
         frontlightEnabled = frontlight->isLatched();
 
@@ -246,7 +248,22 @@ void InkCore::MenuApplet::execute(MenuItem item)
         break;
 
     case TOGGLE_GPS:
-        // Todo
+        // From original companion_radio example's ui-new
+        for (int i = 0; i < sensors.getNumSettings(); i++) {
+            if (strcmp(sensors.getSettingName(i), "gps") == 0) {
+                if (strcmp(sensors.getSettingValue(i), "1") == 0) {
+                    sensors.setSettingValue("gps", "0");
+                    the_mesh.getNodePrefs()->gps_enabled = 0;
+                } else {
+                    sensors.setSettingValue("gps", "1");
+                    the_mesh.getNodePrefs()->gps_enabled = 1;
+                }
+                the_mesh.savePrefs();
+                break;
+            }
+        }
+
+        gpsEnabled = !gpsEnabled;
         break;
 
     case TOGGLE_BLUETOOTH:
@@ -297,22 +314,10 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         if (settings->optionalMenuItems.frontlight)
             items.push_back(MenuItem("Front Light", MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
 
-        // Bluetooth
         items.push_back(MenuItem("Bluetooth", MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
 
-        /*
-        // Optional: GPS
-        if (config.position.gps_mode == meshtastic_Config_PositionConfig_GpsMode_DISABLED)
-            items.push_back(MenuItem("Enable GPS", MenuAction::TOGGLE_GPS, MenuPage::EXIT));
-        if (config.position.gps_mode == meshtastic_Config_PositionConfig_GpsMode_ENABLED)
-            items.push_back(MenuItem("Disable GPS", MenuAction::TOGGLE_GPS, MenuPage::EXIT));
-        */
-
-        /*
-        // Optional: Enable Bluetooth, in case of lost wifi connection
-        if (!config.bluetooth.enabled || config.network.wifi_enabled)
-            items.push_back(MenuItem("Enable Bluetooth", MenuAction::ENABLE_BLUETOOTH, MenuPage::EXIT));
-        */
+        if (settings->optionalMenuItems.gps)
+            items.push_back(MenuItem("GPS", MenuAction::TOGGLE_GPS, MenuPage::EXIT, &gpsEnabled));
 
         items.push_back(MenuItem("Exit", MenuPage::EXIT));
         break;
@@ -570,9 +575,9 @@ void InkCore::MenuApplet::populateAppletPage()
     }
 }
 
-// Dynamically create MenuItem entries for selecting which applets will automatically come to foreground when they have new data
-// We only populate this menu page with applets which are actually active
-// We use the MenuItem::checkState pointer to toggle the setting in MenuApplet::execute. Bit of a hack, but convenient.
+// Dynamically create MenuItem entries for selecting which applets will automatically come to foreground when they have new
+// data We only populate this menu page with applets which are actually active We use the MenuItem::checkState pointer to
+// toggle the setting in MenuApplet::execute. Bit of a hack, but convenient.
 void InkCore::MenuApplet::populateAutoshowPage()
 {
     assert(items.size() == 0);

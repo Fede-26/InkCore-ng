@@ -77,6 +77,9 @@ class Persistence
             // If this item is added to menu: frontlight is always active when menu is open
             // The added menu items then allows the user to "Keep Front Light On", globally.
             bool frontlight = false;
+
+            // Used if device may have gps hardware, but does not have a hardware switch to enable / disable
+            bool gps = false;
         } optionalMenuItems;
 
         /* Message persistence is mothballed
