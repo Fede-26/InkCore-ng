@@ -280,18 +280,18 @@ void InkCore::MenuApplet::showPage(MenuPage page)
 
     switch (page) {
     case ROOT:
-        // items.push_back(MenuItem("Ping", MenuAction::SEND_PING, MenuPage::EXIT));
-
         if (settings->optionalMenuItems.nextTile && settings->userTiles.count > 1)
             items.push_back(MenuItem("Next Tile", MenuAction::NEXT_TILE, MenuPage::ROOT)); // Only if multiple applets shown
 
-        items.push_back(MenuItem("Options", MenuPage::OPTIONS));
-        // items.push_back(MenuItem("Display Off", MenuPage::EXIT)); // TODO
+        // items.push_back(MenuItem("Ping", MenuAction::SEND_PING, MenuPage::EXIT));
+
+        items.push_back(MenuItem("System", MenuPage::SYSTEM_OPTIONS));
+        items.push_back(MenuItem("Display", MenuPage::DISPLAY_OPTIONS));
         items.push_back(MenuItem("Save & Shut Down", MenuAction::SHUTDOWN));
         items.push_back(MenuItem("Exit", MenuPage::EXIT));
         break;
 
-    case OPTIONS:
+    case SYSTEM_OPTIONS:
         // Optional: frontlight
         if (settings->optionalMenuItems.frontlight)
             items.push_back(MenuItem("Front Light", MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
@@ -313,29 +313,34 @@ void InkCore::MenuApplet::showPage(MenuPage page)
             items.push_back(MenuItem("Enable Bluetooth", MenuAction::ENABLE_BLUETOOTH, MenuPage::EXIT));
         */
 
-        items.push_back(MenuItem("Time Zone", MenuAction::SET_TIMEZONE, MenuPage::EXIT));
+        items.push_back(MenuItem("Exit", MenuPage::EXIT));
+        break;
 
+    case DISPLAY_OPTIONS:
+        items.push_back(MenuItem("Time Zone", MenuAction::SET_TIMEZONE, MenuPage::EXIT));
         items.push_back(MenuItem("Applets", MenuPage::APPLETS));
         items.push_back(MenuItem("Auto-show", MenuPage::AUTOSHOW));
 
         // Optional: Layout
         if (settings->userTiles.maxCount > 1)
-            items.push_back(MenuItem("Layout", MenuAction::LAYOUT, MenuPage::OPTIONS));
-        items.push_back(MenuItem("Rotate", MenuAction::ROTATE, MenuPage::OPTIONS));
+            items.push_back(MenuItem("Layout", MenuAction::LAYOUT, MenuPage::DISPLAY_OPTIONS));
+
+        items.push_back(MenuItem("Rotate", MenuAction::ROTATE, MenuPage::DISPLAY_OPTIONS));
 
         /* -- Notifications are mothballed --
-        items.push_back(MenuItem("Notifications", MenuAction::TOGGLE_NOTIFICATIONS, MenuPage::OPTIONS,
+        items.push_back(MenuItem("Notifications", MenuAction::TOGGLE_NOTIFICATIONS, MenuPage::DISPLAY_OPTIONS,
                                  &settings->optionalFeatures.notifications));
         */
 
-        items.push_back(MenuItem("Battery Icon", MenuAction::TOGGLE_BATTERY_ICON, MenuPage::OPTIONS,
+        items.push_back(MenuItem("Battery Icon", MenuAction::TOGGLE_BATTERY_ICON, MenuPage::DISPLAY_OPTIONS,
                                  &settings->optionalFeatures.batteryIcon));
-
-        items.push_back(MenuItem("Invert Color", MenuAction::TOGGLE_INVERT_COLOR, MenuPage::OPTIONS));
+        /*
+        items.push_back(MenuItem("Invert Color", MenuAction::TOGGLE_INVERT_COLOR, MenuPage::DISPLAY_OPTIONS));
+        */
 
         /*
         items.push_back(
-            MenuItem("12-Hour Clock", MenuAction::TOGGLE_12H_CLOCK, MenuPage::OPTIONS, &config.display.use_12h_clock));
+            MenuItem("12-Hour Clock", MenuAction::TOGGLE_12H_CLOCK, MenuPage::DISPLAY_OPTIONS, &config.display.use_12h_clock));
         */
 
         items.push_back(MenuItem("Exit", MenuPage::EXIT));

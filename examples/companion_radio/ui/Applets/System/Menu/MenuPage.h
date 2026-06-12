@@ -15,7 +15,8 @@ namespace InkCore
 // Sub-menu for MenuApplet
 enum MenuPage : uint8_t {
     ROOT, // Initial menu page
-    OPTIONS,
+    SYSTEM_OPTIONS,
+    DISPLAY_OPTIONS,
     APPLETS,
     AUTOSHOW,
     EXIT, // Dismiss the menu applet
