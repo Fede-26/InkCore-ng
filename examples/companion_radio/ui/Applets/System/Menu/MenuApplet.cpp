@@ -57,7 +57,8 @@ void InkCore::MenuApplet::onForeground()
 
     // Update state of toggles
     bleEnabled = serial->isEnabled();
-    frontlightEnabled = frontlight->isLatched();
+    if (settings->optionalMenuItems.frontlight)
+        frontlightEnabled = frontlight->isLatched();
 
     // Begin the auto-close timeout
     OSThread::setIntervalFromNow(MENU_TIMEOUT_SEC * 1000UL);
