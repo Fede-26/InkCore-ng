@@ -32,6 +32,7 @@ class MenuApplet : public SystemApplet, public OSThread
     void goBack();      // Up one menu layer
 
   protected:
+    Frontlight *frontlight = nullptr;      // Convenient access to the frontlight singleton
     BaseSerialInterface *serial = nullptr; // MeshCore's serial interface
 
     int32_t runOnce() override;
@@ -91,6 +92,7 @@ class MenuApplet : public SystemApplet, public OSThread
 
     bool invertedColors = false; // Helper to display current state of config.display.displaymode in InkCore options
     bool bleEnabled = true;
+    bool frontlightEnabled = false; // Whether frontlight is kept on once menu closes
 };
 
 } // namespace InkCore

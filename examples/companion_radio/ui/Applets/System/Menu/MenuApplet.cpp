@@ -14,7 +14,8 @@ InkCore::MenuApplet::MenuApplet() : OSThread("MenuApplet")
     // No timer tasks at boot
     OSThread::disable();
 
-    if (settings->optionalMenuItems.frontlight) {
+    // If device doesn't have a dedicated frontlight hw button
+    if (settings->optionalMenuItems.frontlight)
         frontlight = Frontlight::getInstance();
 
     // For disable/enable bluetooth
@@ -56,6 +57,7 @@ void InkCore::MenuApplet::onForeground()
 
     // Update state of toggles
     bleEnabled = serial->isEnabled();
+    frontlightEnabled = frontlight->isLatched();
 
     // Begin the auto-close timeout
     OSThread::setIntervalFromNow(MENU_TIMEOUT_SEC * 1000UL);
@@ -229,10 +231,13 @@ void InkCore::MenuApplet::execute(MenuItem item)
         // Note: light is already on in this situation
         // We're marking that it should *remain* on once menu closes
         assert(frontlight);
-        if (frontlight->isLatched())
+        if (frontlight->isLatched()) {
             frontlight->off();
-        else
+            frontlightEnabled = false; // Menu togglebox
+        } else {
             frontlight->latch();
+            frontlightEnabled = true; // Menu togglebox
+        }
         break;
 
     case TOGGLE_12H_CLOCK:
@@ -289,7 +294,7 @@ void InkCore::MenuApplet::showPage(MenuPage page)
     case OPTIONS:
         // Optional: frontlight
         if (settings->optionalMenuItems.frontlight)
-            items.push_back(MenuItem(frontlight->isLatched() ? "Front Light Off" : "Keep Front Light On", // Label
+            items.push_back(MenuItem("Front Light", MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
 
         // Bluetooth
         items.push_back(MenuItem("Bluetooth", MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
