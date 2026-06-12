@@ -33,7 +33,9 @@ int32_t InkCore::BatteryIconApplet::runOnce()
 #endif
     const uint32_t minMilliVolts = BATT_MIN_MILLIVOLTS;
     const uint32_t maxMilliVolts = BATT_MAX_MILLIVOLTS;
-    const int8_t newSoc = max(0, ((board.getBattMilliVolts() - minMilliVolts) * 100) / (maxMilliVolts - minMilliVolts));
+    int8_t newSoc = ((board.getBattMilliVolts() - minMilliVolts) * 100) / (maxMilliVolts - minMilliVolts);
+    if (newSoc < 0)
+        newSoc = 0; // Don't go below 0%
 
     // Round to the nearest 10%
     const int8_t newSocRounded = max(0, ((newSoc + 5) / 10) * 10);
