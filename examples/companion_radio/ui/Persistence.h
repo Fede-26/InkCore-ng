@@ -65,6 +65,12 @@ class Persistence
             bool notifications = true;
             */
             bool batteryIcon = false;
+
+            // Whether buzzer should play tone when new message arrive
+            bool messageTone = true;
+
+            // Whether buzzer should play tone on hardware button press
+            bool keyTone = true;
         } optionalFeatures;
 
         // Some menu items may not be required, based on device / configuration

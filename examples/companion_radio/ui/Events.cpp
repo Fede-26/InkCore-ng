@@ -15,13 +15,24 @@ InkCore::Events::Events()
     settings = &ui->persistence->settings;
 }
 
-void InkCore::Events::begin() {}
+void InkCore::Events::begin()
+{
+#ifdef PIN_BUZZER
+    buzzer = Buzzer::getInstance();
+
+    // If not *totally* muted
+    if (settings->optionalFeatures.keyTone || settings->optionalFeatures.messageTone)
+        buzzer->hello();
+#endif
+}
 
 // Short press of the user button
 void InkCore::Events::onButtonShort()
 {
-    // Todo: audio feedback
-    // playChirp();
+#ifdef PIN_BUZZER
+    if (settings->optionalFeatures.keyTone)
+        buzzer->peep();
+#endif
 
     /* -- Notifications are mothballed --
     // Attempt to dismiss any notifications
@@ -41,8 +52,10 @@ void InkCore::Events::onButtonShort()
 // Long press of the user button
 void InkCore::Events::onButtonLong()
 {
-    // Todo: audio feedback
-    // playBoop();
+#ifdef PIN_BUZZER
+    if (settings->optionalFeatures.keyTone)
+        buzzer->peepHigh();
+#endif
 
     /* -- Notifications are mothballed --
     // Attempt to dismiss any notifications
@@ -130,6 +143,11 @@ void InkCore::Events::onNearbyRepeater(ContactInfo &contact)
 
 void InkCore::Events::onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp, const char *text)
 {
+#ifdef PIN_BUZZER
+    if (settings->optionalFeatures.messageTone)
+        buzzer->sweep();
+#endif
+
     // Notify all applets
     for (Applet *ua : ui->userApplets) {
         if (ua->isActive())
@@ -143,6 +161,11 @@ void InkCore::Events::onContactMessage(const ContactInfo &from, mesh::Packet *pk
 
 void InkCore::Events::onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, const char *text)
 {
+#ifdef PIN_BUZZER
+    if (settings->optionalFeatures.messageTone)
+        buzzer->kerplop();
+#endif
+
     // Attempt to extract sender's name
     // Note that the identity is unverified
     std::string rawText = text;
@@ -244,10 +267,14 @@ void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
         }
 
         // Audio feedback
+#ifdef PIN_BUZZER
+    if (settings->optionalFeatures.keyTone) {
         if (direction == Events::JoystickInput::CENTER)
-            playBoop();
+            buzzer->peepHigh();
         else
-            playChirp();
+            buzzer->peep();
+}
+#endif
 
         // Attempt to dismiss any notifications
         if (dismissExternalNotification())
@@ -325,6 +352,11 @@ void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
 // Place device into deep sleep
 void InkCore::Events::shutdown()
 {
+#ifdef PIN_BUZZER
+    // Wait for previous keytone to complete, otherwise blocking display update will prevent it
+    buzzer->await();
+#endif
+
     // If a previous display update is in progress, wait for it to complete.
     ui->awaitUpdate();
 
@@ -353,8 +385,13 @@ void InkCore::Events::shutdown()
 
     ui->forceUpdate(Drivers::EInk::UpdateTypes::FULL, false);
 
-    // Todo: audio feedback
-    // playShutdownMelody();
+#ifdef PIN_BUZZER
+    // If not *totally* muted
+    if (settings->optionalFeatures.keyTone || settings->optionalFeatures.messageTone) {
+        buzzer->farewell();
+        buzzer->await();
+    }
+#endif
 
     board.powerOff();
 }

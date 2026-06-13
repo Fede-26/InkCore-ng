@@ -281,6 +281,15 @@ void InkCore::MenuApplet::execute(MenuItem item)
         // which we already saved manually
         break;
 
+    case TOGGLE_MSGTONE:
+        settings->optionalFeatures.messageTone = !settings->optionalFeatures.messageTone;
+        savePending = true;
+        break;
+
+    case TOGGLE_KEYTONE:
+        settings->optionalFeatures.keyTone = !settings->optionalFeatures.keyTone;
+        break;
+
     case TOGGLE_BLUETOOTH:
         if (bleEnabled) {
             serial->disable();
@@ -337,6 +346,13 @@ void InkCore::MenuApplet::showPage(MenuPage page)
 
         if (settings->optionalMenuItems.gps)
             items.push_back(MenuItem("GPS", MenuAction::TOGGLE_GPS, MenuPage::EXIT, &gpsEnabled));
+
+#ifdef PIN_BUZZER
+        items.push_back(
+            MenuItem("Msg Tone", MenuAction::TOGGLE_MSGTONE, MenuPage::SYSTEM_OPTIONS, &settings->optionalFeatures.messageTone));
+        items.push_back(
+            MenuItem("Key Tone", MenuAction::TOGGLE_KEYTONE, MenuPage::SYSTEM_OPTIONS, &settings->optionalFeatures.keyTone));
+#endif
 
         items.push_back(MenuItem("Exit", MenuPage::EXIT));
         break;

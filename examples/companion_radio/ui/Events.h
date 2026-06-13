@@ -8,6 +8,7 @@
 
 */
 
+#include "./Buzzer.h"
 #include "./Persistence.h"
 #include "./UI.h"
 
@@ -52,15 +53,16 @@ class Events
     void reboot();
 
   private:
+    // Get which system applet is currently handling input (if any)
+    SystemApplet *getHandler();
+
     // For convenience
     UI *ui = nullptr;
     Persistence::Settings *settings = nullptr;
 
-    // Get which system applet is currently handling input (if any)
-    SystemApplet *getHandler();
-
-    // If set, InkCore's data will be erased during beforeReboot
-    bool eraseOnReboot = false;
+#ifdef PIN_BUZZER
+    Buzzer *buzzer;
+#endif
 };
 
 } // namespace InkCore

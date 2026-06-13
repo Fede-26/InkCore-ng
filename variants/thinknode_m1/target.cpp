@@ -19,6 +19,7 @@
 #include "Inputs/TwoButton.h"
 #include "Frontlight.h"
 #include "EInk/GDEY0154D67.h"
+#include "Buzzer.h"
 
 
 ThinkNodeM1Board board;
@@ -225,16 +226,17 @@ void inkcore_init(BaseSerialInterface *serial) {
   // #1: Aux Button
   // Labeled "Function Button" by manual
   // Frontlight for display
+  Buzzer *buzzer = Buzzer::getInstance();
   buttons->setWiring(1, PIN_BUTTON2);
   buttons->setTiming(1, 50, 500); // 500ms before latch
   buttons->setHandlerDown(1, [frontlight]() { frontlight->peek(); });
-  buttons->setHandlerLongPress(1, [frontlight]() {
-      frontlight->latch();
-      // playBoop();
+  buttons->setHandlerLongPress(1, [frontlight, buzzer]() {
+    buzzer->peepHigh();
+    frontlight->latch();
   });
-  buttons->setHandlerShortPress(1, [frontlight]() {
-      frontlight->off();
-      // playChirp();
+  buttons->setHandlerShortPress(1, [frontlight, buzzer]() {
+    buzzer->peep();
+    frontlight->off();
   });
 
   // Begin handling button events
