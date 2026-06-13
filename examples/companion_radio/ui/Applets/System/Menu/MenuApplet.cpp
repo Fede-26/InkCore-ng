@@ -296,6 +296,10 @@ void InkCore::MenuApplet::execute(MenuItem item)
         // Note: saved to flash by applet
         break;
 
+    case ADVERT:
+        the_mesh.advert();
+        break;
+
     default:
         MESH_DEBUG_PRINTLN("WARN: Action not implemented");
     }
@@ -317,8 +321,7 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         if (settings->optionalMenuItems.nextTile && settings->userTiles.count > 1)
             items.push_back(MenuItem("Next Tile", MenuAction::NEXT_TILE, MenuPage::ROOT)); // Only if multiple applets shown
 
-        // items.push_back(MenuItem("Ping", MenuAction::SEND_PING, MenuPage::EXIT));
-
+        items.push_back(MenuItem("Advert", MenuAction::ADVERT, MenuPage::EXIT));
         items.push_back(MenuItem("System", MenuPage::SYSTEM_OPTIONS));
         items.push_back(MenuItem("Display", MenuPage::DISPLAY_OPTIONS));
         items.push_back(MenuItem("Shut Down", MenuAction::SHUTDOWN));

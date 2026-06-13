@@ -14,6 +14,7 @@ namespace InkCore
 
 enum MenuAction {
     NO_ACTION,
+    ADVERT,
     SHUTDOWN,
     NEXT_TILE,
     TOGGLE_FRONTLIGHT,
