@@ -105,6 +105,10 @@ void InkCore::MenuApplet::onBackground()
     t->assignApplet(borrowedTileOwner); // Break our link with the tile, (and relink it with real owner, if it had one)
     borrowedTileOwner = nullptr;
 
+    // If anything changed, write updated settings to flash
+    if (savePending)
+        ui->persistence->save();
+
     // Need to force an update, as a polite request wouldn't be honored, seeing how we are now in the background
     // We're only updating here to upgrade from UNSPECIFIED to FAST, to ensure responsiveness when exiting menu
     ui->forceUpdate(EInk::UpdateTypes::FAST);
@@ -180,10 +184,13 @@ void InkCore::MenuApplet::execute(MenuItem item)
 
     case NEXT_TILE:
         ui->nextTile();
+        // Note: focussed tile is only saved on shutdown,
+        // because it may change often
         break;
 
     case ROTATE:
         ui->rotate();
+        savePending = true;
         break;
 
     case LAYOUT:
@@ -197,17 +204,20 @@ void InkCore::MenuApplet::execute(MenuItem item)
             settings->userTiles.count = 1;
 
         ui->updateLayout();
+        savePending = true;
         break;
 
     case TOGGLE_APPLET:
         settings->userApplets.active[cursor] = !settings->userApplets.active[cursor];
         ui->updateAppletSelection();
+        savePending = true;
         break;
 
     case TOGGLE_AUTOSHOW_APPLET:
         // Toggle settings.userApplets.autoshow[] value,
         // via the MenuItem::checkState pointer which is set in populateAutoshowPage()
         *items.at(cursor).checkState = !(*items.at(cursor).checkState);
+        savePending = true;
         break;
 
         /* -- Notifications are mothballed --
@@ -228,6 +238,7 @@ void InkCore::MenuApplet::execute(MenuItem item)
 
     case TOGGLE_BATTERY_ICON:
         ui->toggleBatteryIcon();
+        savePending = true;
         break;
 
     case TOGGLE_FRONTLIGHT:
@@ -241,10 +252,12 @@ void InkCore::MenuApplet::execute(MenuItem item)
             frontlight->latch();
             frontlightEnabled = true; // Menu togglebox
         }
+        // Note: frontlight state is not saved to flash
         break;
 
     case TOGGLE_12H_CLOCK:
         settings->twelveHourTime = !settings->twelveHourTime;
+        savePending = true;
         break;
 
     case TOGGLE_GPS:
@@ -264,6 +277,8 @@ void InkCore::MenuApplet::execute(MenuItem item)
         }
 
         gpsEnabled = !gpsEnabled;
+        // Note: savePending not applicable, because setting is in MeshCore's prefs,
+        // which we already saved manually
         break;
 
     case TOGGLE_BLUETOOTH:
@@ -278,6 +293,7 @@ void InkCore::MenuApplet::execute(MenuItem item)
 
     case SET_TIMEZONE:
         ui->getSystemApplet("TimeZone")->bringToForeground();
+        // Note: saved to flash by applet
         break;
 
     default:
@@ -305,7 +321,7 @@ void InkCore::MenuApplet::showPage(MenuPage page)
 
         items.push_back(MenuItem("System", MenuPage::SYSTEM_OPTIONS));
         items.push_back(MenuItem("Display", MenuPage::DISPLAY_OPTIONS));
-        items.push_back(MenuItem("Save & Shut Down", MenuAction::SHUTDOWN));
+        items.push_back(MenuItem("Shut Down", MenuAction::SHUTDOWN));
         items.push_back(MenuItem("Exit", MenuPage::EXIT));
         break;
 

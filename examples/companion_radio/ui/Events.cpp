@@ -341,7 +341,8 @@ void InkCore::Events::shutdown()
     // Turn off display light, if on
     Frontlight::getInstance()->onShutdown();
 
-    ui->persistence->save(); // Todo: remove
+    // The only data which isn't already saved is probably just the focussed tile
+    ui->persistence->save();
 
     // No need to save MeshCore datastore at this point
     // Seems that no device-state info is kept
@@ -373,6 +374,9 @@ void InkCore::Events::reboot()
 
     // Turn off display light, if on
     Frontlight::getInstance()->onShutdown();
+
+    // The only data which isn't already saved is probably just the focussed tile
+    ui->persistence->save();
 
     // Note: no forceUpdate call here
     // We don't have any final screen to draw, although LogoApplet::onReboot did already display a "rebooting" screen
