@@ -1,8 +1,6 @@
 #include "./ZJY122250_0213BAAMFGN.h"
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-using namespace NicheGraphics::Drivers;
+using namespace InkCore::Drivers;
 
 // Map the display controller IC's output to the connected panel
 void ZJY122250_0213BAAMFGN::configScanning()
@@ -65,4 +63,3 @@ void ZJY122250_0213BAAMFGN::detachFromUpdate()
         return beginPolling(100, 2000); // At least 2 seconds for full refresh
     }
 }
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS

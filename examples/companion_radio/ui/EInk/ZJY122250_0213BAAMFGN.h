@@ -1,23 +1,19 @@
 /*
 
-E-Ink display driver
-    - ZJY122250_0213BAAMFGN
-    - Manufacturer: Zhongjingyuan
-    - Size: 2.13 inch
-    - Resolution: 250px x 122px
-    - Flex connector marking (not a unique identifier): FPC-A002
+    E-Ink display driver
+        - ZJY122250_0213BAAMFGN
+        - Manufacturer: Zhongjingyuan
+        - Size: 2.13 inch
+        - Resolution: 250px x 122px
+        - Flex connector marking (not a unique identifier): FPC-A002
 
 */
 
 #pragma once
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-#include "configuration.h"
-
 #include "./SSD16XX.h"
 
-namespace NicheGraphics::Drivers
+namespace InkCore::Drivers
 {
 class ZJY122250_0213BAAMFGN : public SSD16XX
 {
@@ -37,6 +33,4 @@ class ZJY122250_0213BAAMFGN : public SSD16XX
     void detachFromUpdate() override;
 };
 
-} // namespace NicheGraphics::Drivers
-
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS
+} // namespace InkCore::Drivers

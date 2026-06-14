@@ -1,0 +1,158 @@
+#include <Arduino.h>
+#include "target.h"
+#include <helpers/ArduinoHelpers.h>
+#include <helpers/sensors/MicroNMEALocationProvider.h>
+
+
+// InkCore
+// ---------------------------
+#include "UI.h"
+
+#include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
+#include "Applets/User/ContactMessage/ContactMessageApplet.h"
+#include "Applets/User/AllMessage/AllMessageApplet.h"
+#include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
+#include "Applets/User/Advert/AdvertApplet.h"
+#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/Nearby/NearbyApplet.h"
+#include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
+#include "Applets/User/PathPlot/PathPlotApplet.h"
+
+#include "Fonts/NotoUniMoji16px.h"
+
+#include "Inputs/TwoButton.h"
+#include "Inputs/GPIOJoystick.h"
+#include "EInk/ZJY122250_0213BAAMFGN.h"
+#include "Buzzer.h"
+
+
+WioTrackerL1Board board;
+
+RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY, SPI);
+
+WRAPPER_CLASS radio_driver(radio, board);
+
+VolatileRTCClock fallback_clock;
+AutoDiscoverRTCClock rtc_clock(fallback_clock);
+
+#ifdef ENV_INCLUDE_GPS
+MicroNMEALocationProvider nmea = MicroNMEALocationProvider(Serial1, &rtc_clock);
+EnvironmentSensorManager sensors = EnvironmentSensorManager(nmea);
+#else
+EnvironmentSensorManager sensors = EnvironmentSensorManager();
+#endif
+
+#ifdef DISPLAY_CLASS
+  DISPLAY_CLASS display;
+  MomentaryButton user_btn(PIN_USER_BTN, 1000, true, false, false);
+  MomentaryButton joystick_left(JOYSTICK_LEFT, 1000, true, false, false);
+  MomentaryButton joystick_right(JOYSTICK_RIGHT, 1000, true, false, false);
+  MomentaryButton back_btn(PIN_BACK_BTN, 1000, true, false, true);
+#endif
+
+bool radio_init() {
+  rtc_clock.begin(Wire);
+
+  return radio.std_init(&SPI);
+}
+
+mesh::LocalIdentity radio_new_identity() {
+  RadioNoiseListener rng(radio);
+  return mesh::LocalIdentity(&rng);  // create new random identity
+}
+
+
+void inkcore_init(BaseSerialInterface *serial) {
+  using namespace InkCore;
+
+  // SPI
+  // -----------------------------
+  // For NRF52 platforms, SPI pins are defined in variant.h
+  SPI1.begin();
+
+  // E-Ink Driver
+  // -----------------------------
+  Drivers::EInk *driver = new Drivers::ZJY122250_0213BAAMFGN;
+  driver->begin(&SPI1, PIN_DISPLAY_DC, PIN_DISPLAY_CS, PIN_DISPLAY_BUSY, PIN_DISPLAY_RST);
+
+  // UI
+  // ----------------------------
+  UI *ui = UI::getInstance();
+
+  // Set the E-Ink driver
+  ui->setDriver(driver);  ui->setDisplayResilience(10, 2);
+
+  // Set how many FAST updates per FULL update
+  // Set how unhealthy additional FAST updates beyond this number are
+  ui->setDisplayResilience(15);
+
+  // Pass MeshCore's serial interface, from main.cpp
+  ui->setSerialInterface(serial);
+
+  // Select fonts
+  Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
+  Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
+
+  // Customize default settings
+  ui->persistence->settings.rotation = 1;                        // 90 degrees clockwise
+  ui->persistence->settings.optionalMenuItems.nextTile = false;  // Controlled with Joystick instead
+  ui->persistence->settings.userTiles.count = 2;    // Two tiles by default, so joystick makes sense
+  ui->persistence->settings.userTiles.maxCount = 2; // Two applets side-by-side
+  ui->persistence->settings.optionalMenuItems.gps = true; // No hardware toggle for GPS
+
+  // Applets
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet("Contact Msg", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Msg", new InkCore::ChannelMessageApplet, false, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, false, false);
+  ui->addApplet("Adverts", new InkCore::AdvertApplet, true, false);
+  ui->addApplet("Nearby", new InkCore::NearbyApplet, true, false, 1);
+  ui->addApplet("Path Plot", new InkCore::PathPlotApplet, true, false);
+  ui->addApplet("GPS Info", new InkCore::GPSInfo, true, false);
+  ui->addApplet("Noise Floor", new InkCore::NoiseFloorApplet, true, false);
+
+  // Start running the InkCore UI
+  ui->begin();
+
+  // Buttons
+  // --------------------------
+
+  Inputs::TwoButton *buttons = Inputs::TwoButton::getInstance();
+  Buzzer *buzzer = Buzzer::getInstance();
+
+  // #0: Aux button, beside joystick
+  buttons->setWiring(0, PIN_BUTTON1);
+  buttons->setTiming(0, 0, 500);
+  buttons->setHandlerLongPress(0, [ui, buzzer]() { 
+    if(ui->persistence->settings.optionalFeatures.keyTone)
+      buzzer->peepHigh();
+    ui->shutdown(); 
+  });
+
+  // Begin handling button events
+  buttons->start();
+
+  // Joystick
+  // ---------
+
+  using Inputs::GPIOJoystick;
+  GPIOJoystick *joystick = GPIOJoystick::getInstance();
+
+  joystick->setWiringType(GPIOJoystick::WiringType::ACTIVE_LOW);
+
+  joystick->setPin(GPIOJoystick::Direction::UP, JOYSTICK_UP);
+  joystick->setPin(GPIOJoystick::Direction::RIGHT, JOYSTICK_RIGHT);
+  joystick->setPin(GPIOJoystick::Direction::DOWN, JOYSTICK_DOWN);
+  joystick->setPin(GPIOJoystick::Direction::LEFT, JOYSTICK_LEFT);
+  joystick->setPin(GPIOJoystick::Direction::CENTER, JOYSTICK_PRESS);
+
+  joystick->setHandler(GPIOJoystick::Direction::UP, [ui]() { ui->joystickRelativeUp(); });
+  joystick->setHandler(GPIOJoystick::Direction::RIGHT, [ui]() { ui->joystickRelativeRight(); });
+  joystick->setHandler(GPIOJoystick::Direction::DOWN, [ui]() { ui->joystickRelativeDown(); });
+  joystick->setHandler(GPIOJoystick::Direction::LEFT, [ui]() { ui->joystickRelativeLeft(); });
+  joystick->setHandler(GPIOJoystick::Direction::CENTER, [ui]() { ui->joystickCenter(); });
+
+  joystick->start();
+}
