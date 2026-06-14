@@ -82,6 +82,7 @@ void InkCore::Applet::render()
     if (Tile::highlightTarget == assignedTile) {
         // Draw the highlight
         if (!Tile::highlightShown) {
+            resetCrop();
             drawRect(0, 0, width(), height(), BLACK);
             Tile::startHighlightTimeout();
             Tile::highlightShown = true;
