@@ -19,6 +19,11 @@ class TimeZoneApplet : public SystemApplet
     void onBackground() override;
     void onButtonShortPress() override;
     void onButtonLongPress() override;
+    void onJoystickUp() override;
+    void onJoystickDown() override;
+    void onJoystickLeft() override;
+    void onJoystickRight() override;
+    void onJoystickCenter() override;
     void onShutdown() override;
     void onReboot() override;
 

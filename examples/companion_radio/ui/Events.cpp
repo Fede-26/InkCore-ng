@@ -256,97 +256,99 @@ void InkCore::Events::onBLEDisconnect()
 
 void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
 {
-    /*     // Rotate joystick directions to match display rotation
-        // Applies in situation where user has physically rotated the device
-        if (relative) {
-            uint8_t &rotDefault = ui->persistence->defaultSettings.rotation;
-            uint8_t &rotCurrent = settings->rotation;
-            uint8_t rotDelta = (4 + rotCurrent - rotDefault) % 4;
+    // Rotate joystick directions to match display rotation
+    // Applies in situation where user has physically rotated the device
+    if (relative) {
+        uint8_t &rotDefault = ui->persistence->defaultSettings.rotation;
+        uint8_t &rotCurrent = settings->rotation;
+        uint8_t rotDelta = (4 + rotCurrent - rotDefault) % 4;
 
-            direction = static_cast<Events::JoystickInput>((4 + static_cast<uint8_t>(direction) - rotDelta) % 4);
-        }
+        direction = static_cast<Events::JoystickInput>((4 + static_cast<uint8_t>(direction) - rotDelta) % 4);
+    }
 
-        // Audio feedback
+    // Audio feedback
 #ifdef PIN_BUZZER
     if (settings->optionalFeatures.keyTone) {
         if (direction == Events::JoystickInput::CENTER)
             buzzer->peepHigh();
         else
             buzzer->peep();
-}
+    }
 #endif
 
-        // Attempt to dismiss any notifications
-        if (dismissExternalNotification())
-            return;
+    /* Notifications are mothballed
+    // Attempt to dismiss any notifications
+    if (dismissExternalNotification())
+        return;
+    */
 
-        // Check which system applet wants to handle input (if any)
-        SystemApplet *handler = getHandler();
+    // Check which system applet wants to handle input (if any)
+    SystemApplet *handler = getHandler();
 
-        // Pass off to a handler, if found
-        if (handler) {
-            switch (direction) {
-            case Events::JoystickInput::UP:
-                if (handler)
-                    handler->onJoystickUp();
-                break;
-            case Events::JoystickInput::LEFT:
-                handler->onJoystickLeft();
-                break;
-            case Events::JoystickInput::DOWN:
-                handler->onJoystickDown();
-                break;
-            case Events::JoystickInput::RIGHT:
-                handler->onJoystickRight();
-                break;
-            case Events::JoystickInput::CENTER:
-                handler->onJoystickCenter();
-                break;
-            }
+    // Pass off to a handler, if found
+    if (handler) {
+        switch (direction) {
+        case Events::JoystickInput::UP:
+            if (handler)
+                handler->onJoystickUp();
+            break;
+        case Events::JoystickInput::LEFT:
+            handler->onJoystickLeft();
+            break;
+        case Events::JoystickInput::DOWN:
+            handler->onJoystickDown();
+            break;
+        case Events::JoystickInput::RIGHT:
+            handler->onJoystickRight();
+            break;
+        case Events::JoystickInput::CENTER:
+            handler->onJoystickCenter();
+            break;
         }
+    }
 
-        // Default behaviours (if special tile layout - two vertical)
-        // More natural to switch between tiles with up / down
-        else if (settings->userTiles.count == 2 && ui->height() > ui->width()) {
-            switch (direction) {
-            case Events::JoystickInput::UP:
-                ui->previousTile();
-                break;
-            case Events::JoystickInput::LEFT:
-                ui->previousApplet();
-                break;
-            case Events::JoystickInput::DOWN:
-                ui->nextTile();
-                break;
-            case Events::JoystickInput::RIGHT:
-                ui->nextApplet();
-                break;
-            case Events::JoystickInput::CENTER:
-                ui->openMenu();
-                break;
-            }
+    // Default behaviours (if special tile layout - two vertical)
+    // More natural to switch between tiles with up / down
+    else if (settings->userTiles.count == 2 && ui->height() > ui->width()) {
+        switch (direction) {
+        case Events::JoystickInput::UP:
+            ui->previousTile();
+            break;
+        case Events::JoystickInput::LEFT:
+            ui->previousApplet();
+            break;
+        case Events::JoystickInput::DOWN:
+            ui->nextTile();
+            break;
+        case Events::JoystickInput::RIGHT:
+            ui->nextApplet();
+            break;
+        case Events::JoystickInput::CENTER:
+            ui->openMenu();
+            break;
         }
+    }
 
-        // Default behaviours (all other tile layouts)
-        else {
-            switch (direction) {
-            case Events::JoystickInput::UP:
-                ui->previousApplet();
-                break;
-            case Events::JoystickInput::LEFT:
-                ui->previousTile();
-                break;
-            case Events::JoystickInput::DOWN:
-                ui->nextApplet();
-                break;
-            case Events::JoystickInput::RIGHT:
-                ui->nextTile();
-                break;
-            case Events::JoystickInput::CENTER:
-                ui->openMenu();
-                break;
-            }
-        } */
+    // Default behaviours (all other tile layouts)
+    else {
+        switch (direction) {
+        case Events::JoystickInput::UP:
+            ui->previousApplet();
+            break;
+        case Events::JoystickInput::LEFT:
+            ui->previousTile();
+            break;
+        case Events::JoystickInput::DOWN:
+            ui->nextApplet();
+            break;
+        case Events::JoystickInput::RIGHT:
+            ui->nextTile();
+            break;
+        case Events::JoystickInput::CENTER:
+            ui->openMenu();
+            break;
+        }
+    }
 }
 
 // Place device into deep sleep

@@ -129,6 +129,78 @@ void InkCore::TimeZoneApplet::onButtonLongPress()
     requestUpdate(Drivers::EInk::FAST);
 }
 
+void InkCore::TimeZoneApplet::onJoystickUp()
+{
+    switch (currentBox) {
+    case Boxes::SIGN:
+        settings->timezone.ahead = !settings->timezone.ahead;
+        break;
+    case Boxes::HOURS:
+        settings->timezone.hours = (settings->timezone.hours + 15 - 1) % 15; // Increase by mod val first to avoid negatives
+        break;
+    case Boxes::MINUTES:
+        settings->timezone.minutes = (settings->timezone.minutes + 60 - 15) % 60; // Increase by mod val first to avoid negatives
+        break;
+    }
+    requestUpdate(Drivers::EInk::FAST);
+}
+
+void InkCore::TimeZoneApplet::onJoystickDown()
+{
+    switch (currentBox) {
+    case Boxes::SIGN:
+        settings->timezone.ahead = !settings->timezone.ahead;
+        break;
+    case Boxes::HOURS:
+        settings->timezone.hours = (settings->timezone.hours + 1) % 15;
+        break;
+    case Boxes::MINUTES:
+        settings->timezone.minutes = (settings->timezone.minutes + 15) % 60;
+        break;
+    }
+    requestUpdate(Drivers::EInk::FAST);
+}
+
+void InkCore::TimeZoneApplet::onJoystickLeft()
+{
+    // Move the cursor to the previous portion of the time zone, or wrap around
+    switch (currentBox) {
+    case Boxes::SIGN:
+        currentBox = Boxes::MINUTES;
+        break;
+    case Boxes::HOURS:
+        currentBox = Boxes::SIGN;
+        break;
+    case Boxes::MINUTES:
+        currentBox = Boxes::HOURS;
+        break;
+    }
+    requestUpdate(Drivers::EInk::FAST);
+}
+
+void InkCore::TimeZoneApplet::onJoystickRight()
+{
+    // Move the cursor to the next portion of the time zone, or wrap around
+    switch (currentBox) {
+    case Boxes::SIGN:
+        currentBox = Boxes::HOURS;
+        break;
+    case Boxes::HOURS:
+        currentBox = Boxes::MINUTES;
+        break;
+    case Boxes::MINUTES:
+        currentBox = Boxes::SIGN;
+        break;
+    }
+    requestUpdate(Drivers::EInk::FAST);
+}
+
+void InkCore::TimeZoneApplet::onJoystickCenter()
+{
+    ui->persistence->save(); // Update settings in flash
+    sendToBackground();      // Exit (and force a full refresh)
+}
+
 void InkCore::TimeZoneApplet::onShutdown()
 {
     sendToBackground();

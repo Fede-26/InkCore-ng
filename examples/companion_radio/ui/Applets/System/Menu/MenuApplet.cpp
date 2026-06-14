@@ -288,6 +288,7 @@ void InkCore::MenuApplet::execute(MenuItem item)
 
     case TOGGLE_KEYTONE:
         settings->optionalFeatures.keyTone = !settings->optionalFeatures.keyTone;
+        savePending = true;
         break;
 
     case TOGGLE_BLUETOOTH:
