@@ -111,7 +111,7 @@ void InkCore::GPSInfo::onRender()
     // Decide whether we can fit medium font
     setFont(fontMedium);
     bool squish = false;
-    if (infoHeight < 6 * getLineHeight()) {
+    if (infoHeight < 7 * getLineHeight()) {
         setFont(fontSmall);
         squish = true;
     }
