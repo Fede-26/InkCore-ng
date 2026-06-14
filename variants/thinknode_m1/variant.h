@@ -61,15 +61,15 @@
 ////////////////////////////////////////////////////////////////////////////////
 // Builtin LEDs
 
-#define LED_RED                 (38)
-#define LED_GREEN               (36)
+#define LED_RED                 (36)
+#define LED_GREEN               (-1)
 #define LED_BLUE                (14)
 
 #define PIN_STATUS_LED          LED_GREEN
 #define LED_BUILTIN             LED_GREEN
 #define PIN_LED                 LED_BUILTIN
 #define LED_PIN                 LED_BUILTIN
-#define LED_STATE_ON            LOW
+#define LED_STATE_ON            HIGH
 
 #define PIN_NEOPIXEL            (14)
 #define NEOPIXEL_NUM            (2)

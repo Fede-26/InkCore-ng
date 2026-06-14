@@ -15,6 +15,9 @@ void ThinkNodeM1Board::begin() {
   digitalWrite(P_LORA_TX_LED, LOW);
 #endif
 
+  pinMode(LED_RED, OUTPUT);
+  digitalWrite(LED_RED, !LED_STATE_ON);
+
   pinMode(SX126X_POWER_EN, OUTPUT);
   digitalWrite(SX126X_POWER_EN, HIGH);
   delay(10); // give sx1262 some time to power up

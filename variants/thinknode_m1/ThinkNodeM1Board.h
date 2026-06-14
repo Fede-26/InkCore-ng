@@ -3,6 +3,7 @@
 #include <MeshCore.h>
 #include <Arduino.h>
 #include <helpers/NRF52Board.h>
+#include <nrf_gpio.h>
 
 // built-ins
 #define VBAT_MV_PER_LSB   (0.73242188F)   // 3.0V ADC range and 12-bit ADC resolution = 3000mV/4096
@@ -38,6 +39,14 @@ public:
     #ifdef P_LORA_TX_LED
     digitalWrite(P_LORA_TX_LED, LOW);
     #endif
+    pinMode(LED_RED, OUTPUT);
+    digitalWrite(LED_RED, !LED_STATE_ON);
+
+    // Allow button press to wake device
+    nrf_gpio_cfg_input(PIN_BUTTON1, NRF_GPIO_PIN_PULLUP);
+    nrf_gpio_cfg_input(PIN_BUTTON2, NRF_GPIO_PIN_PULLUP);
+    nrf_gpio_cfg_sense_set(PIN_BUTTON1, NRF_GPIO_PIN_SENSE_LOW);
+    nrf_gpio_cfg_sense_set(PIN_BUTTON2, NRF_GPIO_PIN_SENSE_LOW);
 
     // power off board
     sd_power_system_off();
