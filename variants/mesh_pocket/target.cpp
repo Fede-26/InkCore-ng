@@ -3,6 +3,26 @@
 #include <helpers/ArduinoHelpers.h>
 #include <helpers/sensors/MicroNMEALocationProvider.h>
 
+// InkCore
+// ---------------------------
+#include "UI.h"
+
+#include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
+#include "Applets/User/ContactMessage/ContactMessageApplet.h"
+#include "Applets/User/AllMessage/AllMessageApplet.h"
+#include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
+#include "Applets/User/Advert/AdvertApplet.h"
+#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/Nearby/NearbyApplet.h"
+#include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
+#include "Applets/User/PathPlot/PathPlotApplet.h"
+
+#include "Fonts/NotoUniMoji16px.h"
+
+#include "Inputs/TwoButton.h"
+#include "Inputs/GPIOJoystick.h"
+#include "EInk/LCMEN2R13ECC1.h"
+
 HeltecMeshPocket board;
 
 RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY, SPI);
@@ -28,3 +48,68 @@ mesh::LocalIdentity radio_new_identity() {
   return mesh::LocalIdentity(&rng);  // create new random identity
 }
 
+void inkcore_init(BaseSerialInterface *serial) {
+  using namespace InkCore;
+
+  // SPI
+  // -----------------------------
+  // For NRF52 platforms, SPI pins are defined in variant.h
+  SPI1.begin();
+
+  // E-Ink Driver
+  // -----------------------------
+  Drivers::EInk *driver = new Drivers::LCMEN2R13ECC1;
+  driver->begin(&SPI1, PIN_DISPLAY_DC, PIN_DISPLAY_CS, PIN_DISPLAY_BUSY, PIN_DISPLAY_RST);
+
+  // UI
+  // ----------------------------
+  UI *ui = UI::getInstance();
+
+  // Set the E-Ink driver
+  ui->setDriver(driver);
+
+  // Set how many FAST updates per FULL update
+  // Set how unhealthy additional FAST updates beyond this number are
+  ui->setDisplayResilience(10, 1.5);
+
+  // Pass MeshCore's serial interface, from main.cpp
+  ui->setSerialInterface(serial);
+
+  // Select fonts
+  Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
+  Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
+
+  // Customize default settings
+  ui->persistence->settings.rotation = 3;           // 270 degrees clockwise
+  ui->persistence->settings.userTiles.count = 1;    // Two tiles by default, so joystick makes sense
+  ui->persistence->settings.userTiles.maxCount = 2; // Two applets side-by-side
+
+  // Applets
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet("Contact Msg", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Msg", new InkCore::ChannelMessageApplet, false, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, false, false);
+  ui->addApplet("Adverts", new InkCore::AdvertApplet, true, false);
+  ui->addApplet("Nearby", new InkCore::NearbyApplet, true, false, 1);
+  ui->addApplet("Path Plot", new InkCore::PathPlotApplet, true, false);
+  ui->addApplet("GPS Info", new InkCore::GPSInfo, true, false);
+  ui->addApplet("Noise Floor", new InkCore::NoiseFloorApplet, true, false);
+
+  // Start running the InkCore UI
+  ui->begin();
+
+  // Buttons
+  // --------------------------
+  Inputs::TwoButton *buttons = Inputs::TwoButton::getInstance();
+
+  // #0: User Button
+  buttons->setWiring(0, BUTTON_PIN);
+  buttons->setTiming(0, 50, 500);
+  buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
+  buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
+
+  // Begin handling button events
+  buttons->start();
+}

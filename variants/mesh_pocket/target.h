@@ -7,6 +7,7 @@
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/SensorManager.h>
 #include <helpers/sensors/LocationProvider.h>
+#include <helpers/BaseSerialInterface.h>
 #include "MeshPocket.h"
 
 #ifdef DISPLAY_CLASS
@@ -28,4 +29,4 @@ mesh::LocalIdentity radio_new_identity();
 
 extern SensorManager sensors;
 
-
+void inkcore_init(BaseSerialInterface *serial);

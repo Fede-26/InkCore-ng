@@ -1,8 +1,6 @@
 #include "./LCMEN2R13ECC1.h"
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-using namespace NicheGraphics::Drivers;
+using namespace InkCore::Drivers;
 
 // Map the display controller IC's output to the connected panel
 void LCMEN2R13ECC1::configScanning()
@@ -64,5 +62,3 @@ void LCMEN2R13ECC1::detachFromUpdate()
         return beginPolling(100, 2500); // At least 2 seconds for full refresh
     }
 }
-
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS

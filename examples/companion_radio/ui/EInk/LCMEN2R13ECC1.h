@@ -1,22 +1,18 @@
 /*
 
-E-Ink display driver
-    - SSD1680
-    - Manufacturer: WISEVAST
-    - Size: 2.13 inch
-    - Resolution: 122px x 255px
+    E-Ink display driver
+        - SSD1680
+        - Manufacturer: WISEVAST
+        - Size: 2.13 inch
+        - Resolution: 122px x 255px
 
 */
 
 #pragma once
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-#include "configuration.h"
-
 #include "./SSD16XX.h"
 
-namespace NicheGraphics::Drivers
+namespace InkCore::Drivers
 {
 class LCMEN2R13ECC1 : public SSD16XX
 {
@@ -36,5 +32,4 @@ class LCMEN2R13ECC1 : public SSD16XX
     void detachFromUpdate() override;
 };
 
-} // namespace NicheGraphics::Drivers
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS
+} // namespace InkCore::Drivers
