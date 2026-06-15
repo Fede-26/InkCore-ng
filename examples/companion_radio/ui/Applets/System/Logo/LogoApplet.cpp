@@ -100,7 +100,7 @@ void InkCore::LogoApplet::onShutdown()
     // We can change these values because the initial "shutting down" screen has already rendered at this point
     textLeft = "";
     textRight = "";
-    textTitle = "Test";
+    textTitle = the_mesh.getNodeName();
     fontTitle = fontMedium;
 
     // This is then drawn by InkCore::Events::onShutdown, with a blocking FULL update, after InkCore's flash write is complete
