@@ -1,6 +1,24 @@
 #include "target.h"
 #include <Arduino.h>
 
+// InkCore
+// ---------------------------
+#include "UI.h"
+
+#include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
+#include "Applets/User/ContactMessage/ContactMessageApplet.h"
+#include "Applets/User/AllMessage/AllMessageApplet.h"
+#include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
+#include "Applets/User/Advert/AdvertApplet.h"
+#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/Nearby/NearbyApplet.h"
+#include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
+#include "Applets/User/PathPlot/PathPlotApplet.h"
+
+#include "Inputs/TwoButton.h"
+#include "EInk/DEPG0290BNS800.h"
+#include "Fonts/NotoUniMoji16px.h"
+
 HeltecE290Board board;
 
 #if defined(P_LORA_SCLK)
@@ -36,4 +54,84 @@ bool radio_init() {
 mesh::LocalIdentity radio_new_identity() {
   RadioNoiseListener rng(radio);
   return mesh::LocalIdentity(&rng); // create new random identity
+}
+
+void inkcore_init(BaseSerialInterface *serial) {
+  using namespace InkCore;
+
+  // Connect display to power
+  // ------------------------------
+  pinMode(PIN_VEXT_EN, OUTPUT);
+  digitalWrite(PIN_VEXT_EN, PIN_VEXT_EN_ACTIVE);
+  delay(1000); // Wait for power to stabilize
+
+  // SPI
+  // -----------------------------
+
+  // Display is connected to HSPI
+  SPIClass *hspi = new SPIClass(HSPI);
+  hspi->begin(PIN_DISPLAY_SCLK, -1, PIN_DISPLAY_MOSI, PIN_DISPLAY_CS); // Complains about unspecified MISO pin, but works just fine
+
+  // E-Ink Driver
+  // -----------------------------
+  Drivers::EInk *driver = new Drivers::DEPG0290BNS800;
+  driver->begin(hspi, PIN_DISPLAY_DC, PIN_DISPLAY_CS, PIN_DISPLAY_BUSY, PIN_DISPLAY_RST);
+
+  // UI
+  // ----------------------------
+  UI *ui = UI::getInstance();
+
+  // Set the E-Ink driver
+  ui->setDriver(driver);
+
+  // Set how many FAST updates per FULL update
+  // Set how unhealthy additional FAST updates beyond this number are
+  ui->setDisplayResilience(7, 1.5);
+
+  // Pass MeshCore's serial interface, from main.cpp
+  ui->setSerialInterface(serial);
+
+  // Select fonts
+  Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
+  Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
+
+  // Customize default settings
+  ui->persistence->settings.userTiles.maxCount = 2; // How many tiles can the display handle?
+  ui->persistence->settings.rotation = 1;           // 90 degrees clockwise
+  ui->persistence->settings.userTiles.count = 1;    // One tile only by default, keep things simple for new users
+  ui->persistence->settings.optionalMenuItems.nextTile = false; // Aux button controls this instead
+  ui->persistence->settings.optionalMenuItems.gps = true; // In case user adds a GPS
+
+  // Applets
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet("Contact Msg", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Msg", new InkCore::ChannelMessageApplet, false, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, false, false);
+  ui->addApplet("Adverts", new InkCore::AdvertApplet, true, false);
+  ui->addApplet("Nearby", new InkCore::NearbyApplet, true, false, 1);
+  ui->addApplet("Path Plot", new InkCore::PathPlotApplet, true, false);
+  ui->addApplet("GPS Info", new InkCore::GPSInfo, false, false); // Disabled by default
+  ui->addApplet("Noise Floor", new InkCore::NoiseFloorApplet, true, false);
+
+  // Start running the InkCore UI
+  ui->begin();
+
+  // Buttons
+  // --------------------------
+
+  Inputs::TwoButton *buttons = Inputs::TwoButton::getInstance(); // Shared NicheGraphics component
+
+  // #0: Main User Button
+  buttons->setWiring(0, PIN_USER_BTN);
+  buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
+  buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
+
+  // #1: Aux Button
+  buttons->setWiring(1, PIN_AUX_BTN);
+  buttons->setHandlerShortPress(1, [ui]() { ui->nextTile(); });
+
+  // Begin handling button events
+  buttons->start();
 }
