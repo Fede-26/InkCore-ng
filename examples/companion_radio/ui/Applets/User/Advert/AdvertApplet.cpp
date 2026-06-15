@@ -39,7 +39,11 @@ void InkCore::AdvertApplet::onAdvert(ContactInfo &contact)
     ao.timestamp = the_mesh.getRTCClock()->getCurrentTime();
     records.insert(records.begin(), ao);
 
+    // Want to update display, if applet is foreground
     requestUpdate();
+
+    // Suggest that our applet becomes foreground, if permitted
+    requestAutoshow();
 
     // We will prune the list in onRender
 }

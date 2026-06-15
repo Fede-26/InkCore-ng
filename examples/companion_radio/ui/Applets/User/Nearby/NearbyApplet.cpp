@@ -8,7 +8,11 @@
 // When NearbyRepeater class informs that we have a new observtion
 void InkCore::NearbyApplet::onNearbyRepeater(ContactInfo &contact)
 {
+    // Want to update display, if applet is foreground
     requestUpdate();
+
+    // Suggest that our applet becomes foreground, if permitted
+    requestAutoshow();
 }
 
 void InkCore::NearbyApplet::onRender()
