@@ -1,8 +1,6 @@
 #include "./DEPG0213BNS800.h"
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-using namespace NicheGraphics::Drivers;
+using namespace InkCore::Drivers;
 
 // Describes the operation performed when a "fast refresh" is performed
 // Source: Modified from GxEPD2 (GxEPD2_213_BN)
@@ -129,4 +127,3 @@ void DEPG0213BNS800::finalizeUpdate()
     if (pin_rst != 0xFF)
         deepSleep();
 }
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS

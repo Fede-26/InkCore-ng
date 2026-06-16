@@ -13,13 +13,9 @@ E-Ink display driver
 
 #pragma once
 
-#ifdef MESHTASTIC_INCLUDE_NICHE_GRAPHICS
-
-#include "configuration.h"
-
 #include "./SSD16XX.h"
 
-namespace NicheGraphics::Drivers
+namespace InkCore::Drivers
 {
 class DEPG0213BNS800 : public SSD16XX
 {
@@ -40,5 +36,4 @@ class DEPG0213BNS800 : public SSD16XX
     void finalizeUpdate() override; // Only overridden for a slight optimization
 };
 
-} // namespace NicheGraphics::Drivers
-#endif // MESHTASTIC_INCLUDE_NICHE_GRAPHICS
+} // namespace InkCore::Drivers
