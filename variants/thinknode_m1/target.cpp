@@ -7,20 +7,22 @@
 // ---------------------------
 #include "UI.h"
 
-#include "Applets/Examples/BasicExample/BasicExampleApplet.h"
-#include "Applets/Examples/TimerExample/TimerExample.h"
 #include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
 #include "Applets/User/ContactMessage/ContactMessageApplet.h"
 #include "Applets/User/AllMessage/AllMessageApplet.h"
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
+#include "Applets/User/Advert/AdvertApplet.h"
+#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/Nearby/NearbyApplet.h"
+#include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
+#include "Applets/User/PathPlot/PathPlotApplet.h"
 
-#include "Fonts/NotoUniMoji20px.h"
+#include "Fonts/NotoUniMoji16px.h"
 
 #include "Inputs/TwoButton.h"
 #include "Frontlight.h"
 #include "EInk/GDEY0154D67.h"
 #include "Buzzer.h"
-
 
 ThinkNodeM1Board board;
 
@@ -184,12 +186,13 @@ void inkcore_init(BaseSerialInterface *serial) {
 
   // Select fonts
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
-  Applet::fontMedium = AppletFont(NotoUniMoji20px, 6, 20);
+  // Applet::fontMedium = AppletFont(NotoUniMoji20px, 7, 20);
+  Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
   Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
 
   // Customize default settings
   ui->persistence->settings.userTiles.count = 1;
-  ui->persistence->settings.userTiles.maxCount = 1;              // Two applets side-by-side
+  ui->persistence->settings.userTiles.maxCount = 2;              // Two applets side-by-side
   ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device definitely has a battery
 
   // Setup display frontlight controller
@@ -197,14 +200,17 @@ void inkcore_init(BaseSerialInterface *serial) {
   Frontlight *frontlight = Frontlight::getInstance();
   frontlight->setPin(DISP_BACKLIGHT);
 
-  // Todo: applets
-  ui->addApplet("Basic", new InkCore::BasicExampleApplet, true, false, 0);
-  ui->addApplet("Timer", new InkCore::TimerExampleApplet, true, false, 1);
-  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true);
-  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), true, true);
-  ui->addApplet("Contact Messages", new InkCore::ContactMessageApplet, true, true);
-  ui->addApplet("Channel Messages", new InkCore::ChannelMessageApplet, true, true);
-  ui->addApplet("Messages", new InkCore::AllMessageApplet, true, true);
+  // Applets
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet("Contact Msg", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Msg", new InkCore::ChannelMessageApplet, false, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, false, false);
+  ui->addApplet("Adverts", new InkCore::AdvertApplet, true, false);
+  ui->addApplet("Nearby", new InkCore::NearbyApplet, true, false, 1);
+  ui->addApplet("Path Plot", new InkCore::PathPlotApplet, true, false);
+  ui->addApplet("GPS Info", new InkCore::GPSInfo, true, false);
+  ui->addApplet("Noise Floor", new InkCore::NoiseFloorApplet, true, false);
 
   // Start running the InkCore UI
   ui->begin();

@@ -5,12 +5,14 @@
 // ---------------------------
 #include "UI.h"
 
-#include "Applets/Examples/BasicExample/BasicExampleApplet.h"
-#include "Applets/Examples/TimerExample/TimerExample.h"
 #include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
 #include "Applets/User/ContactMessage/ContactMessageApplet.h"
 #include "Applets/User/AllMessage/AllMessageApplet.h"
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
+#include "Applets/User/Advert/AdvertApplet.h"
+#include "Applets/User/Nearby/NearbyApplet.h"
+#include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
+#include "Applets/User/PathPlot/PathPlotApplet.h"
 
 #include "Inputs/TwoButton.h"
 
@@ -118,14 +120,16 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->persistence->settings.rotation = 3;           // 270 degrees clockwise
   ui->persistence->settings.userTiles.count = 1;    // One tile only by default, keep things simple for new users
 
-  // Todo: applets
-  ui->addApplet("Basic", new InkCore::BasicExampleApplet, true, false, 0);
-  ui->addApplet("Timer", new InkCore::TimerExampleApplet, true, false, 1);
-  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true);
-  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), true, true);
-  ui->addApplet("Contact Messages", new InkCore::ContactMessageApplet, true, true);
-  ui->addApplet("Channel Messages", new InkCore::ChannelMessageApplet, true, true);
-  ui->addApplet("Messages", new InkCore::AllMessageApplet, true, true);
+  // Applets
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet("Contact Msg", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Msg", new InkCore::ChannelMessageApplet, false, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, false, false);
+  ui->addApplet("Adverts", new InkCore::AdvertApplet, true, false);
+  ui->addApplet("Nearby", new InkCore::NearbyApplet, true, false, 1);
+  ui->addApplet("Path Plot", new InkCore::PathPlotApplet, true, false);
+  ui->addApplet("Noise Floor", new InkCore::NoiseFloorApplet, true, false);
 
   // Start running the InkCore UI
   ui->begin();
