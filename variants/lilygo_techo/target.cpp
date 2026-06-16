@@ -3,6 +3,26 @@
 #include <helpers/ArduinoHelpers.h>
 #include <helpers/sensors/MicroNMEALocationProvider.h>
 
+// InkCore
+// ---------------------------
+#include "UI.h"
+
+#include "Applets/User/ThreadedMessage/ThreadedMessageApplet.h"
+#include "Applets/User/ContactMessage/ContactMessageApplet.h"
+#include "Applets/User/AllMessage/AllMessageApplet.h"
+#include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
+#include "Applets/User/Advert/AdvertApplet.h"
+#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/Nearby/NearbyApplet.h"
+#include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
+#include "Applets/User/PathPlot/PathPlotApplet.h"
+
+#include "Fonts/NotoUniMoji16px.h"
+
+#include "Inputs/TwoButton.h"
+#include "Frontlight.h"
+#include "EInk/GDEY0154D67.h"
+
 TechoBoard board;
 
 RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY, SPI);
@@ -36,4 +56,100 @@ mesh::LocalIdentity radio_new_identity() {
   return mesh::LocalIdentity(&rng);  // create new random identity
 }
 
+void inkcore_init(BaseSerialInterface *serial) {
+  using namespace InkCore;
 
+  // SPI
+  // -----------------------------
+  // For NRF52 platforms, SPI pins are defined in variant.h
+  SPI1.begin();
+
+  // E-Ink Driver
+  // -----------------------------
+  Drivers::EInk *driver = new Drivers::GDEY0154D67;
+  driver->begin(&SPI1, DISP_DC, DISP_CS, DISP_BUSY, DISP_RST);
+
+  // UI
+  // ----------------------------
+  UI *ui = UI::getInstance();
+
+  // Set the E-Ink driver
+  ui->setDriver(driver);
+
+  // Set how many FAST updates per FULL update
+  // Set how unhealthy additional FAST updates beyond this number are
+  ui->setDisplayResilience(10, 2);
+
+  // Pass MeshCore's serial interface, from main.cpp
+  ui->setSerialInterface(serial);
+
+  // Select fonts
+  Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
+  // Applet::fontMedium = AppletFont(NotoUniMoji20px, 7, 20);
+  Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
+
+  // Customize default settings
+  ui->persistence->settings.rotation = 3; // 270 degrees clockwise
+  ui->persistence->settings.userTiles.count = 1;
+  ui->persistence->settings.userTiles.maxCount = 2;              // Two applets side-by-side
+  ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device definitely has a battery
+  ui->persistence->settings.optionalMenuItems.gps = true; // Device has no hardware switch for gps
+
+  // Setup display frontlight controller
+  // Note: button is attached further down
+  Frontlight *frontlight = Frontlight::getInstance();
+  frontlight->setPin(DISP_BACKLIGHT);
+
+  // Applets
+  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
+  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet("Contact Msg", new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet("Channel Msg", new InkCore::ChannelMessageApplet, false, true);
+  ui->addApplet("Messages", new InkCore::AllMessageApplet, false, false);
+  ui->addApplet("Adverts", new InkCore::AdvertApplet, true, false);
+  ui->addApplet("Nearby", new InkCore::NearbyApplet, true, false, 1);
+  ui->addApplet("Path Plot", new InkCore::PathPlotApplet, true, false);
+  ui->addApplet("GPS Info", new InkCore::GPSInfo, true, false);
+  ui->addApplet("Noise Floor", new InkCore::NoiseFloorApplet, true, false);
+
+  // Start running the InkCore UI
+  ui->begin();
+
+  // Buttons
+  // --------------------------
+
+  Inputs::TwoButton *buttons = Inputs::TwoButton::getInstance(); // Shared NicheGraphics component
+
+  // #0: Main User Button
+  buttons->setWiring(0, Inputs::TwoButton::getUserButtonPin());
+  buttons->setTiming(0, 75, 500);
+  buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
+  buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
+
+  // #1: Aux Button (Capacitive Touch Button)
+  // - short: momentary backlight
+  // - long: latch backlight on
+  buttons->setWiring(1, PIN_BUTTON2);
+  buttons->setTiming(1, 50, 5000); // 5 seconds before latch - limited by T-Echo's capacitive touch IC
+
+  buttons->setHandlerDown(1, [ui, frontlight]() {
+    // Discard the button press if radio is active
+    // Rare hardware fault: LoRa activity triggers touch button
+    if (radio_driver.isSending())
+        return;
+
+    // Backlight on (while held)
+    frontlight->peek();
+
+    // Handler has run, which confirms touch button wasn't removed as part of DIY build.
+    // No longer need the fallback backlight toggle in menu.
+    ui->persistence->settings.optionalMenuItems.frontlight = false;
+  });
+
+  buttons->setHandlerLongPress(1, [frontlight]() { frontlight->latch(); });
+  buttons->setHandlerShortPress(1, [frontlight]() { frontlight->off(); });
+
+  // Begin handling button events
+  buttons->start();
+}

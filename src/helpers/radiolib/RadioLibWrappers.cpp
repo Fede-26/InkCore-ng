@@ -211,3 +211,12 @@ float RadioLibWrapper::packetScoreInt(float snr, int sf, int packet_len) {
 
   return max(0.0, min(1.0, success_rate_based_on_snr * collision_penalty));
 }
+
+// Is the radio transmitting?
+// Workaround for early manufacturing issue with T-Echo touch button
+bool RadioLibWrapper::isSending() {
+  if (state == STATE_TX_WAIT)
+    return true;
+  else
+    return false;
+}

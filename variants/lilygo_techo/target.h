@@ -9,6 +9,7 @@
 #include <helpers/SensorManager.h>
 #include <helpers/sensors/EnvironmentSensorManager.h>
 #include <helpers/sensors/LocationProvider.h>
+#include <helpers/BaseSerialInterface.h>
 #ifdef DISPLAY_CLASS
   #include <helpers/ui/GxEPDDisplay.h>
   #include <helpers/ui/MomentaryButton.h>
@@ -27,3 +28,4 @@ extern EnvironmentSensorManager sensors;
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
 
+void inkcore_init(BaseSerialInterface *serial);

@@ -37,6 +37,7 @@ public:
 
     return isChannelActive();
   }
+  bool isSending();
 
   virtual void setParams(float freq, float bw, uint8_t sf, uint8_t cr) = 0;
   uint32_t getRngSeed();
