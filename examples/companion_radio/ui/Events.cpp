@@ -419,6 +419,8 @@ void InkCore::Events::reboot()
 
     // Note: no forceUpdate call here
     // We don't have any final screen to draw, although LogoApplet::onReboot did already display a "rebooting" screen
+
+    board.reboot();
 }
 
 InkCore::SystemApplet *InkCore::Events::getHandler()
