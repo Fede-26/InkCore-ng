@@ -1234,7 +1234,18 @@ void MyMesh::handleCmdFrame(size_t len) {
       getRTCClock()->setCurrentTime(secs);
       writeOKFrame();
     } else {
-      writeErrFrame(ERR_CODE_ILLEGAL_ARG);
+      int32_t delta = curr - secs;
+      // If more than an hour old
+      if (delta > 60 * 60) {
+        // Recover from bad lastmod times
+        MESH_DEBUG_PRINTLN("Clock ahead by %i secs", delta);
+        getRTCClock()->setCurrentTime(secs);
+        fixBadContactTimes(secs);
+        saveContacts();
+        writeOKFrame();
+        InkCore::UI::getInstance()->reboot();
+        board.reboot();
+      }
     }
   } else if (cmd_frame[0] == CMD_SEND_SELF_ADVERT) {
     mesh::Packet* pkt;
