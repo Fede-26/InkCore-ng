@@ -19,7 +19,7 @@ int32_t InkCore::TimerExampleApplet::runOnce()
 // Our basic example doesn't do anything useful. It just passively prints some text.
 void InkCore::TimerExampleApplet::onRender()
 {
-    printAt(0, 0, "Update: " + to_string(exampleCounter));
+    printAt(0, 0, STR_UPDATE ": " + to_string(exampleCounter));
     printAt(0, getLineHeight(), "millis: " + to_string(millis()));
 
     // If text might contain "special characters", is needs parsing first

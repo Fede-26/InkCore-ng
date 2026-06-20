@@ -39,7 +39,7 @@ void InkCore::NoiseFloorApplet::onRender()
     setFont(fontSmall);
     std::string label;
     label += to_string(noiseObservations.front());
-    label += "dBm";
+    label += STR_DBM_ABRV;
 
     // Measure the string,
     // and if we've got space, use a larger font
@@ -76,7 +76,7 @@ void InkCore::NoiseFloorApplet::onRender()
     int32_t range = (loudest - quietest);
 
     // Draw title at top of display
-    drawHeader("Noise Floor");
+    drawHeader(STR_NOISEFLOOR);
 
     // Draw the graph points, and connecting lines
     // --------------------------------------------
@@ -117,8 +117,8 @@ void InkCore::NoiseFloorApplet::onRender()
     setFont(fontSmall);
     uint16_t lhSmall = getLineHeight();
 
-    std::string labelLoud = to_string(loudest) + "dBm";
-    std::string labelQuiet = to_string(quietest) + "dBm";
+    std::string labelLoud = to_string(loudest) + STR_DBM_ABRV;
+    std::string labelQuiet = to_string(quietest) + STR_DBM_ABRV;
 
     const uint16_t wLabelLoud = getUTF8Width(labelLoud.c_str());
     const uint16_t wLabelQuiet = getUTF8Width(labelQuiet.c_str());
@@ -127,10 +127,10 @@ void InkCore::NoiseFloorApplet::onRender()
     // Print max and/or min labels
     // Todo: tidy this?
     if (noiseObservations.front() != loudest)
-        printAt(X(1.0) - wPadLabel, yTop - 2, "Max " + to_string(loudest) + "dBm", RIGHT, BOTTOM);
+        printAt(X(1.0) - wPadLabel, yTop - 2, STR_MAX_ABRV " " + to_string(loudest) + STR_DBM_ABRV, RIGHT, BOTTOM);
 
     if (noiseObservations.front() != quietest)
-        printAt(X(1.0) - wPadLabel, yBot + 2, "Min " + to_string(quietest) + "dBm", RIGHT, TOP);
+        printAt(X(1.0) - wPadLabel, yBot + 2, STR_MIN_ABRV " " + to_string(quietest) + STR_DBM_ABRV, RIGHT, TOP);
 
     // Print the current noise floor right of the rightmost marker
     // ------------------------------------------------------------

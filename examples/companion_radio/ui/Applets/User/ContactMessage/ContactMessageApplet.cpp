@@ -24,8 +24,8 @@ void InkCore::ContactMessageApplet::onRender()
 {
     // Abort if no text message
     if (!hasMessage) {
-        printAt(X(0.5), Y(0.5), "No message", CENTER, BOTTOM);
-        printAt(X(0.5), Y(0.5) + getLineHeight(), "from contacts", CENTER, BOTTOM);
+        printAt(X(0.5), Y(0.5), STR_NOCONTACTMSG_1, CENTER, BOTTOM);
+        printAt(X(0.5), Y(0.5) + getLineHeight(), STR_NOCONTACTMSG_2, CENTER, BOTTOM);
         return;
     }
 

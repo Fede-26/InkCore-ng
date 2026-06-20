@@ -5,7 +5,7 @@
 void InkCore::AdvertApplet::onRender()
 {
     // Bar at top of applet
-    drawHeader("Recent Adverts");
+    drawHeader(STR_RECENTADVERTS);
 
     const int16_t headerHeight = getHeaderHeight();
     int16_t cursorY = headerHeight; // This will increase as we loop over the observations

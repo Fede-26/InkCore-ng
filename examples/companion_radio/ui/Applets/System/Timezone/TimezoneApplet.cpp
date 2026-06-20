@@ -5,14 +5,14 @@ void InkCore::TimeZoneApplet::onRender()
     // Select font to fit screen
     uint16_t wStr; // Approx width of time string
     setFont(fontLarge);
-    wStr = getUTF8Width("UTC  + 00 : 00");
+    wStr = getUTF8Width(STR_UTC "  + 00 : 00");
     if (wStr > X(0.8))
         setFont(fontMedium);
-    wStr = getUTF8Width("UTC  + 00 : 00");
+    wStr = getUTF8Width(STR_UTC "  + 00 : 00");
 
     // Calculate placement of each element
     const uint16_t wSp = getUTF8Width(" ");
-    const uint16_t wUTC = getUTF8Width("UTC");
+    const uint16_t wUTC = getUTF8Width(STR_UTC);
     const uint16_t wDigits = getUTF8Width("00");
     const uint16_t wSign = getUTF8Width("+");
     const uint16_t wColon = getUTF8Width(":");
@@ -33,7 +33,7 @@ void InkCore::TimeZoneApplet::onRender()
     sprintf(minutes, "%02i", settings->timezone.minutes);
 
     // Draw the current time zone
-    printAt(xUTC, yTime, "UTC", CENTER, MIDDLE);
+    printAt(xUTC, yTime, STR_UTC, CENTER, MIDDLE);
     printAt(xSign, yTime, settings->timezone.ahead ? "-" : "+", CENTER, MIDDLE);
     printAt(xHours, yTime, hours, CENTER, MIDDLE);
     printAt(xColon, yTime, ":", CENTER, MIDDLE);
@@ -70,7 +70,7 @@ void InkCore::TimeZoneApplet::onRender()
 
     // Draw the title
     setFont(fontMedium);
-    printAt(X(0.5), yTitle, "Set Time Zone", CENTER, MIDDLE);
+    printAt(X(0.5), yTitle, STR_SETTIMEZONE, CENTER, MIDDLE);
 }
 
 void InkCore::TimeZoneApplet::onForeground()

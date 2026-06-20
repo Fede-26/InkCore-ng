@@ -619,10 +619,10 @@ std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
         return "";
 
     if (daysAgo > 1)
-        return to_string(daysAgo) + " days ago";
+        return to_string(daysAgo) + " " STR_DAYS_AGO;
 
     else if (hoursAgo > 18)
-        return "Yesterday";
+        return STR_YESTERDAY;
 
     else {
 
@@ -637,7 +637,7 @@ std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
         // Format the clock string, either 12 hour or 24 hour
         char clockStr[11];
         if (settings->twelveHourTime)
-            sprintf(clockStr, "%u:%02u %s", (hour % 12 == 0 ? 12 : hour % 12), min, hour > 11 ? "PM" : "AM");
+            sprintf(clockStr, "%u:%02u %s", (hour % 12 == 0 ? 12 : hour % 12), min, hour > 11 ? STR_PM : STR_AM);
         else
             sprintf(clockStr, "%02u:%02u", hour, min);
 
@@ -701,12 +701,12 @@ std::string InkCore::Applet::localizeDistance(uint32_t meters)
         // Distant (miles, rounded)
         if (feet > FEET_PER_MILE / 2) {
             localized += to_string((uint32_t)roundf(feet / FEET_PER_MILE));
-            localized += "mi";
+            localized += STR_MILES_ABRV;
         }
         // Nearby (feet)
         else {
             localized += to_string(feet);
-            localized += "ft";
+            localized += STR_FEET_ABRV;
         }
     }
 
@@ -715,12 +715,12 @@ std::string InkCore::Applet::localizeDistance(uint32_t meters)
         // Distant (kilometers, rounded)
         if (meters >= 500) {
             localized += to_string((uint32_t)roundf(meters / 1000.0));
-            localized += "km";
+            localized += STR_KILOMETERS_ABRV;
         }
         // Nearby (meters)
         else {
             localized += to_string(meters);
-            localized += "m";
+            localized += STR_METERS_ABRV;
         }
     }
 

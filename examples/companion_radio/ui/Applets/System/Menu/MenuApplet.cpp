@@ -329,71 +329,71 @@ void InkCore::MenuApplet::showPage(MenuPage page)
     switch (page) {
     case ROOT:
         if (settings->optionalMenuItems.nextTile && settings->userTiles.count > 1)
-            items.push_back(MenuItem("Next Tile", MenuAction::NEXT_TILE, MenuPage::ROOT)); // Only if multiple applets shown
+            items.push_back(MenuItem(STR_NEXTTILE, MenuAction::NEXT_TILE, MenuPage::ROOT)); // Only if multiple applets shown
 
-        items.push_back(MenuItem("Advert", MenuAction::ADVERT, MenuPage::EXIT));
-        items.push_back(MenuItem("System", MenuPage::SYSTEM_OPTIONS));
-        items.push_back(MenuItem("Display", MenuPage::DISPLAY_OPTIONS));
-        items.push_back(MenuItem("Shut Down", MenuAction::SHUTDOWN));
-        items.push_back(MenuItem("Exit", MenuPage::EXIT));
+        items.push_back(MenuItem(STR_ADVERT, MenuAction::ADVERT, MenuPage::EXIT));
+        items.push_back(MenuItem(STR_SYSTEM, MenuPage::SYSTEM_OPTIONS));
+        items.push_back(MenuItem(STR_DISPLAY, MenuPage::DISPLAY_OPTIONS));
+        items.push_back(MenuItem(STR_SHUTDOWN, MenuAction::SHUTDOWN));
+        items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
     case SYSTEM_OPTIONS:
         // Optional: frontlight
         if (settings->optionalMenuItems.frontlight)
-            items.push_back(MenuItem("Front Light", MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
+            items.push_back(MenuItem(STR_FRONTLIGHT, MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
 
-        items.push_back(MenuItem("Bluetooth", MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
+        items.push_back(MenuItem(STR_BLUETOOTH, MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
 
         if (settings->optionalMenuItems.gps)
-            items.push_back(MenuItem("GPS", MenuAction::TOGGLE_GPS, MenuPage::EXIT, &gpsEnabled));
+            items.push_back(MenuItem(STR_GNSS_ABRV, MenuAction::TOGGLE_GPS, MenuPage::EXIT, &gpsEnabled));
 
 #ifdef PIN_BUZZER
-        items.push_back(
-            MenuItem("Msg Tone", MenuAction::TOGGLE_MSGTONE, MenuPage::SYSTEM_OPTIONS, &settings->optionalFeatures.messageTone));
-        items.push_back(
-            MenuItem("Key Tone", MenuAction::TOGGLE_KEYTONE, MenuPage::SYSTEM_OPTIONS, &settings->optionalFeatures.keyTone));
+        items.push_back(MenuItem(STR_MSGTONE_ABRV, MenuAction::TOGGLE_MSGTONE, MenuPage::SYSTEM_OPTIONS,
+                                 &settings->optionalFeatures.messageTone));
+        items.push_back(MenuItem(STR_KEYTONE_ABRV, MenuAction::TOGGLE_KEYTONE, MenuPage::SYSTEM_OPTIONS,
+                                 &settings->optionalFeatures.keyTone));
 #endif
 
-        items.push_back(MenuItem("Exit", MenuPage::EXIT));
+        items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
     case DISPLAY_OPTIONS:
-        items.push_back(MenuItem("Time Zone", MenuAction::SET_TIMEZONE, MenuPage::EXIT));
-        items.push_back(MenuItem("Applets", MenuPage::APPLETS));
-        items.push_back(MenuItem("Auto-show", MenuPage::AUTOSHOW));
+        items.push_back(MenuItem(STR_TIMEZONE, MenuAction::SET_TIMEZONE, MenuPage::EXIT));
+        items.push_back(MenuItem(STR_APPLETS, MenuPage::APPLETS));
+        items.push_back(MenuItem(STR_AUTOSHOW, MenuPage::AUTOSHOW));
 
         // Optional: Layout
         if (settings->userTiles.maxCount > 1)
-            items.push_back(MenuItem("Layout", MenuAction::LAYOUT, MenuPage::DISPLAY_OPTIONS));
+            items.push_back(MenuItem(STR_LAYOUT, MenuAction::LAYOUT, MenuPage::DISPLAY_OPTIONS));
 
-        items.push_back(MenuItem("Rotate", MenuAction::ROTATE, MenuPage::DISPLAY_OPTIONS));
+        items.push_back(MenuItem(STR_ROTATE, MenuAction::ROTATE, MenuPage::DISPLAY_OPTIONS));
 
         /* -- Notifications are mothballed --
         items.push_back(MenuItem("Notifications", MenuAction::TOGGLE_NOTIFICATIONS, MenuPage::DISPLAY_OPTIONS,
                                  &settings->optionalFeatures.notifications));
         */
 
-        items.push_back(MenuItem("Battery Icon", MenuAction::TOGGLE_BATTERY_ICON, MenuPage::DISPLAY_OPTIONS,
+        items.push_back(MenuItem(STR_BATICON, MenuAction::TOGGLE_BATTERY_ICON, MenuPage::DISPLAY_OPTIONS,
                                  &settings->optionalFeatures.batteryIcon));
         /*
-        items.push_back(MenuItem("Invert Color", MenuAction::TOGGLE_INVERT_COLOR, MenuPage::DISPLAY_OPTIONS));
+        items.push_back(MenuItem(STR_INVERTCOLOR, MenuAction::TOGGLE_INVERT_COLOR, MenuPage::DISPLAY_OPTIONS));
         */
 
         items.push_back(
-            MenuItem("12H Clock", MenuAction::TOGGLE_12H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twelveHourTime));
+            MenuItem(STR_12HCLOCK_ABRV, MenuAction::TOGGLE_12H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twelveHourTime));
 
-        items.push_back(MenuItem("Exit", MenuPage::EXIT));
+        items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
     case APPLETS:
         populateAppletPage();
-        items.push_back(MenuItem("Exit", MenuPage::EXIT));
+        items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
     case AUTOSHOW:
         populateAutoshowPage();
-        items.push_back(MenuItem("Exit", MenuPage::EXIT));
+        items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
     case EXIT:
@@ -683,8 +683,8 @@ void InkCore::MenuApplet::drawSystemInfoPanel(int16_t left, int16_t top, uint16_
     // Voltage
     float voltage = board.getBattMilliVolts() / 1000.0;
     char voltageStr[6]; // "XX.XXV"
-    sprintf(voltageStr, "%.2fV", voltage);
-    printAt(colC[0], labelT, "Bat", CENTER, TOP);
+    sprintf(voltageStr, "%.2f" STR_VOLTS_ABRV, voltage);
+    printAt(colC[0], labelT, STR_BAT_ABRV, CENTER, TOP);
     printAt(colC[0], valT, voltageStr, CENTER, TOP);
 
     // Divider
@@ -692,7 +692,7 @@ void InkCore::MenuApplet::drawSystemInfoPanel(int16_t left, int16_t top, uint16_
         drawPixel(colR[0], y, BLACK);
 
     // Nearby Repeaters
-    printAt(colC[1], labelT, "Near", CENTER, TOP);
+    printAt(colC[1], labelT, STR_NEARBY_ABRV, CENTER, TOP);
     printAt(colC[1], valT, to_string(ui->getNearbyRepeaterCount()), CENTER, TOP);
 
     /*

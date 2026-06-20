@@ -18,9 +18,9 @@ void InkCore::NearbyApplet::onNearbyRepeater(ContactInfo &contact)
 void InkCore::NearbyApplet::onRender()
 {
     // Title at top of applet
-    std::string headerText = "Nearby Repeaters: ";
+    std::string headerText = STR_NEARBYREPEATERS ": ";
     if (getUTF8Width(headerText.c_str()) > width() / 2) // Measure to check if we can fit full title
-        headerText = "Nearby: ";
+        headerText = STR_NEARBYREPEATERS_ABRV ": ";
     headerText += to_string(ui->getNearbyRepeaterCount());
     drawHeader(headerText);
 

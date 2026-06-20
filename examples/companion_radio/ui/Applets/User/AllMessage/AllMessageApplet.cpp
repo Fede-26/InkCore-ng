@@ -36,7 +36,7 @@ void InkCore::AllMessageApplet::onChannelMessage(const mesh::GroupChannel &chann
     if (the_mesh.getChannel(the_mesh.findChannelIdx(channel), channel_details)) {
         this->from = channel_details.name;
     } else {
-        this->from = "Unknown Channel";
+        this->from = STR_UNKNOWNCHANNEL;
     }
 
     this->inChannel = true;
@@ -55,7 +55,7 @@ void InkCore::AllMessageApplet::onRender()
 {
     // Abort if no text message
     if (!hasMessage) {
-        printAt(X(0.5), Y(0.5), "No message", CENTER, MIDDLE);
+        printAt(X(0.5), Y(0.5), STR_NOMSG, CENTER, MIDDLE);
         return;
     }
 

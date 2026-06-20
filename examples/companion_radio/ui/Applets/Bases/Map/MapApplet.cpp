@@ -260,8 +260,8 @@ InkCore::MapApplet::Point InkCore::MapApplet::getMarkerPoint(float lat, float ln
 void InkCore::MapApplet::plotAllContacts()
 {
     if (!enoughMarkers()) {
-        printAt(X(0.5), Y(0.5), "Paths will", CENTER, BOTTOM);
-        printAt(X(0.5), Y(0.5), "appear here", CENTER, TOP);
+        printAt(X(0.5), Y(0.5), STR_NOPATH_1, CENTER, BOTTOM);
+        printAt(X(0.5), Y(0.5), STR_NOPATH_2, CENTER, TOP);
         return;
     }
 

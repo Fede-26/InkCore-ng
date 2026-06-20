@@ -24,7 +24,7 @@ void InkCore::ThreadedMessageApplet::onRender()
 
     // Header text
     std::string headerText;
-    headerText += "Channel";
+    headerText += STR_GROUPCHANNEL;
     headerText += ": ";
 
     // Grab info about channel
@@ -32,7 +32,7 @@ void InkCore::ThreadedMessageApplet::onRender()
     if (the_mesh.getChannel(channelIndex, channelDetails))
         headerText += channelDetails.name;
     else
-        headerText += "Unknown";
+        headerText += STR_UNKNOWN;
 
     // Draw a "standard" applet header
     drawHeader(headerText);
@@ -209,7 +209,7 @@ void InkCore::ThreadedMessageApplet::onSendChannelMessage(uint32_t timestamp, me
     // Extract into our "StoredMessage" type
     MessageStore::Message newMessage;
     newMessage.timestamp = timestamp; // Current RTC time
-    newMessage.name = "Me";           // Not actually used
+    newMessage.name = STR_ME;
     newMessage.text = text;
     newMessage.fromUs = true;
 

@@ -4,9 +4,9 @@ void InkCore::PairingApplet::onRender()
 {
     // Header
     setFont(fontLarge);
-    printAt(X(0.5), Y(0.25), "Bluetooth", CENTER, BOTTOM);
+    printAt(X(0.5), Y(0.25), STR_BLUETOOTH, CENTER, BOTTOM);
     setFont(fontMedium);
-    printAt(X(0.5), Y(0.25), "Enter this code", CENTER, TOP);
+    printAt(X(0.5), Y(0.25), STR_BLUETOOTH_ENTERCODE, CENTER, TOP);
 
     // Passkey
     setFont(fontLarge);
@@ -14,7 +14,7 @@ void InkCore::PairingApplet::onRender()
 
     // Device's bluetooth name, if it will fit
     setFont(fontMedium);
-    std::string name = "Name: " + deviceName;
+    std::string name = STR_NAME ": " + deviceName;
     if (getTextWidth(name) > width()) // Too wide, try without the leading "Name: "
         name = deviceName;
     if (getTextWidth(name) < width()) // Does it fit?

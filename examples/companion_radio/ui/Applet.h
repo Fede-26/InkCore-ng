@@ -12,6 +12,8 @@
 #include <U8G2GFX.h> // Drawing lib
 #include <string>
 
+#include "Localization/Localization.h"
+
 #include "./AppletFont.h"
 #include "./EInk/EInk.h"
 #include "./Persistence.h"

@@ -82,7 +82,7 @@ void InkCore::LogoApplet::onShutdown()
 
     textLeft = "";
     textRight = "";
-    textTitle = "Shutting Down...";
+    textTitle = STR_SHUTTINGDOWN "...";
     fontTitle = fontSmall;
 
     // Draw a shutting down screen, twice.
@@ -112,7 +112,7 @@ void InkCore::LogoApplet::onReboot()
 
     textLeft = "";
     textRight = "";
-    textTitle = "Rebooting...";
+    textTitle = STR_REBOOTING "...";
     fontTitle = fontSmall;
 
     ui->forceUpdate(Drivers::EInk::FULL, false);

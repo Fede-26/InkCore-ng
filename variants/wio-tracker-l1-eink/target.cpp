@@ -102,16 +102,16 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->persistence->settings.optionalMenuItems.gps = true; // No hardware toggle for GPS
 
   // Applets
-  ui->addApplet("Channel 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
-  ui->addApplet("Channel 1", new InkCore::ThreadedMessageApplet(1), false, true);
-  ui->addApplet("Contact Msg", new InkCore::ContactMessageApplet, true, true);
-  ui->addApplet("Channel Msg", new InkCore::ChannelMessageApplet, false, true);
-  ui->addApplet("Messages", new InkCore::AllMessageApplet, false, false);
-  ui->addApplet("Adverts", new InkCore::AdvertApplet, true, false);
-  ui->addApplet("Nearby", new InkCore::NearbyApplet, true, false, 1);
-  ui->addApplet("Path Plot", new InkCore::PathPlotApplet, true, false);
-  ui->addApplet("GPS Info", new InkCore::GPSInfo, true, false);
-  ui->addApplet("Noise Floor", new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_GROUPCHANNEL " 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
+  ui->addApplet(STR_GROUPCHANNEL " 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet(STR_APPLET_CONTACTMSG, new InkCore::ContactMessageApplet, true, true);
+  ui->addApplet(STR_APPLET_CHANNELMSG, new InkCore::ChannelMessageApplet, false, true);
+  ui->addApplet(STR_APPLET_MESSAGES, new InkCore::AllMessageApplet, false, false);
+  ui->addApplet(STR_APPLET_ADVERTS, new InkCore::AdvertApplet, true, false);
+  ui->addApplet(STR_APPLET_NEARBY, new InkCore::NearbyApplet, true, false, 1);
+  ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, true, false);
+  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, true, false);
+  ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
 
   // Start running the InkCore UI
   ui->begin();

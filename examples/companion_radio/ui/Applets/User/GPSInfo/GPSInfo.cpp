@@ -103,7 +103,7 @@ int32_t InkCore::GPSInfo::runOnce()
 void InkCore::GPSInfo::onRender()
 {
     // Applet name, in bar at top of our canvas
-    drawHeader("GPS Info");
+    drawHeader(STR_GNSSINFO);
 
     uint16_t infoHeight = height() - getHeaderHeight();
     int16_t top = getHeaderHeight();
@@ -131,12 +131,12 @@ void InkCore::GPSInfo::onRender()
     // Titles, left side
     // ------------------
 
-    const char *strPower = "Power";
-    const char *strState = "State";
-    const char *strSats = "Sats";
-    const char *strLat = "Lat";
-    const char *strLong = "Long";
-    const char *strAlt = "Alt";
+    const char *strPower = STR_POWER;
+    const char *strState = STR_STATE;
+    const char *strSats = STR_SATELLITES_ABRV;
+    const char *strLat = STR_LATITUDE_ABRV;
+    const char *strLong = STR_LONGITUDE_ABRV;
+    const char *strAlt = STR_ALTITUDE_ABRV;
 
     const uint16_t wStrPower = getUTF8Width(strPower);
     const uint16_t wStrState = getUTF8Width(strState);
@@ -186,20 +186,20 @@ void InkCore::GPSInfo::onRender()
     // Power
     const char *strPowerVal;
     if (isOn)
-        strPowerVal = "On";
+        strPowerVal = STR_GNSSON;
     else if (hasSwitch && isSwitchOn && !isAppOn)
-        strPowerVal = "Off (App)";
+        strPowerVal = STR_GNSSOFFINAPP;
     else
-        strPowerVal = "Off";
+        strPowerVal = STR_GNSSOFF;
 
     // State
     const char *strStateVal;
     if (lp == NULL)
-        strStateVal = "Failure";
+        strStateVal = STR_GNSSERROR;
     else if (!lp->isValid())
-        strStateVal = "No Fix";
+        strStateVal = STR_GNSSNOFIX;
     else
-        strStateVal = "Fix";
+        strStateVal = STR_GNSSFIX;
 
     printAt(xInfo, top + yPad, strPowerVal);
     printAt(xInfo, top + yPad + (1 * ySp), strStateVal);
