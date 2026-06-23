@@ -619,7 +619,7 @@ std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
         return "";
 
     if (daysAgo > 1)
-        return to_string(daysAgo) + " " STR_DAYS_AGO;
+        return STR_DAYSAGO_1 " " + to_string(daysAgo) + " " STR_DAYSAGO_2;
 
     else if (hoursAgo > 18)
         return STR_YESTERDAY;

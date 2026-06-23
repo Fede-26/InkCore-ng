@@ -1,4 +1,5 @@
-#define STR_DAYS_AGO "tagoj antaŭ" // Part of label for past times e.g "3 days ago"
+#define STR_DAYSAGO_1 ""            // No leading portion
+#define STR_DAYSAGO_2 "tagoj antaŭ" // Part of label for past times e.g "3 days ago"
 #define STR_YESTERDAY "Hieraŭ"
 #define STR_PM "PTM"             // Part of 12-hour times. E.g. 11PM, 2AM
 #define STR_AM "ATM"             // Part of 12-hour times. E.g. 11PM, 2AM

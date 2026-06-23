@@ -1,4 +1,5 @@
-#define STR_DAYS_AGO "days ago" // Part of label for past times e.g "3 days ago"
+#define STR_DAYSAGO_1 ""         // No leading portion of string
+#define STR_DAYSAGO_2 "days ago" // Part of label for past times e.g "3 days ago"
 #define STR_YESTERDAY "Yesterday"
 #define STR_PM "PM"              // Part of 12-hour times. E.g. 11PM, 2AM
 #define STR_AM "AM"              // Part of 12-hour times. E.g. 11PM, 2AM
