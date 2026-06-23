@@ -34,7 +34,7 @@ void InkCore::TimeZoneApplet::onRender()
 
     // Draw the current time zone
     printAt(xUTC, yTime, STR_UTC, CENTER, MIDDLE);
-    printAt(xSign, yTime, settings->timezone.ahead ? "-" : "+", CENTER, MIDDLE);
+    printAt(xSign, yTime, settings->timezone.ahead ? "+" : "-", CENTER, MIDDLE);
     printAt(xHours, yTime, hours, CENTER, MIDDLE);
     printAt(xColon, yTime, ":", CENTER, MIDDLE);
     printAt(xMinutes, yTime, minutes, CENTER, MIDDLE);
