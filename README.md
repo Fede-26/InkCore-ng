@@ -10,7 +10,7 @@ MeshCore-based, BLE-companion firmware for small E-Ink devices.
 
 ## Supported Devices
 
-As of v1.6.0:
+As of v1.6.1:
 
 * Elecrow ThinkNode M1
 * LilyGo T-Echo
@@ -38,17 +38,7 @@ Place the device into firmware download mode:
 * Press and release the reset button
 * Release the `BOOT` / `PRG` button
 
-Then visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</a>, select "Custom Firmware", and upload either of the `.bin` files from the downloaded zip.
-
-#### Update
-
-Use the file ending in `.bin`. Do not select the `Erase Device` option.
-
-#### Erase and Install
-
-Use the file ending in `-merged.bin`. Ensure `Erase Device` option is selected.<br />
-**Note:** First boot after erase may take several minutes.
-Connect power, press reset, and wait.  
+Then visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</a>, select "Custom Firmware", and upload either the `-merged.bin` file (new install), or the `.bin` file (update) from the downloaded zip.
 
 ## Planned Features
 * UI Translation (crowd-sourced?)
