@@ -1,95 +1,96 @@
-#define STR_DAYS_AGO "days ago" // Part of label for past times e.g "3 days ago"
-#define STR_YESTERDAY "Yesterday"
+#define STR_DAYSAGO_1 "Vor"   // Initial part of label for past times
+#define STR_DAYSAGO_2 "Tagen" // Final part of label for past times e.g "3 days ago"
+#define STR_YESTERDAY "Gestern"
 #define STR_PM "PM"              // Part of 12-hour times. E.g. 11PM, 2AM
 #define STR_AM "AM"              // Part of 12-hour times. E.g. 11PM, 2AM
 #define STR_MILES_ABRV "mi"      // Miles, unit of distance
-#define STR_FEET_ABRV "ft"       // Feet, unit of distance
+#define STR_FEET_ABRV "fuß"      // Feet, unit of distance
 #define STR_KILOMETERS_ABRV "km" // Kilometers
 #define STR_METERS_ABRV "m"      // Meters
 
-#define STR_NOPATH_1 "Paths will"  // Multipart
-#define STR_NOPATH_2 "appear here" // Multipart
+#define STR_NOPATH_1 "Hier werden"          // Multipart
+#define STR_NOPATH_2 "die Pfade angezeigt." // Multipart
 
-#define STR_HELLOWORLD "Hello, World!"
+#define STR_HELLOWORLD "Hallo Welt!"
 
-#define STR_UPDATE "Update" // Display Update
+#define STR_UPDATE "Aktualisierung" // Display Update
 
 #define STR_VOLTS_ABRV "V" // Symbol for Voltage (unit)
 #define STR_BAT_ABRV "Bat"
-#define STR_NEARBY_ABRV "Near" // Nearby Repeaters
+#define STR_NEARBY_ABRV "Nähe" // Nearby Repeaters
 
 #define STR_BLUETOOTH "Bluetooth"
-#define STR_BLUETOOTH_ENTERCODE "Enter this code"
+#define STR_BLUETOOTH_ENTERCODE "Code"
 #define STR_NAME "Name" // Device name
 
 #define STR_UTC "UTC"
-#define STR_SETTIMEZONE "Set Time Zone"
+#define STR_SETTIMEZONE "Zeitzone"
 
-#define STR_NOMSG "No Message"
+#define STR_NOMSG "Keine Nachricht"
 
-#define STR_NOCHMSG_1 "No message"  // Multipart
-#define STR_NOCHMSG_2 "in channels" // Multipart
+#define STR_NOCHMSG_1 "Keine Nachricht" // Multipart
+#define STR_NOCHMSG_2 "im Kanal"        // Multipart
 
-#define STR_SHUTTINGDOWN "Shutting Down"
-#define STR_REBOOTING "Rebooting"
+#define STR_SHUTTINGDOWN "Wird heruntergefahren"
+#define STR_REBOOTING "Wird neu gestartet"
 
-#define STR_NEXTTILE "Next Tile"     // When layout shows multiple applets side-by-side
-#define STR_ADVERT "Advert"          // Announce our device to mesh
-#define STR_SYSTEM "System"          // Options which affect device hardware
-#define STR_DISPLAY "Display"        // Options which affet the UI
-#define STR_SHUTDOWN "Shut Down"     // Power off the device
-#define STR_EXIT "Exit"              // Close the menu
-#define STR_FRONTLIGHT "Front Light" // Light which illuminates the display
+#define STR_NEXTTILE "Nächste Kachel" // When layout shows multiple applets side-by-side
+#define STR_ADVERT "Ankündigen"       // Announce our device to mesh
+#define STR_SYSTEM "System"           // Options which affect device hardware
+#define STR_DISPLAY "Anzeige"         // Options which affet the UI
+#define STR_SHUTDOWN "Herunterfahren" // Power off the device
+#define STR_EXIT "Beenden"            // Close the menu
+#define STR_FRONTLIGHT "Beleuchtung"  // Light which illuminates the display
 #define STR_GNSS_ABRV "GPS"
-#define STR_MSGTONE_ABRV "Msg Tone" // Noise from buzzer when message is received
-#define STR_KEYTONE_ABRV "Key Tone" // Noise from buzzer when hardware button is pressed
-#define STR_TIMEZONE "Time Zone"
-#define STR_APPLETS "Applets"      // Page of display information, which user can enable / disable
-#define STR_AUTOSHOW "Auto-show"   // An applet in automatically shown when it has new data
-#define STR_LAYOUT "Layout"        // Arrangement of applets. (One only, two side-by-side etc)
-#define STR_ROTATE "Rotate"        // Rotate the display image by 90 degrees
-#define STR_BATICON "Battery Icon" // Small battery-level indicator, in top right of display
-#define STR_INVERTCOLOR "Invert Color"
-#define STR_12HCLOCK_ABRV "12H Clock" // Way of displaying time using AM/PM
+#define STR_MSGTONE_ABRV "Nachrichtenton" // Noise from buzzer when message is received
+#define STR_KEYTONE_ABRV "Tastenton"      // Noise from buzzer when hardware button is pressed
+#define STR_TIMEZONE "Zeitzone"
+#define STR_APPLETS "Seiten"   // Page of display information, which user can enable / disable
+#define STR_AUTOSHOW "Popup"   // An applet in automatically shown when it has new data
+#define STR_LAYOUT "Layout"    // Arrangement of applets. (One only, two side-by-side etc)
+#define STR_ROTATE "Drehen"    // Rotate the display image by 90 degrees
+#define STR_BATICON "Batterie" // Small battery-level indicator, in top right of display
+#define STR_INVERTCOLOR "Farbe umkehren"
+#define STR_24HCLOCK_ABRV "24h Mode" // 23:00 rather than 11:00PM
 
-#define STR_RECENTADVERTS "Recent Adverts"
+#define STR_RECENTADVERTS "Ankündigungen"
 
-#define STR_UNKNOWNCHANNEL "Unknown Channel" // MeshCore group channel
+#define STR_UNKNOWNCHANNEL "Unbekannter Kanal" // MeshCore group channel
 
-#define STR_NOCONTACTMSG_1 "No message"    // Multipart
-#define STR_NOCONTACTMSG_2 "from contacts" // Multipart
+#define STR_NOCONTACTMSG_1 "Keine Nachricht" // Multipart
+#define STR_NOCONTACTMSG_2 "von Kontakten"   // Multipart
 
-#define STR_GNSSINFO "GPS Info"      // Name of applet which displays info about GNSS hardware
-#define STR_POWER "Power"            // Whether GNSS Hardware is on or off
-#define STR_STATE "State"            // Status of the GNSS hardware
-#define STR_SATELLITES_ABRV "Sats"   // How many satellites the GNSS hardware can see
-#define STR_LATITUDE_ABRV "Lat"      // Latitude
-#define STR_LONGITUDE_ABRV "Long"    // Longitude
-#define STR_ALTITUDE_ABRV "Alt"      // Altitude
-#define STR_GNSSON "On"              // When hardware has power
-#define STR_GNSSOFF "Off"            // When hardware does not have power
-#define STR_GNSSOFFINAPP "Off (App)" // When GNSS hardware is powered off by a connected app (rather than a hardware switch)
-#define STR_GNSSERROR "Failure"      // State of GNSS hardware: not functioning correctly (no hardware installed?)
-#define STR_GNSSNOFIX "No Fix"       // State of GNSS hardware: searching for position
-#define STR_GNSSFIX "Fix"            // State of GNSS hardware: position known
+#define STR_GNSSINFO "GPS-Info"           // Name of applet which displays info about GNSS hardware
+#define STR_POWER "Aktiv"                 // Whether GNSS Hardware is on or off
+#define STR_STATE "Status"                // Status of the GNSS hardware
+#define STR_SATELLITES_ABRV "Sat"         // How many satellites the GNSS hardware can see
+#define STR_LATITUDE_ABRV "Breite"        // Latitude
+#define STR_LONGITUDE_ABRV "Länge"        // Longitude
+#define STR_ALTITUDE_ABRV "Höhe"          // Altitude
+#define STR_GNSSON "Ja"                   // When hardware has power
+#define STR_GNSSOFF "Nein"                // When hardware does not have power
+#define STR_GNSSOFFINAPP "Nein (bei App)" // When GNSS hardware is powered off by a connected app (rather than a hardware switch)
+#define STR_GNSSERROR "Fehler"            // State of GNSS hardware: not functioning correctly (no hardware installed?)
+#define STR_GNSSNOFIX "Suche"             // State of GNSS hardware: searching for position
+#define STR_GNSSFIX "GPS-Fix"             // State of GNSS hardware: position known
 
-#define STR_NEARBYREPEATERS "Nearby Repeaters" // Title of applet. Shows names of repeaters which have a direct connection to
-#define STR_NEARBYREPEATERS_ABRV "Nearby"      // Shorter version of STR_NEARBYREPEATERS, if screen is small
+#define STR_NEARBYREPEATERS "Repeater in der Nähe" // Title of applet. Shows names of repeaters which have a direct connection to
+#define STR_NEARBYREPEATERS_ABRV "In der Nähe"     // Shorter version of STR_NEARBYREPEATERS, if screen is small
 
-#define STR_NOISEFLOOR "Noise Floor"
+#define STR_NOISEFLOOR "Grundrauschen"
 #define STR_DBM_ABRV "dBm" // Unit for decibel meters
 #define STR_MAX_ABRV "Max" // Maximum
 #define STR_MIN_ABRV "Min" // Minimum
 
-#define STR_GROUPCHANNEL "Channel" // MeshCore's Group Channel
-#define STR_UNKNOWN "Unknown"
-#define STR_ME "Me" // Sender field shown for messages that we ourselves send
+#define STR_GROUPCHANNEL "Kanal" // MeshCore's Group Channel
+#define STR_UNKNOWN "Unbekannt"
+#define STR_ME "Mir" // Sender field shown for messages that we ourselves send
 
-#define STR_APPLET_CONTACTMSG "Contact Msg" // Applet menu label. Displays messages from contacts
-#define STR_APPLET_CHANNELMSG "Channel Msg" // Applet menu label. Displays messages from group channel
-#define STR_APPLET_MESSAGES "Messages"      // Applet menu label. Displays all messages
-#define STR_APPLET_ADVERTS "Adverts"        // Applet menu label. Displays list of adverts received via mesh
-#define STR_APPLET_NEARBY "Nearby"          // Applet menu label. Displays list of nearby repeaters
-#define STR_APPLET_PATHPLOT "Path Plot"     // Applet menu label. Displays path of received packet on a map
-#define STR_APPLET_GPSINFO "GPS Info"       // Applet menu label. Display info about GNSS hardware
-#define STR_APPLET_NOISEFLOOR "Noise Floor" // Applet menu label. Displays info about noise floor level
+#define STR_APPLET_CONTACTMSG "Aus Kontakten" // Applet menu label. Displays messages from contacts
+#define STR_APPLET_CHANNELMSG "Im Kanal"      // Applet menu label. Displays messages from group channel
+#define STR_APPLET_MESSAGES "Nachrichten"     // Applet menu label. Displays all messages
+#define STR_APPLET_ADVERTS "Ankündigen"       // Applet menu label. Displays list of adverts received via mesh
+#define STR_APPLET_NEARBY "Nähe"              // Applet menu label. Displays list of nearby repeaters
+#define STR_APPLET_PATHPLOT "Pfade"           // Applet menu label. Displays path of received packet on a map
+#define STR_APPLET_GPSINFO "GPS-Info"         // Applet menu label. Display info about GNSS hardware
+#define STR_APPLET_NOISEFLOOR "Grundrauschen" // Applet menu label. Displays info about noise floor level
