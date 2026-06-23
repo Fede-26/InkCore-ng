@@ -109,9 +109,9 @@ class Persistence
             uint8_t minutes = 0;
         } timezone;
 
-        // Whether times should be printed in 12-hour format
-        // 11:00PM rather than 23:00
-        bool twelveHourTime = false;
+        // Whether times should be printed in 24-hour format
+        // 23:00 rather than 11:00PM
+        bool twentyFourHourTime = true;
     };
 
     void load();

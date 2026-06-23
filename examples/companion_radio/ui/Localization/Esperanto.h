@@ -50,7 +50,7 @@
 #define STR_ROTATE "Turni"        // Rotate the display image by 90 degrees
 #define STR_BATICON "Baterion"    // Small battery-level indicator, in top right of display
 #define STR_INVERTCOLOR "Sanĝi Koloron"
-#define STR_12HCLOCK_ABRV "ATM & PTM" // Way of displaying time using AM/PM
+#define STR_24HCLOCK_ABRV "24-horan Tempon" // Way of displaying time using AM/PM
 
 #define STR_RECENTADVERTS "Nomdissendaĵojn"
 

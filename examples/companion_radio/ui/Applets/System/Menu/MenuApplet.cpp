@@ -255,8 +255,8 @@ void InkCore::MenuApplet::execute(MenuItem item)
         // Note: frontlight state is not saved to flash
         break;
 
-    case TOGGLE_12H_CLOCK:
-        settings->twelveHourTime = !settings->twelveHourTime;
+    case TOGGLE_24H_CLOCK:
+        settings->twentyFourHourTime = !settings->twentyFourHourTime;
         savePending = true;
         break;
 
@@ -381,7 +381,7 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         */
 
         items.push_back(
-            MenuItem(STR_12HCLOCK_ABRV, MenuAction::TOGGLE_12H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twelveHourTime));
+            MenuItem(STR_24HCLOCK_ABRV, MenuAction::TOGGLE_24H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twentyFourHourTime));
 
         items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;

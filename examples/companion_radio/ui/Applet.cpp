@@ -636,10 +636,10 @@ std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
         // Todo: add to InkCore::persistence
         // Format the clock string, either 12 hour or 24 hour
         char clockStr[11];
-        if (settings->twelveHourTime)
-            sprintf(clockStr, "%u:%02u %s", (hour % 12 == 0 ? 12 : hour % 12), min, hour > 11 ? STR_PM : STR_AM);
-        else
+        if (settings->twentyFourHourTime)
             sprintf(clockStr, "%02u:%02u", hour, min);
+        else
+            sprintf(clockStr, "%u:%02u %s", (hour % 12 == 0 ? 12 : hour % 12), min, hour > 11 ? STR_PM : STR_AM);
 
         return clockStr;
     }

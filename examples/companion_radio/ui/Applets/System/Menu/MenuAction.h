@@ -29,7 +29,7 @@ enum MenuAction {
     TOGGLE_BATTERY_ICON,
     // TOGGLE_NOTIFICATIONS, -- Mothballed --
     TOGGLE_INVERT_COLOR,
-    TOGGLE_12H_CLOCK,
+    TOGGLE_24H_CLOCK,
     SET_TIMEZONE,
 };
 

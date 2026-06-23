@@ -50,7 +50,7 @@
 #define STR_ROTATE "Rotate"        // Rotate the display image by 90 degrees
 #define STR_BATICON "Battery Icon" // Small battery-level indicator, in top right of display
 #define STR_INVERTCOLOR "Invert Color"
-#define STR_12HCLOCK_ABRV "12H Clock" // Way of displaying time using AM/PM
+#define STR_24HCLOCK_ABRV "24H Clock" // 23:00 rather than 11:00PM
 
 #define STR_RECENTADVERTS "Recent Adverts"
 
