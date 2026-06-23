@@ -161,12 +161,16 @@ void InkCore::GPSInfo::onRender()
     const uint16_t ySp = lh + yPad;            // Y Spacing
 
     printAt(0, top + yPad, strPower);
-    printAt(0, top + yPad + (1 * ySp), strState);
-    if (isOn && lp && lp->isValid()) { // If on, and has gps lock
-        printAt(0, top + yPad + (2 * ySp), strSats);
-        printAt(0, top + yPad + (3 * ySp), strLat);
-        printAt(0, top + yPad + (4 * ySp), strLong);
-        printAt(0, top + yPad + (5 * ySp), strAlt);
+
+    if (isOn) {
+        printAt(0, top + yPad + (1 * ySp), strState);
+
+        if (lp && lp->isValid()) { // If has gps lock
+            printAt(0, top + yPad + (2 * ySp), strSats);
+            printAt(0, top + yPad + (3 * ySp), strLat);
+            printAt(0, top + yPad + (4 * ySp), strLong);
+            printAt(0, top + yPad + (5 * ySp), strAlt);
+        }
     }
 
     // Draw a dashed divider between title and value section
@@ -202,26 +206,27 @@ void InkCore::GPSInfo::onRender()
         strStateVal = STR_GNSSFIX;
 
     printAt(xInfo, top + yPad, strPowerVal);
-    printAt(xInfo, top + yPad + (1 * ySp), strStateVal);
 
-    // Only print gps data if it's powered on and has lock
-    if (isOn && lp && lp->isValid()) {
-        // Note: divide by 1E6 because lat and lon are stored as integers
+    if (isOn) {
+        printAt(xInfo, top + yPad + (1 * ySp), strStateVal);
 
-        // Latitude
-        char strLatVal[9] = {0}; // -XX.XXXX'\0'
-        snprintf(strLatVal, 8, "%.4lf", lp->getLatitude() / 1E6);
+        // Only print gps data if has lock
+        if (lp && lp->isValid()) {
+            // Note: divide by 1E6 because lat and lon are stored as integers
 
-        // Longitude
-        char strLongVal[9] = {0};
-        snprintf(strLongVal, 8, "%.4lf", lp->getLongitude() / 1E6);
+            // Latitude
+            char strLatVal[9] = {0}; // -XX.XXXX'\0'
+            snprintf(strLatVal, 8, "%.4lf", lp->getLatitude() / 1E6);
 
-        printAt(xInfo, top + yPad + (2 * ySp), to_string(lp->satellitesCount()));
-        printAt(xInfo, top + yPad + (3 * ySp), strLatVal);
-        printAt(xInfo, top + yPad + (4 * ySp), strLongVal);
-        printAt(xInfo, top + yPad + (5 * ySp), to_string(lp->getAltitude() / 1000) + "m"); // TODO: imperial units
+            // Longitude
+            char strLongVal[9] = {0};
+            snprintf(strLongVal, 8, "%.4lf", lp->getLongitude() / 1E6);
 
-        MESH_DEBUG_PRINTLN("alt=%d", lp->getAltitude());
+            printAt(xInfo, top + yPad + (2 * ySp), to_string(lp->satellitesCount()));
+            printAt(xInfo, top + yPad + (3 * ySp), strLatVal);
+            printAt(xInfo, top + yPad + (4 * ySp), strLongVal);
+            printAt(xInfo, top + yPad + (5 * ySp), to_string(lp->getAltitude() / 1000) + STR_METERS_ABRV); // TODO: imperial units
+        }
     }
 }
 
