@@ -33,6 +33,8 @@
 
 #define STR_SHUTTINGDOWN "Malŝaltas"
 #define STR_REBOOTING "Restartiĝas"
+#define STR_FORMATTING_1 "Restrukturas."
+#define STR_FORMATTING_2 "Daŭros kelkajn minutojn."
 
 #define STR_NEXTTILE "Kahelo Sekva" // When layout shows multiple applets side-by-side
 #define STR_ADVERT "Nomdissendi"    // Announce our device to mesh

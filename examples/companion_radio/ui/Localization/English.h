@@ -33,6 +33,8 @@
 
 #define STR_SHUTTINGDOWN "Shutting Down"
 #define STR_REBOOTING "Rebooting"
+#define STR_FORMATTING_1 "Formatting, please wait."
+#define STR_FORMATTING_2 "May take several minutes."
 
 #define STR_NEXTTILE "Next Tile"     // When layout shows multiple applets side-by-side
 #define STR_ADVERT "Advert"          // Announce our device to mesh

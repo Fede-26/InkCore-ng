@@ -22,13 +22,15 @@ class LogoApplet : public SystemApplet, public OSThread
     void onBackground() override;
     void onShutdown() override;
     void onReboot() override;
+    void onFormat() override;
 
   protected:
     int32_t runOnce() override;
 
     std::string textLeft;
     std::string textRight;
-    std::string textTitle;
+    std::string textTitle1;
+    std::string textTitle2;
     AppletFont fontTitle;
     bool inverted = false; // Invert colors. Used during shutdown, to restore display health.
 };

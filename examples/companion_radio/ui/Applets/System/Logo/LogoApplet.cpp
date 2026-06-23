@@ -10,7 +10,7 @@ InkCore::LogoApplet::LogoApplet() : OSThread("LogoApplet")
     fontTitle = fontMedium;
     textLeft = "";
     textRight = "";
-    textTitle = FIRMWARE_VERSION;
+    textTitle1 = FIRMWARE_VERSION;
 
     bringToForeground();
     // This is then drawn with a FULL refresh by Renderer::begin
@@ -50,10 +50,17 @@ void InkCore::LogoApplet::onRender()
         printAt(X(1), 0, textRight, RIGHT, TOP);
     }
 
-    if (!textTitle.empty()) {
+    if (!textTitle1.empty()) {
         int16_t logoB = logoCY + (logoH / 2); // Bottom of the logo
         setFont(fontTitle);
-        printAt(X(0.5), logoB + Y(0.1), textTitle, CENTER, TOP);
+        printAt(X(0.5), logoB + Y(0.1), textTitle1, CENTER, TOP);
+    }
+
+    if (!textTitle2.empty()) {
+        setFont(fontTitle);
+        uint16_t lh = getLineHeight();
+        int16_t logoB = logoCY + (logoH / 2) + lh; // Below textTitle1
+        printAt(X(0.5), logoB + Y(0.1), textTitle2, CENTER, TOP);
     }
 }
 
@@ -82,7 +89,8 @@ void InkCore::LogoApplet::onShutdown()
 
     textLeft = "";
     textRight = "";
-    textTitle = STR_SHUTTINGDOWN "...";
+    textTitle1 = STR_SHUTTINGDOWN "...";
+    textTitle2 = "";
     fontTitle = fontSmall;
 
     // Draw a shutting down screen, twice.
@@ -100,7 +108,8 @@ void InkCore::LogoApplet::onShutdown()
     // We can change these values because the initial "shutting down" screen has already rendered at this point
     textLeft = "";
     textRight = "";
-    textTitle = the_mesh.getNodeName();
+    textTitle1 = the_mesh.getNodeName();
+    textTitle2 = "";
     fontTitle = fontMedium;
 
     // This is then drawn by InkCore::Events::onShutdown, with a blocking FULL update, after InkCore's flash write is complete
@@ -112,10 +121,24 @@ void InkCore::LogoApplet::onReboot()
 
     textLeft = "";
     textRight = "";
-    textTitle = STR_REBOOTING "...";
+    textTitle1 = STR_REBOOTING "...";
+    textTitle2 = "";
     fontTitle = fontSmall;
 
     ui->forceUpdate(Drivers::EInk::FULL, false);
+    // Perform the update right now, waiting here until complete
+}
+
+// When formatting on initial boot
+void InkCore::LogoApplet::onFormat()
+{
+    textLeft = "";
+    textRight = "";
+    textTitle1 = STR_FORMATTING_1;
+    textTitle2 = STR_FORMATTING_2;
+    fontTitle = fontMedium;
+
+    ui->forceUpdate(InkCore::Drivers::EInk::FULL, false);
     // Perform the update right now, waiting here until complete
 }
 

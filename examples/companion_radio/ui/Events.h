@@ -39,6 +39,7 @@ class Events
     void onBLEPairing(std::string deviceName, std::string passKey);
     void onBLEConnect();
     void onBLEDisconnect();
+    void onFormat();
 
     enum class JoystickInput {
         UP = 0,

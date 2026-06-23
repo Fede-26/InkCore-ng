@@ -33,6 +33,8 @@
 
 #define STR_SHUTTINGDOWN "Wird heruntergefahren"
 #define STR_REBOOTING "Wird neu gestartet"
+#define STR_FORMATTING_1 "Formatierung läuft."
+#define STR_FORMATTING_2 "Dauert einige Minuten."
 
 #define STR_NEXTTILE "Nächste Kachel" // When layout shows multiple applets side-by-side
 #define STR_ADVERT "Ankündigen"       // Announce our device to mesh

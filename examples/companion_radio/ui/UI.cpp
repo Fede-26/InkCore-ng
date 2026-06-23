@@ -222,6 +222,12 @@ void InkCore::UI::handleBLEConnect()
     events->onBLEConnect();
 }
 
+// Call during initial boot, before lengthy formatting process begins
+void InkCore::UI::handleFormat()
+{
+    events->onFormat();
+}
+
 // Call when bluetooth is disconnected
 // May be after pairing fails
 void InkCore::UI::handleBLEDisconnect()

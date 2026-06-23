@@ -23,6 +23,7 @@ class SystemApplet : public Applet
     bool lockRequests = false;  // - prevent other applets from triggering display updates
 
     virtual void onReboot() { onShutdown(); } // - handle reboot specially
+    virtual void onFormat() {}
 
     virtual void onButtonShortPress() {}
     virtual void onButtonLongPress() {}

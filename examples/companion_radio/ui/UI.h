@@ -91,6 +91,7 @@ class UI
     void handleBLEPairing(std::string deviceName, std::string passKey);
     void handleBLEConnect();
     void handleBLEDisconnect();
+    void handleFormat();
 
     // Trigger UI changes
     // - called by various UI components

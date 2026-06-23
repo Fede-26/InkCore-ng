@@ -2,6 +2,7 @@
 #include <Mesh.h>
 #include "MyMesh.h"
 #include "Concurrency/OSThread.h"
+#include "UI.h"
 
 // Believe it or not, this std C function is busted on some platforms!
 static uint32_t _atoi(const char* sp) {
@@ -162,7 +163,18 @@ void setup() {
   #endif
     the_mesh.startInterface(serial_interface);
 #elif defined(ESP32)
-  SPIFFS.begin(true);
+  bool isFormatted = SPIFFS.begin();
+  if (!isFormatted) {
+    // Get a skeleton of InkCore running early, so we can show
+    // Without the FS, a bunch of features won't work,
+    // but we only need to get a simple splash screen shown.
+    // Once the FS is formatted, we'll reboot and init inkcore properly at end of setup()
+    inkcore_init(NULL);
+    InkCore::UI *inkcore = InkCore::UI::getInstance();
+    inkcore->handleFormat();
+    SPIFFS.begin(true); // Begin again, formatting this time
+    inkcore->reboot();
+  }
   store.begin();
   the_mesh.begin();
 
