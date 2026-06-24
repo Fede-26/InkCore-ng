@@ -10,7 +10,7 @@ MeshCore-based, BLE-companion firmware for small E-Ink devices.
 
 ## Supported Devices
 
-As of v1.6.1:
+As of v1.16.1:
 
 * Elecrow ThinkNode M1
 * LilyGo T-Echo
