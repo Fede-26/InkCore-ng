@@ -87,8 +87,6 @@ void InkCore::Events::onPacket(mesh::Packet *packet)
 
 void InkCore::Events::onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from)
 {
-    MESH_DEBUG_PRINTLN("InkCore::Events::onPeerData");
-
     // Notify all applets
     for (Applet *ua : ui->userApplets) {
         if (ua->isActive())

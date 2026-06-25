@@ -521,12 +521,13 @@ void MyMesh::sendFloodScoped(const mesh::GroupChannel& channel, mesh::Packet* pk
 }
 
 void MyMesh::onPeerDataRecv(mesh::Packet* packet, uint8_t type, int sender_idx, const uint8_t* secret, uint8_t* data, size_t len) {
+  // Run base class method
   BaseChatMesh::onPeerDataRecv(packet, type, sender_idx, secret, data, len);
 
   // Attempt to find sender and pass to InkCore UI
-  ContactInfo from;
-  if (getContactByIdx(sender_idx, from))
-    InkCore::UI::getInstance()->handlePeerData(packet, type, from);
+  ContactInfo *from = getPeerContact(sender_idx);
+  if (from)
+    InkCore::UI::getInstance()->handlePeerData(packet, type, *from);
 }
 
 void MyMesh::onGroupDataRecv(mesh::Packet* packet, uint8_t type, const mesh::GroupChannel& channel, uint8_t* data, size_t len) {

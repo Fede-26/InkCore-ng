@@ -67,6 +67,18 @@ void BaseChatMesh::bootstrapRTCfromContacts() {
   }
 }
 
+// Call ONLY while overriding onPeerData
+// Dodgy workaround, because the members we need are inaccessible from derived class
+ContactInfo* BaseChatMesh::getPeerContact(int sender_idx) {
+  int i = matching_peer_indexes[sender_idx];
+  if (i < 0 || i >= num_contacts) {
+    return nullptr;
+  }
+
+  ContactInfo *from = &contacts[i];
+  return from;
+}
+
 ContactInfo* BaseChatMesh::allocateContactSlot(bool transient_only) {
   if (num_contacts < MAX_CONTACTS) {
     return &contacts[num_contacts++];
