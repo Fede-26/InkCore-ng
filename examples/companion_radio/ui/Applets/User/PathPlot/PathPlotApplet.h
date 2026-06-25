@@ -20,6 +20,8 @@ class PathPlotApplet : public MapApplet
     void onRender() override;
     void onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from) override;
     void onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel) override;
+    void onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, std::string sender,
+                          std::string text) override;
 
   private:
     void handleReceive(mesh::Packet *packet, uint8_t type);
@@ -29,7 +31,9 @@ class PathPlotApplet : public MapApplet
     uint8_t pathHashCount = 0;
     uint8_t pathByteLen = 0;
     uint8_t payloadType = 0;
-    std::string from; // Sender's name (if peer data), or target channel (if group data)
+    std::string from;    // Sender's name (if peer data), or target channel (if group data)
+    float originLat = 0; // Sender's position, if known
+    float originLon = 0;
     uint32_t timestamp = 0;
     bool hasPath = false;
 };

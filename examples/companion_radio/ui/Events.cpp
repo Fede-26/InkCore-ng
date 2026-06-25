@@ -100,8 +100,6 @@ void InkCore::Events::onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo
 
 void InkCore::Events::onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel)
 {
-    MESH_DEBUG_PRINTLN("InkCore::Events::onGroupData");
-
     // Notify all applets
     for (Applet *ua : ui->userApplets) {
         if (ua->isActive())

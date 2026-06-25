@@ -77,8 +77,13 @@ void InkCore::PathPlotApplet::onRender()
     // Draw lines which indicate packet path
     // ======================================
 
-    // If no hops, we have direct connection to sender, and have no path to draw
-    if (pathHashCount == 0)
+    bool hasOwnPosition = (sensors.node_lat != 0 || sensors.node_lon != 0);
+    bool hasOriginPosition = (originLat != 0 || originLon != 0);
+
+    // If no drawable path
+    // A direct connection normally has no path, but we are adding our own position and the sender's positoin,
+    // so if both of those are set, we *do* have a path for a direct connection
+    if (pathHashCount == 0 && !(hasOwnPosition && hasOriginPosition))
         return;
 
     double hintLat = sensors.node_lat;
@@ -97,7 +102,6 @@ void InkCore::PathPlotApplet::onRender()
     // Step backwards through path, tracing from our node to theirs
     // Allows us to use position of previous node to hint at next, in case of hash conflicts
     for (int32_t i = pathByteLen - pathHashSize; i >= 0; i -= pathHashSize) {
-
         ContactInfo c;
         bool resolved = MapUtils::resolvePathHash(&c, path + i, pathHashSize, hintLat, hintLng);
         if (!resolved) {                          // If contact not found
@@ -122,8 +126,13 @@ void InkCore::PathPlotApplet::onRender()
         // Store for next loop, to hint position of next node
         hintLat = lat;
         hintLng = lng;
+    }
 
-        MESH_DEBUG_PRINTLN("%s x=%i, y=%i", c.name, p.x, p.y);
+    // Add sender's position as last hop, if known
+    // Not originally included in the path, but we'd like to draw it
+    if (originLat != 0 || originLon != 0) {
+        Point p = getMarkerPoint(originLat, originLon);
+        points.push_back(p);
     }
 
     // Draw lines linking all the points
@@ -167,6 +176,16 @@ void InkCore::PathPlotApplet::onPeerData(mesh::Packet *packet, uint8_t type, Con
     this->from = from.name;
     this->timestamp = rtc_clock.getCurrentTime();
 
+    // Set position of the sender
+    if (from.gps_lat != 0 || from.gps_lon != 0) {
+        originLat = from.gps_lat / 1E6;
+        originLon = from.gps_lon / 1E6;
+    } else {
+        // Clear if unknown
+        originLat = 0;
+        originLon = 0;
+    }
+
     hasPath = true;
     requestUpdate();   // Ask for our applet to be redrawn
     requestAutoshow(); // Ask for our applet to be moved to foreground (if autoshow enabled)
@@ -174,6 +193,11 @@ void InkCore::PathPlotApplet::onPeerData(mesh::Packet *packet, uint8_t type, Con
 
 void InkCore::PathPlotApplet::onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel)
 {
+    // If group text, don't handle here
+    // We'll handle as a channel message instead, so we can attempt to find a contact
+    if (type == PAYLOAD_TYPE_GRP_TXT)
+        return;
+
     // Lookup channel details
     ChannelDetails channelDetails;
     bool channelFound = the_mesh.getChannel(the_mesh.findChannelIdx(channel), channelDetails);
@@ -186,6 +210,38 @@ void InkCore::PathPlotApplet::onGroupData(mesh::Packet *packet, uint8_t type, co
     this->payloadType = type;
     this->timestamp = rtc_clock.getCurrentTime();
     this->from = channelFound ? channelDetails.name : "";
+
+    hasPath = true;
+    requestUpdate();   // Ask for our applet to be redrawn
+    requestAutoshow(); // Ask for our applet to be moved to foreground (if autoshow enabled)
+}
+
+void InkCore::PathPlotApplet::onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp,
+                                               std::string sender, std::string text)
+{
+    // Lookup channel details
+    ChannelDetails channelDetails;
+    bool channelFound = the_mesh.getChannel(the_mesh.findChannelIdx(channel), channelDetails);
+
+    // Attempt to find an contact matching sender's name
+    // Note that this identity is unverified
+    ContactInfo *contact = the_mesh.searchContactsByPrefix(sender.c_str());
+
+    // Store the data for rendering
+    memcpy(this->path, pkt->path, pkt->getPathByteLen());
+    this->pathHashSize = pkt->getPathHashSize();
+    this->pathHashCount = pkt->getPathHashCount();
+    this->pathByteLen = pkt->getPathByteLen();
+    this->payloadType = PAYLOAD_TYPE_GRP_TXT;
+    this->timestamp = rtc_clock.getCurrentTime();
+    this->from = channelFound ? channelDetails.name : "";
+    if (contact && (contact->gps_lat != 0 || contact->gps_lat != 0)) { // If contact found, and has position
+        this->originLat = contact->gps_lat / 1E6;
+        this->originLon = contact->gps_lon / 1E6;
+    } else { // Clear if unknown
+        this->originLat = 0;
+        this->originLon = 0;
+    }
 
     hasPath = true;
     requestUpdate();   // Ask for our applet to be redrawn
