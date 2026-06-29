@@ -27,6 +27,7 @@ class MenuApplet : public SystemApplet, public OSThread
     void onJoystickUp() override;
     void onJoystickLeft() override;
     void onJoystickCenter() override;
+    void onKey(Inputs::SpecialKey k) override;
 
     void show(Tile *t); // Open the menu, onto a user tile
     void goBack();      // Up one menu layer

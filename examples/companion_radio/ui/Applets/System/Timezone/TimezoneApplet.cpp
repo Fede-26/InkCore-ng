@@ -201,6 +201,32 @@ void InkCore::TimeZoneApplet::onJoystickCenter()
     sendToBackground();      // Exit (and force a full refresh)
 }
 
+// From a connected keyboard
+// Used only for navigation
+void InkCore::TimeZoneApplet::onKey(Inputs::SpecialKey k)
+{
+    using namespace Inputs;
+    switch (k) {
+    case SpecialKey::LEFT:
+    case SpecialKey::ESCAPE:
+    case SpecialKey::BACKSPACE:
+        onJoystickLeft();
+        break;
+    case SpecialKey::RIGHT:
+        onJoystickRight();
+        break;
+    case SpecialKey::UP:
+        onJoystickUp();
+        break;
+    case SpecialKey::DOWN:
+        onJoystickDown();
+        break;
+    case SpecialKey::ENTER:
+        onJoystickCenter();
+        break;
+    }
+}
+
 void InkCore::TimeZoneApplet::onShutdown()
 {
     sendToBackground();

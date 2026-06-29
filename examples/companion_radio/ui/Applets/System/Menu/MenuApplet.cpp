@@ -599,6 +599,34 @@ void InkCore::MenuApplet::onJoystickCenter()
     onButtonLongPress();                                     // Select item / close
 }
 
+// Input from a connected keyboard
+// Used for navigation only
+void InkCore::MenuApplet::onKey(Inputs::SpecialKey k)
+{
+    using namespace Inputs;
+    switch (k) {
+    case SpecialKey::LEFT:
+    case SpecialKey::BACKSPACE:
+        onJoystickLeft();
+        break;
+    case SpecialKey::RIGHT:
+        onJoystickRight();
+        break;
+    case SpecialKey::UP:
+        onJoystickUp();
+        break;
+    case SpecialKey::DOWN:
+        onJoystickDown();
+        break;
+    case SpecialKey::ENTER:
+        onJoystickCenter();
+        break;
+    case SpecialKey::ESCAPE:
+        sendToBackground();
+        break;
+    }
+}
+
 // Dynamically create MenuItem entries for activating / deactivating Applets, for the "Applet Selection" submenu
 void InkCore::MenuApplet::populateAppletPage()
 {

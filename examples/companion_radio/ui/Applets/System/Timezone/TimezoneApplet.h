@@ -24,6 +24,7 @@ class TimeZoneApplet : public SystemApplet
     void onJoystickLeft() override;
     void onJoystickRight() override;
     void onJoystickCenter() override;
+    void onKey(Inputs::SpecialKey k) override;
     void onShutdown() override;
     void onReboot() override;
 
