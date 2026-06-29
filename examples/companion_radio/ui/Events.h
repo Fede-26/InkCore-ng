@@ -11,6 +11,7 @@
 #include "./Buzzer.h"
 #include "./Persistence.h"
 #include "./UI.h"
+#include "Inputs/SpecialKeys.h"
 
 #include "Mesh.h"
 
@@ -49,6 +50,8 @@ class Events
         CENTER = 4,
     };
     void onJoystick(JoystickInput direction, bool relative = false); // Input from a 4-direction "joystick style" input device
+    void onKey(char c);
+    void onKey(Inputs::SpecialKey k);
 
     void shutdown();
     void reboot();

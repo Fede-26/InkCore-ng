@@ -10,6 +10,7 @@
 
 #include "./EInk/EInk.h"
 
+#include "Inputs/SpecialKeys.h"
 #include "NearbyRepeaters.h"
 
 #include "Mesh.h"
@@ -75,6 +76,10 @@ class UI
     void joystickRelativeLeft();  // Towards left of rotated display
     void joystickRelativeRight(); // Towards right of rotated display
 
+    // Handle input from a keyboard
+    void keyboard(char c);
+    void keyboard(Inputs::SpecialKey k);
+
     // Handle mesh events
 
     void handlePacket(mesh::Packet *packet);
@@ -100,6 +105,7 @@ class UI
     void nextApplet();
     void previousApplet(); // Reverse of nextApplet
     void openMenu();
+    void composeMessage();
     void nextTile();
     void previousTile(); // Reverse of nextTile
     void rotate();

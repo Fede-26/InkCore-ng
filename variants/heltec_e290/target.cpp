@@ -19,6 +19,8 @@
 #include "EInk/DEPG0290BNS800.h"
 #include "Fonts/NotoUniMoji16px.h"
 
+#include "Inputs/CardKB.h"
+
 HeltecE290Board board;
 
 #if defined(P_LORA_SCLK)
@@ -134,4 +136,12 @@ void inkcore_init(BaseSerialInterface *serial) {
 
   // Begin handling button events
   buttons->start();
+
+  // Keyboard
+  // --------------------------
+
+  Inputs::CardKB *cardKb = Inputs::CardKB::getInstance();
+  cardKb->setHandlerChar([ui](char key) { ui->keyboard(key); });
+  cardKb->setHandlerSpecial([ui](Inputs::SpecialKey key) { ui->keyboard(key); });
+  cardKb->begin();
 }

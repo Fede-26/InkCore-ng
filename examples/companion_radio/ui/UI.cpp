@@ -150,6 +150,19 @@ void InkCore::UI::joystickRelativeRight()
     events->onJoystick(Events::JoystickInput::RIGHT, true);
 }
 
+// Call this when keyboard sends a char
+void InkCore::UI::keyboard(char c)
+{
+    events->onKey(c);
+}
+
+// Call this when keyboard sends a special key (non-printable)
+// E.g. arrows, enter, hotkeys etc
+void InkCore::UI::keyboard(Inputs::SpecialKey k)
+{
+    events->onKey(k);
+}
+
 // Call this when *any* packet arrives
 void InkCore::UI::handlePacket(mesh::Packet *packet)
 {
@@ -255,6 +268,13 @@ void InkCore::UI::previousApplet()
 void InkCore::UI::openMenu()
 {
     windowManager->openMenu();
+}
+
+// Show the SendMessageApplet,
+// which devices with a connected keyboard can use to send a message
+void InkCore::UI::composeMessage()
+{
+    windowManager->composeMessage();
 }
 
 // In layouts where multiple applets are shown at once, change which tile is focused

@@ -24,6 +24,7 @@ class WindowManager
 
     void nextTile(bool reverse = false);
     void openMenu();
+    void composeMessage();
     void nextApplet(bool reverse = false);
     void rotate();
     void toggleBatteryIcon();

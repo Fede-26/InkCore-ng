@@ -10,6 +10,8 @@ For features like the menu, and the battery icon.
 
 #include "./Applet.h"
 
+#include "Inputs/SpecialKeys.h"
+
 namespace InkCore
 {
 
@@ -32,6 +34,8 @@ class SystemApplet : public Applet
     virtual void onJoystickLeft() {}
     virtual void onJoystickRight() {}
     virtual void onJoystickCenter() {}
+    virtual void onKey(char c) {}
+    virtual void onKey(Inputs::SpecialKey k) {}
 
     // Other system applets may take precedence over our own system applet though
     // The order an applet is passed to WindowManager::addSystemApplet determines this hierarchy (added earlier = higher rank)

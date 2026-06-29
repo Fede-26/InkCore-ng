@@ -356,6 +356,51 @@ void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
     }
 }
 
+// Printable character from keyboard
+void InkCore::Events::onKey(char c)
+{
+    SystemApplet *handler = getHandler();
+
+    if (handler)
+        handler->onKey(c);
+    else {
+        // Default behavior
+        ui->composeMessage();
+    }
+}
+
+// Special keys from keyboard e.g. arrows, backspace etc
+void InkCore::Events::onKey(Inputs::SpecialKey k)
+{
+    using namespace Inputs;
+    SystemApplet *handler = getHandler();
+
+    if (handler)
+        handler->onKey(k);
+
+    else {
+        // Default behaviors
+        switch (k) {
+        case SpecialKey::ENTER:
+            onJoystick(JoystickInput::CENTER);
+            break;
+        case SpecialKey::UP:
+            onJoystick(JoystickInput::UP);
+            break;
+        case SpecialKey::DOWN:
+            onJoystick(JoystickInput::DOWN);
+            break;
+        case SpecialKey::RIGHT:
+            onJoystick(JoystickInput::RIGHT);
+            break;
+        case SpecialKey::LEFT:
+        case SpecialKey::BACKSPACE:
+            onJoystick(JoystickInput::LEFT);
+            break;
+        }
+    }
+}
+
 // Place device into deep sleep
 void InkCore::Events::shutdown()
 {

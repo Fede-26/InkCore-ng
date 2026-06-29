@@ -9,6 +9,7 @@
 #include "./Applets/System/Pairing/PairingApplet.h"
 #include "./Applets/System/Placeholder/PlaceholderApplet.h"
 #include "./Applets/System/QueueIcon/QueueIconApplet.h"
+#include "./Applets/System/SendMessage/SendMessageApplet.h"
 #include "./Applets/System/Timezone/TimezoneApplet.h"
 
 #include <assert.h>
@@ -108,6 +109,12 @@ void InkCore::WindowManager::openMenu()
 {
     MenuApplet *menu = (MenuApplet *)ui->getSystemApplet("Menu");
     menu->show(userTiles.at(settings->userTiles.focused));
+}
+
+// Open the message composer, for devices with a keyboard
+void InkCore::WindowManager::composeMessage()
+{
+    ui->getSystemApplet("SendMessage")->bringToForeground();
 }
 
 // On the currently focussed tile: cycle to the next available user applet
@@ -363,6 +370,8 @@ void InkCore::WindowManager::createSystemApplets()
     addSystemApplet("Pairing", new PairingApplet, new Tile);
     // addSystemApplet("Tips", new TipsApplet, new Tile);
 
+    addSystemApplet("SendMessage", new SendMessageApplet, new Tile);
+
     addSystemApplet("Menu", new MenuApplet, nullptr);
     addSystemApplet("TimeZone", new TimeZoneApplet, new Tile);
 
@@ -390,6 +399,7 @@ void InkCore::WindowManager::placeSystemTiles()
     ui->getSystemApplet("Logo")->getTile()->setRegion(0, 0, ui->width(), ui->height());
     ui->getSystemApplet("Pairing")->getTile()->setRegion(0, 0, ui->width(), ui->height());
     ui->getSystemApplet("TimeZone")->getTile()->setRegion(0, 0, ui->width(), ui->height());
+    ui->getSystemApplet("SendMessage")->getTile()->setRegion(0, 0, ui->width(), ui->height());
 
     /* -- Notofications are mothballed --
     ui->getSystemApplet("Notification")->getTile()->setRegion(0, 0, ui->width(), 20);
