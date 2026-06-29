@@ -37,7 +37,7 @@
 #define STR_FORMATTING_2 "Dauert einige Minuten."
 
 #define STR_NEXTTILE "Nächste Kachel" // When layout shows multiple applets side-by-side
-#define STR_ADVERT "Ankündigen"       // Announce our device to mesh
+#define STR_ADVERT "Advert"           // Announce our device to mesh
 #define STR_SYSTEM "System"           // Options which affect device hardware
 #define STR_DISPLAY "Anzeige"         // Options which affet the UI
 #define STR_SHUTDOWN "Herunterfahren" // Power off the device
@@ -91,7 +91,7 @@
 #define STR_APPLET_CONTACTMSG "Aus Kontakten" // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Im Kanal"      // Applet menu label. Displays messages from group channel
 #define STR_APPLET_MESSAGES "Nachrichten"     // Applet menu label. Displays all messages
-#define STR_APPLET_ADVERTS "Ankündigen"       // Applet menu label. Displays list of adverts received via mesh
+#define STR_APPLET_ADVERTS "Adverts"          // Applet menu label. Displays list of adverts received via mesh
 #define STR_APPLET_NEARBY "Nähe"              // Applet menu label. Displays list of nearby repeaters
 #define STR_APPLET_PATHPLOT "Pfade"           // Applet menu label. Displays path of received packet on a map
 #define STR_APPLET_GPSINFO "GPS-Info"         // Applet menu label. Display info about GNSS hardware
