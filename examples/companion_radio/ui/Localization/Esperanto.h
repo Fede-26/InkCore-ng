@@ -88,6 +88,9 @@
 #define STR_UNKNOWN "Nekonata"
 #define STR_ME "Mi" // Sender field shown for messages that we ourselves send
 
+#define STR_COMPOSEMESSAGE "Sendi Mesaĝon"      // When typing a message to send
+#define STR_SELECTRECIPIENT "Elekti Ricevonton" // Choose destination for messag
+
 #define STR_APPLET_CONTACTMSG "Kontaktmesĝoj" // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Kanalmesaĝoj"  // Applet menu label. Displays messages from group channel
 #define STR_APPLET_MESSAGES "Mesaĝoj"         // Applet menu label. Displays all messages

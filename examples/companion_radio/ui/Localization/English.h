@@ -88,6 +88,9 @@
 #define STR_UNKNOWN "Unknown"
 #define STR_ME "Me" // Sender field shown for messages that we ourselves send
 
+#define STR_COMPOSEMESSAGE "Compose Message"   // When typing a message to send
+#define STR_SELECTRECIPIENT "Select Recipient" // Choose destination for message
+
 #define STR_APPLET_CONTACTMSG "Contact Msg" // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Channel Msg" // Applet menu label. Displays messages from group channel
 #define STR_APPLET_MESSAGES "Messages"      // Applet menu label. Displays all messages
