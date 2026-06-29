@@ -129,7 +129,7 @@ void InkCore::TimeZoneApplet::onButtonLongPress()
     requestUpdate(Drivers::EInk::FAST);
 }
 
-void InkCore::TimeZoneApplet::onJoystickUp()
+void InkCore::TimeZoneApplet::onJoystickDown()
 {
     switch (currentBox) {
     case Boxes::SIGN:
@@ -145,7 +145,7 @@ void InkCore::TimeZoneApplet::onJoystickUp()
     requestUpdate(Drivers::EInk::FAST);
 }
 
-void InkCore::TimeZoneApplet::onJoystickDown()
+void InkCore::TimeZoneApplet::onJoystickUp()
 {
     switch (currentBox) {
     case Boxes::SIGN:
