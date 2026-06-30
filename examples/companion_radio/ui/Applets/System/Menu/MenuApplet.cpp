@@ -106,8 +106,10 @@ void InkCore::MenuApplet::onBackground()
     borrowedTileOwner = nullptr;
 
     // If anything changed, write updated settings to flash
-    if (savePending)
+    if (savePending) {
         ui->persistence->save();
+        savePending = false;
+    }
 
     // Need to force an update, as a polite request wouldn't be honored, seeing how we are now in the background
     // We're only updating here to upgrade from UNSPECIFIED to FAST, to ensure responsiveness when exiting menu
