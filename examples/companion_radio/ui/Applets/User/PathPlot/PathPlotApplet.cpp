@@ -5,74 +5,25 @@
 
 void InkCore::PathPlotApplet::onRender()
 {
-    // Precalculate information about the map size and scale
+    // Calculate information about the map size and scale, then calculate markers
+    // If built with basemap, this may have been defined at compile
     MapApplet::prepare();
 
+#ifdef INKCORE_MAP_LAT
+    // Draw the image for the basemap
+    // ==============================
+    const int16_t basemapCenter = basemap_width / 2; // Image is square
+    const int16_t basemapX = X(0.5) - basemapCenter;
+    const int16_t basemapY = Y(0.5) - basemapCenter;
+    drawXBitmap(basemapX, basemapY, (const uint8_t *)basemap_bits, basemap_width, basemap_height, BLACK);
+#else
     // Draw dots indicating position of all nodes
-    // ===========================================
-    MapApplet::plotAllContacts();
+    MapApplet::plotMarkers();
+#endif
 
     // If no packets received yet, don't attempt to render a path
     if (!hasPath)
         return;
-
-    // Text at top of applet
-    // =======================
-
-    std::string headerText;
-    headerText += getTimeString(timestamp);
-    headerText += ": ";
-
-    // Todo: meaningful interpretation of these
-    switch (payloadType) {
-    case PAYLOAD_TYPE_ACK:
-        headerText += "ACK";
-        break;
-    case PAYLOAD_TYPE_ADVERT:
-        headerText += "ADVERT";
-        break;
-    case PAYLOAD_TYPE_ANON_REQ:
-        headerText += "ANON_REQ";
-        break;
-    case PAYLOAD_TYPE_CONTROL:
-        headerText += "CONTROL";
-        break;
-    case PAYLOAD_TYPE_GRP_DATA:
-        headerText += "GRP_DATA";
-        break;
-    case PAYLOAD_TYPE_GRP_TXT:
-        headerText += "GRP_TXT";
-        break;
-    case PAYLOAD_TYPE_MULTIPART:
-        headerText += "MULTIPART";
-        break;
-    case PAYLOAD_TYPE_PATH:
-        headerText += "PATH";
-        break;
-    case PAYLOAD_TYPE_RAW_CUSTOM:
-        headerText += "RAW_CUSTOM";
-        break;
-    case PAYLOAD_TYPE_REQ:
-        headerText += "REQ";
-        break;
-    case PAYLOAD_TYPE_RESPONSE:
-        headerText += "RESPONSE";
-        break;
-    case PAYLOAD_TYPE_TRACE:
-        headerText += "TRACE";
-        break;
-    case PAYLOAD_TYPE_TXT_MSG:
-        headerText += "TXT_MSG";
-        break;
-    }
-
-    // If we have name/channel, and spare room to print
-    if (!from.empty() && getTextWidth(headerText) < width() / 2) {
-        headerText += " - ";
-        headerText += from; // This will be sender for peer data, or channel for group data
-    }
-
-    drawHeader(headerText);
 
     // Draw lines which indicate packet path
     // ======================================
@@ -163,6 +114,23 @@ void InkCore::PathPlotApplet::onRender()
             drawLine(p1.x + 1, p1.y, p2.x + 1, p2.y, BLACK);
         }
     }
+
+    // Text at top of applet
+    // =======================
+
+    // Drawn last so it will overdraw the map & lines
+    // Optional arg for drawHeader fills background behind the header
+
+    std::string headerText;
+    headerText += getTimeString(timestamp);
+
+    // If we have name/channel, and spare room to print
+    if (!from.empty()) {
+        headerText += ": ";
+        headerText += from; // This will be sender for peer data, or channel for group data
+    }
+
+    drawHeader(headerText, true); // True: fill background
 }
 
 void InkCore::PathPlotApplet::onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from)
@@ -247,3 +215,29 @@ void InkCore::PathPlotApplet::onChannelMessage(const mesh::GroupChannel &channel
     requestUpdate();   // Ask for our applet to be redrawn
     requestAutoshow(); // Ask for our applet to be moved to foreground (if autoshow enabled)
 }
+
+#ifdef INKCORE_MAP_LAT
+void InkCore::PathPlotApplet::getMapCenter(float *lat, float *lng)
+{
+    *lat = INKCORE_MAP_LAT;
+    *lng = INKCORE_MAP_LON;
+}
+
+void InkCore::PathPlotApplet::getMapSize(uint32_t *widthMeters, uint32_t *heightMeters)
+{
+    *widthMeters = INKCORE_MAP_SIZEKM * 1000UL;
+    *heightMeters = INKCORE_MAP_SIZEKM * 1000UL;
+}
+
+// Offsetting for header
+uint16_t InkCore::PathPlotApplet::getMapHeight()
+{
+    return height();
+}
+
+// Center of the applet's available area below the header
+int16_t InkCore::PathPlotApplet::getMapVCenter()
+{
+    return getMapHeight() / 2;
+}
+#endif

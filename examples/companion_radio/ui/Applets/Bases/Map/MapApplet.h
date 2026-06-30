@@ -33,13 +33,13 @@ class MapApplet : public Applet
     virtual bool shouldDrawNode(ContactInfo node) { return true; } // Allow derived applets to filter the nodes
     virtual void getMapCenter(float *lat, float *lng);
     virtual void getMapSize(uint32_t *widthMeters, uint32_t *heightMeters);
+    virtual uint16_t getMapHeight();
+    virtual int16_t getMapVCenter();
 
     bool enoughMarkers(); // Anything to draw?
     Point getMarkerPoint(float lat, float lng);
-    void plotAllContacts();
+    void plotMarkers();
     void drawCross(int16_t x, int16_t y, uint8_t size);
-    uint16_t getMapHeight();
-    int16_t getMapVCenter();
 
   private:
     // Position and size of a marker to be drawn
@@ -49,7 +49,7 @@ class MapApplet : public Applet
     };
 
     Marker calculateMarker(float lat, float lng);
-    void calculateAllMarkers();
+    void calculateMarkers();
     void calculateMapScale();
 
     float metersToPx = 0; // Conversion factor for meters to pixels

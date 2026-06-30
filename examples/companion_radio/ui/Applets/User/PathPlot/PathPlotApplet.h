@@ -9,6 +9,10 @@
 
 #include "Applets/Bases/Map/MapApplet.h"
 
+#ifdef INKCORE_MAP_LAT
+#include "basemap.xbm"
+#endif
+
 #include <vector>
 
 namespace InkCore
@@ -22,6 +26,13 @@ class PathPlotApplet : public MapApplet
     void onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel) override;
     void onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, std::string sender,
                           std::string text) override;
+
+#ifdef INKCORE_MAP_LAT
+    virtual void getMapCenter(float *lat, float *lng) override;
+    virtual void getMapSize(uint32_t *widthMeters, uint32_t *heightMeters) override;
+    virtual uint16_t getMapHeight();
+    virtual int16_t getMapVCenter();
+#endif
 
   private:
     void handleReceive(mesh::Packet *packet, uint8_t type);

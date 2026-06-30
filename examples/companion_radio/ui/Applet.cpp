@@ -799,7 +799,7 @@ bool InkCore::Applet::approveNotification(InkCore::Notification &n)
 │                               │
 └───────────────────────────────┘
 */
-void InkCore::Applet::drawHeader(const std::string &text)
+void InkCore::Applet::drawHeader(const std::string &text, bool fillBg)
 {
     setFont(fontMedium);
 
@@ -807,6 +807,11 @@ void InkCore::Applet::drawHeader(const std::string &text)
     // - between header text and messages
     constexpr int16_t padDivH = 2;
     const int16_t headerDivY = padDivH + getLineHeight() + padDivH - 1;
+
+    // Possibly fill the background
+    // Applets might want this if we're drawing overtop something else
+    if (fillBg)
+        fillRect(0, 0, width(), headerDivY + 2, WHITE); // Padding
 
     // Print header
     printAt(0, padDivH, text);

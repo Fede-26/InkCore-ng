@@ -14,6 +14,9 @@ void InkCore::MapApplet::prepare()
     // - will be placed at X(0.5), getMapVCenter()
     getMapCenter(&latCenter, &lngCenter);
 
+    // Find each node's offset from center of map
+    calculateMarkers();
+
     // Set the region shown on the map
     // - default: fit all nodes, plus padding
     // - maybe overriden by derived applet
@@ -184,10 +187,6 @@ void InkCore::MapApplet::getMapSize(uint32_t *widthMeters, uint32_t *heightMeter
     *widthMeters = 0;
     *heightMeters = 0;
 
-    // Calculate North+East distance of each node to map center
-    // - which nodes to use controlled by virtual shouldDrawNode method
-    calculateAllMarkers();
-
     // Find the greatest distance horizontally and vertically from map center
     for (Marker m : markers) {
         *widthMeters = max(*widthMeters, (uint32_t)abs(m.eastMeters) * 2);
@@ -257,7 +256,7 @@ InkCore::MapApplet::Point InkCore::MapApplet::getMarkerPoint(float lat, float ln
     return p;
 }
 
-void InkCore::MapApplet::plotAllContacts()
+void InkCore::MapApplet::plotMarkers()
 {
     if (!enoughMarkers()) {
         printAt(X(0.5), Y(0.5), STR_NOPATH_1, CENTER, BOTTOM);
@@ -289,7 +288,7 @@ int16_t InkCore::MapApplet::getMapVCenter()
 
 // Calculate how far north and east of map center each node is
 // Derived applets can control which nodes to calculate (and later, draw) by overriding MapApplet::shouldDrawNode
-void InkCore::MapApplet::calculateAllMarkers()
+void InkCore::MapApplet::calculateMarkers()
 {
     // Clear old markers
     markers.clear();

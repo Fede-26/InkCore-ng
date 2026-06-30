@@ -141,7 +141,7 @@ class Applet : public U8G2GFX
     void printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text); // Per-word line wrapping
 
     void hatchRegion(int16_t x, int16_t y, uint16_t w, uint16_t h, uint8_t spacing, Color color); // Fill with sparse lines
-    void drawHeader(const std::string &text); // Draw the standard applet header
+    void drawHeader(const std::string &text, bool fillBg = false); // Draw the standard applet header
 
     static constexpr float LOGO_ASPECT_RATIO = 5;                      // Width:Height for drawing the logo
     uint16_t getLogoWidth(uint16_t limitWidth, uint16_t limitHeight);  // Size logo to fit within region
