@@ -28,6 +28,14 @@ ThreadController *OSThread::getController()
 
 OSThread::OSThread(const char *_name, uint32_t period) : Thread(NULL, period)
 {
+#ifdef MESH_DEBUG
+    uint32_t threadCount = getController()->size();
+    if (threadCount == MAX_THREADS)
+        MESH_DEBUG_PRINTLN("ERROR: Too many OSThreads");
+    else
+        MESH_DEBUG_PRINTLN("OSThread Count: %u", threadCount);
+#endif
+
     // Set own name
     ThreadName = _name;
 
