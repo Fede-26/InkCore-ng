@@ -163,5 +163,5 @@ void inkcore_init(BaseSerialInterface *serial) {
   Inputs::CardKB *cardKb = Inputs::CardKB::getInstance();
   cardKb->setHandlerChar([ui](char key) { ui->keyboard(key); });
   cardKb->setHandlerSpecial([ui](Inputs::SpecialKey key) { ui->keyboard(key); });
-  cardKb->begin();
+  cardKb->begin(&Wire);
 }

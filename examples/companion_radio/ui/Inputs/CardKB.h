@@ -10,6 +10,7 @@
 #include "Concurrency/OSThread.h"
 #include "Inputs/SpecialKeys.h"
 
+#include <Wire.h>
 #include <functional>
 
 namespace InkCore::Inputs
@@ -19,7 +20,7 @@ class CardKB : public OSThread
 {
   public:
     static CardKB *getInstance(); // Create or get the singleton instance
-    void begin();
+    void begin(TwoWire *w);
     void setHandlerChar(std::function<void(char)> onChar);             // Handler for printable ASCII chars
     void setHandlerSpecial(std::function<void(SpecialKey)> onSpecial); // Handler for special buttons e.g. arrows, enter, etc
 

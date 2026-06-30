@@ -13,19 +13,21 @@ const uint32_t rateMs = 50;
 TaskHandle_t task = NULL;
 QueueHandle_t queue = NULL;
 
+TwoWire *wire = nullptr;
+
 // Runs in its own FreeRTOS task
 void pollInput(void *)
 {
     while (true) {
-        Wire.requestFrom(CARDKB_ADDR, 1); // Request 1 byte from the slave device.
-        while (Wire.available())          // If received data is detected.
+        wire->requestFrom(CARDKB_ADDR, 1); // Request 1 byte from the slave device.
+        while (wire->available())          // If received data is detected.
         {
-            char c = Wire.read(); // Store the received data.
+            char c = wire->read(); // Store the received data.
             if (c != 0) {
                 xQueueSend(queue, &c, 0);
             }
         }
-        vTaskDelay(rateMs * portTICK_PERIOD_MS);
+        vTaskDelay(pdMS_TO_TICKS(rateMs));
     }
 }
 
@@ -38,16 +40,28 @@ InkCore::Inputs::CardKB *InkCore::Inputs::CardKB::getInstance()
     return singletonInstance;
 }
 
-InkCore::Inputs::CardKB::CardKB() : OSThread("CardKB") {}
-
-void InkCore::Inputs::CardKB::begin()
+InkCore::Inputs::CardKB::CardKB() : OSThread("CardKB")
 {
-    Wire.begin();
+    // Don't start calling runOnce until begin()
+    OSThread::disable();
+}
 
+void InkCore::Inputs::CardKB::begin(TwoWire *w)
+{
+    wire = w;      // Store the TwoWire instance
+    wire->begin(); // Probably already started by EnvironmentSensorManager, but doesn't hurt to call begin again
+
+    // Get priority of main task
+    // Our keyboard thread needs to match this priority, otherwise it gets buried on NRF52 and doesn't run often enough
+    UBaseType_t priority = uxTaskPriorityGet(NULL);
+
+    // Setup the keyboard task, and queue to pass items back to this thread
     queue = xQueueCreate(queueSize, sizeof(uint8_t));
-    xTaskCreate(pollInput, "CardKB", 2048, NULL, tskIDLE_PRIORITY, &task);
+    xTaskCreate(pollInput, "CardKB", 2048, NULL, priority, &task);
 
-    setInterval(rateMs);
+    // Begin running the OSThread periodically
+    OSThread::setInterval(rateMs);
+    OSThread::enabled = true;
 }
 
 // Callback for a printable character

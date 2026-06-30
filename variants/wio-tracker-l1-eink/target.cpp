@@ -21,6 +21,7 @@
 #include "Fonts/NotoUniMoji16px.h"
 
 #include "Inputs/TwoButton.h"
+#include "Inputs/CardKB.h"
 #include "Inputs/GPIOJoystick.h"
 #include "EInk/ZJY122250_0213BAAMFGN.h"
 #include "Buzzer.h"
@@ -155,4 +156,12 @@ void inkcore_init(BaseSerialInterface *serial) {
   joystick->setHandler(GPIOJoystick::Direction::CENTER, [ui]() { ui->joystickCenter(); });
 
   joystick->start();
+
+  // Keyboard
+  // --------------------------
+
+  Inputs::CardKB *cardKb = Inputs::CardKB::getInstance();
+  cardKb->setHandlerChar([ui](char key) { ui->keyboard(key); });
+  cardKb->setHandlerSpecial([ui](Inputs::SpecialKey key) { ui->keyboard(key); });
+  cardKb->begin(&Wire1);
 }
