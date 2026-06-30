@@ -58,11 +58,8 @@ void InkCore::NoiseFloorApplet::onRender()
     const int16_t yBot = Y(1.0) - getLineHeight() - 2;
 
     // Count how many points we can fit on the x axis
-    uint16_t numPoints = (width() - wLabel - xSpacing) / xSpacing; // Make sure we have enough room to print the label
-
-    // Drop any old observations which no longer fit on display
-    if (noiseObservations.size() > numPoints)
-        noiseObservations.resize(numPoints);
+    // This value is used to prune the vector, in runOnce()
+    numPoints = (width() - wLabel - xSpacing) / xSpacing; // Make sure we have enough room to print the label
 
     // Find scale for the graph
     // This scale persists between runs
@@ -144,6 +141,12 @@ void InkCore::NoiseFloorApplet::onRender()
 // Our thread's task, to be run periodically
 int32_t InkCore::NoiseFloorApplet::runOnce()
 {
+    // Prune the vector
+    // numPoints isn't calculated until the applet renders, but we've initialized with a sensible value
+    if (noiseObservations.size() > numPoints) {
+        noiseObservations.resize(numPoints);
+        noiseObservations.shrink_to_fit();
+    }
 
     noiseObservations.insert(noiseObservations.begin(), radio_driver.getNoiseFloor());
 

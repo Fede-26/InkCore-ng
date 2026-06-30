@@ -32,6 +32,7 @@ class NoiseFloorApplet : public Applet, public OSThread
     std::vector<int32_t> noiseObservations;
 
     const int16_t xSpacing = 10; // 15px between graph points
+    uint8_t numPoints = 20;      // How many graph points will fit on the screen. Calculated on render.
     uint32_t foregroundAtMs = 0; // When the applet became foreground
     uint32_t updatedAtMs = 0;
 };
