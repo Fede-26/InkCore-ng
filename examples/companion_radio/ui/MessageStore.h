@@ -10,6 +10,7 @@ Note: message persistence is mothballed. We're only using this for storage in RA
 
 #pragma once
 
+#include <Arduino.h>
 #include <deque>
 #include <string>
 
