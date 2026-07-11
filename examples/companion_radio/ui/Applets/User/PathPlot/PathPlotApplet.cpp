@@ -2,24 +2,28 @@
 
 #include "MapUtils.h"
 #include "MyMesh.h"
+#include "Patcher.h"
 
 void InkCore::PathPlotApplet::onRender()
 {
     // Calculate information about the map size and scale, then calculate markers
-    // If built with basemap, this may have been defined at compile
+    // If firmware has been patched with a basemap, we already know this info
     MapApplet::prepare();
 
-#ifdef INKCORE_MAP_LAT
-    // Draw the image for the basemap
-    // ==============================
-    const int16_t basemapCenter = basemap_width / 2; // Image is square
-    const int16_t basemapX = X(0.5) - basemapCenter;
-    const int16_t basemapY = Y(0.5) - basemapCenter;
-    drawXBitmap(basemapX, basemapY, (const uint8_t *)basemap_bits, basemap_width, basemap_height, BLACK);
-#else
-    // Draw dots indicating position of all nodes
-    MapApplet::plotMarkers();
-#endif
+    if (isPatched()) {
+        // Find size of basemap
+        // This is a square with the size of our largest display dimension
+        uint16_t mapPx = max(ui->width(), ui->height());
+
+        // Draw the image for the basemap
+        const int16_t basemapCenter = mapPx / 2; // Image is square
+        const int16_t basemapX = X(0.5) - basemapCenter;
+        const int16_t basemapY = Y(0.5) - basemapCenter;
+        drawXBitmap(basemapX, basemapY, getCustomMapXBM(), mapPx, mapPx, BLACK);
+    } else {
+        // Draw dots indicating position of all nodes
+        MapApplet::plotMarkers();
+    }
 
     // If no packets received yet, don't attempt to render a path
     if (!hasPath)
@@ -216,28 +220,42 @@ void InkCore::PathPlotApplet::onChannelMessage(const mesh::GroupChannel &channel
     requestAutoshow(); // Ask for our applet to be moved to foreground (if autoshow enabled)
 }
 
-#ifdef INKCORE_MAP_LAT
 void InkCore::PathPlotApplet::getMapCenter(float *lat, float *lng)
 {
-    *lat = INKCORE_MAP_LAT;
-    *lng = INKCORE_MAP_LON;
+    if (isPatched()) {
+        *lat = getCustomMapLatitude() / 1E6;
+        *lng = getCustomMapLongitude() / 1E6;
+    } else {
+        MapApplet::getMapCenter(lat, lng);
+    }
 }
 
 void InkCore::PathPlotApplet::getMapSize(uint32_t *widthMeters, uint32_t *heightMeters)
 {
-    *widthMeters = INKCORE_MAP_SIZEKM * 1000UL;
-    *heightMeters = INKCORE_MAP_SIZEKM * 1000UL;
+    if (isPatched) {
+        *widthMeters = getCustomMapSize() * 1000UL;
+        *heightMeters = *widthMeters;
+    } else {
+        MapApplet::getMapSize(widthMeters, heightMeters);
+    }
 }
 
-// Offsetting for header
+// If firmware has been patched with a basemap, use the exact size specified
+// If no basemap available, we will scale the map so no markers are covered by the header
 uint16_t InkCore::PathPlotApplet::getMapHeight()
 {
-    return height();
+    if (isPatched())
+        return height();
+    else
+        return MapApplet::getMapHeight();
 }
 
-// Center of the applet's available area below the header
+// If firmware has been patched with a basemap, use the exact center of screen
+// If no basemap available, our center has been offset by the header
 int16_t InkCore::PathPlotApplet::getMapVCenter()
 {
-    return getMapHeight() / 2;
+    if (isPatched())
+        return getMapHeight() / 2;
+    else
+        return MapApplet::getMapVCenter();
 }
-#endif
