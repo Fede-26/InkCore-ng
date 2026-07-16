@@ -101,6 +101,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->persistence->settings.userTiles.count = 2;    // Two tiles by default, so joystick makes sense
   ui->persistence->settings.userTiles.maxCount = 2; // Two applets side-by-side
   ui->persistence->settings.optionalMenuItems.gps = true; // No hardware toggle for GPS
+  ui->persistence->settings.optionalMenuItems.inputRotation = true; // Custom builds with rotated joystick are common
 
   // Applets
   ui->addApplet(STR_GROUPCHANNEL " 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);

@@ -22,7 +22,7 @@ class Persistence
 
     // Used to invalidate old settings, if needed
     // Version 0 is reserved for testing, and will always load defaults
-    static constexpr uint32_t SETTINGS_VERSION = 1;
+    static constexpr uint32_t SETTINGS_VERSION = 2;
 
     struct Settings {
         struct Meta {
@@ -71,6 +71,9 @@ class Persistence
 
             // Whether buzzer should play tone on hardware button press
             bool keyTone = true;
+
+            // Whether to display a percentage in the battery icon
+            bool batteryPercentage = false;
         } optionalFeatures;
 
         // Some menu items may not be required, based on device / configuration
@@ -86,6 +89,9 @@ class Persistence
 
             // Used if device may have gps hardware, but does not have a hardware switch to enable / disable
             bool gps = false;
+
+            // Whether to allow user to rotate joystick relative to display
+            bool inputRotation = false;
         } optionalMenuItems;
 
         /* Message persistence is mothballed
@@ -104,7 +110,7 @@ class Persistence
 
         // Stores the time zone used by Applet::applyTimeZone
         struct TimeZone {
-            bool ahead = false; // Ahead: UTC -X, Behind: UTC +X
+            bool ahead = false; // Ahead: UTC +X, Behind: UTC -X
             uint8_t hours = 0;
             uint8_t minutes = 0;
         } timezone;
@@ -112,6 +118,14 @@ class Persistence
         // Whether times should be printed in 24-hour format
         // 23:00 rather than 11:00PM
         bool twentyFourHourTime = true;
+
+        // Rotation of the joystick, relative to the display
+        // Multiples of 90 degrees clockwise
+        // Needed by custom hardware builds which may have moved display from original orientation
+        uint8_t inputRotation = 0;
+
+        // Whether to draw display as light-on-dark, rather than the usual dark-on-light
+        bool invertColor = false;
     };
 
     void load();

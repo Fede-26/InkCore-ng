@@ -271,7 +271,12 @@ void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
         direction = static_cast<Events::JoystickInput>((4 + static_cast<uint8_t>(direction) - rotDelta) % 4);
     }
 
-    // Audio feedback
+    // Add extra rotation, if user has rotated display relative to joystick
+    // This applies to a popular custom L1 Tracker build with a vertical display
+    if (settings->inputRotation != 0 && direction != JoystickInput::CENTER)
+        direction = static_cast<Events::JoystickInput>((4 + static_cast<uint8_t>(direction) - settings->inputRotation) % 4);
+
+        // Audio feedback
 #ifdef PIN_BUZZER
     if (settings->optionalFeatures.keyTone) {
         if (direction == Events::JoystickInput::CENTER)

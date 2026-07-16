@@ -47,11 +47,12 @@
 #define STR_MSGTONE_ABRV "Msg Tone" // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Key Tone" // Noise from buzzer when hardware button is pressed
 #define STR_TIMEZONE "Time Zone"
-#define STR_APPLETS "Applets"      // Page of display information, which user can enable / disable
-#define STR_AUTOSHOW "Auto-show"   // An applet in automatically shown when it has new data
-#define STR_LAYOUT "Layout"        // Arrangement of applets. (One only, two side-by-side etc)
-#define STR_ROTATE "Rotate"        // Rotate the display image by 90 degrees
-#define STR_BATICON "Battery Icon" // Small battery-level indicator, in top right of display
+#define STR_APPLETS "Applets"              // Page of display information, which user can enable / disable
+#define STR_AUTOSHOW "Auto-show"           // An applet in automatically shown when it has new data
+#define STR_LAYOUT "Layout"                // Arrangement of applets. (One only, two side-by-side etc)
+#define STR_ROTATE "Rotate"                // Rotate the display image by 90 degrees
+#define STR_ROTATE_INPUT "Rotate Joystick" // Rotate direction of joystick (or other input)
+#define STR_BATICON "Battery Icon"         // Small battery-level indicator, in top right of display
 #define STR_INVERTCOLOR "Invert Color"
 #define STR_24HCLOCK_ABRV "24H Clock" // 23:00 rather than 11:00PM
 

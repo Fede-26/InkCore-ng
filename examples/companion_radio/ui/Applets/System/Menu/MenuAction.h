@@ -25,6 +25,7 @@ enum MenuAction {
     TOGGLE_APPLET,
     TOGGLE_AUTOSHOW_APPLET,
     ROTATE,
+    ROTATE_INPUT,
     LAYOUT,
     TOGGLE_BATTERY_ICON,
     // TOGGLE_NOTIFICATIONS, -- Mothballed --

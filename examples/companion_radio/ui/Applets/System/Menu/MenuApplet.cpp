@@ -195,6 +195,11 @@ void InkCore::MenuApplet::execute(MenuItem item)
         savePending = true;
         break;
 
+    case ROTATE_INPUT:
+        settings->inputRotation = (settings->inputRotation + 1) % 4;
+        savePending = true;
+        break;
+
     case LAYOUT:
         // Todo: smarter incrementing of tile count
         settings->userTiles.count++;
@@ -370,6 +375,10 @@ void InkCore::MenuApplet::showPage(MenuPage page)
             items.push_back(MenuItem(STR_LAYOUT, MenuAction::LAYOUT, MenuPage::DISPLAY_OPTIONS));
 
         items.push_back(MenuItem(STR_ROTATE, MenuAction::ROTATE, MenuPage::DISPLAY_OPTIONS));
+
+        // Optional: Rotate joystick (customized hw builds)
+        if (settings->optionalMenuItems.inputRotation)
+            items.push_back(MenuItem(STR_ROTATE_INPUT, MenuAction::ROTATE_INPUT, MenuPage::DISPLAY_OPTIONS));
 
         /* -- Notifications are mothballed --
         items.push_back(MenuItem("Notifications", MenuAction::TOGGLE_NOTIFICATIONS, MenuPage::DISPLAY_OPTIONS,

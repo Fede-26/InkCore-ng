@@ -47,11 +47,12 @@
 #define STR_MSGTONE_ABRV "Mesaĝtonoj" // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Butontonoj" // Noise from buzzer when hardware button is pressed
 #define STR_TIMEZONE "Horzonon"
-#define STR_APPLETS "Aplikaĵetoj" // Page of display information, which user can enable / disable
-#define STR_AUTOSHOW "Montradon"  // An applet in automatically shown when it has new data
-#define STR_LAYOUT "Aranĝon"      // Arrangement of applets. (One only, two side-by-side etc)
-#define STR_ROTATE "Turni"        // Rotate the display image by 90 degrees
-#define STR_BATICON "Baterion"    // Small battery-level indicator, in top right of display
+#define STR_APPLETS "Aplikaĵetoj"            // Page of display information, which user can enable / disable
+#define STR_AUTOSHOW "Montradon"             // An applet in automatically shown when it has new data
+#define STR_LAYOUT "Aranĝon"                 // Arrangement of applets. (One only, two side-by-side etc)
+#define STR_ROTATE "Turni"                   // Rotate the display image by 90 degrees
+#define STR_ROTATE_INPUT "Turni Stirstangon" // Rotate direction of joystick (or other input)
+#define STR_BATICON "Baterion"               // Small battery-level indicator, in top right of display
 #define STR_INVERTCOLOR "Sanĝi Koloron"
 #define STR_24HCLOCK_ABRV "24-horan Tempon" // Way of displaying time using AM/PM
 
