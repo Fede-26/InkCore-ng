@@ -233,8 +233,16 @@ void InkCore::PathPlotApplet::getMapCenter(float *lat, float *lng)
 void InkCore::PathPlotApplet::getMapSize(uint32_t *widthMeters, uint32_t *heightMeters)
 {
     if (isPatched()) {
-        *widthMeters = getCustomMapSize() * 1000UL;
-        *heightMeters = *widthMeters;
+        // Basemap image is square, but some of it will draw off-screen
+        // Longest edge of display fits width/height of the square image
+        // Short edge needs to be calculated
+        if (width() > height()) {
+            *widthMeters = getCustomMapSize();
+            *heightMeters = (*widthMeters * height()) / width();
+        } else {
+            *heightMeters = getCustomMapSize();
+            *widthMeters = (*heightMeters * width()) / height();
+        }
     } else {
         MapApplet::getMapSize(widthMeters, heightMeters);
     }
