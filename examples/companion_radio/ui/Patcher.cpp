@@ -3,7 +3,7 @@
 #include "Mesh.h"
 
 // This block of memory will be modified by the patcher tool
-const uint8_t blob[4 + 4 + 4 + 10513] = "INKCORE_PATCHER_MAGIC_STRING123";
+const uint8_t blob[4 + 4 + 4 + 10952] = "INKCORE_PATCHER_MAGIC_STRING123";
 
 // Get an int32_t val from the blob
 // Used for post-build customization
