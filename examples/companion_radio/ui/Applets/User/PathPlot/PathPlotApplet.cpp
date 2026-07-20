@@ -137,14 +137,14 @@ void InkCore::PathPlotApplet::onRender()
     drawHeader(headerText, true); // True: fill background
 }
 
-void InkCore::PathPlotApplet::onPeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from)
+void InkCore::PathPlotApplet::onContactMessage(const ContactInfo &from, mesh::Packet *pkt, uint32_t sender_timestamp,
+                                               const char *text)
 {
     // Store the data for rendering
-    memcpy(this->path, packet->path, packet->getPathByteLen());
-    this->pathHashSize = packet->getPathHashSize();
-    this->pathHashCount = packet->getPathHashCount();
-    this->pathByteLen = packet->getPathByteLen();
-    this->payloadType = type;
+    memcpy(this->path, pkt->path, pkt->getPathByteLen());
+    this->pathHashSize = pkt->getPathHashSize();
+    this->pathHashCount = pkt->getPathHashCount();
+    this->pathByteLen = pkt->getPathByteLen();
     this->from = from.name;
     this->timestamp = rtc_clock.getCurrentTime();
 
@@ -157,31 +157,6 @@ void InkCore::PathPlotApplet::onPeerData(mesh::Packet *packet, uint8_t type, Con
         originLat = 0;
         originLon = 0;
     }
-
-    hasPath = true;
-    requestUpdate();   // Ask for our applet to be redrawn
-    requestAutoshow(); // Ask for our applet to be moved to foreground (if autoshow enabled)
-}
-
-void InkCore::PathPlotApplet::onGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel)
-{
-    // If group text, don't handle here
-    // We'll handle as a channel message instead, so we can attempt to find a contact
-    if (type == PAYLOAD_TYPE_GRP_TXT)
-        return;
-
-    // Lookup channel details
-    ChannelDetails channelDetails;
-    bool channelFound = the_mesh.getChannel(the_mesh.findChannelIdx(channel), channelDetails);
-
-    // Store the data for rendering
-    memcpy(this->path, packet->path, packet->getPathByteLen());
-    this->pathHashSize = packet->getPathHashSize();
-    this->pathHashCount = packet->getPathHashCount();
-    this->pathByteLen = packet->getPathByteLen();
-    this->payloadType = type;
-    this->timestamp = rtc_clock.getCurrentTime();
-    this->from = channelFound ? channelDetails.name : "";
 
     hasPath = true;
     requestUpdate();   // Ask for our applet to be redrawn
@@ -204,7 +179,6 @@ void InkCore::PathPlotApplet::onChannelMessage(const mesh::GroupChannel &channel
     this->pathHashSize = pkt->getPathHashSize();
     this->pathHashCount = pkt->getPathHashCount();
     this->pathByteLen = pkt->getPathByteLen();
-    this->payloadType = PAYLOAD_TYPE_GRP_TXT;
     this->timestamp = rtc_clock.getCurrentTime();
     this->from = channelFound ? channelDetails.name : "";
     if (contact && (contact->gps_lat != 0 || contact->gps_lat != 0)) { // If contact found, and has position
