@@ -63,7 +63,9 @@ void InkCore::NearbyApplet::drawCard(int16_t cardY, ContactInfo *contact, float 
     drawSignalIndicator(0, cardY + 1, lh * 1.5, lh, snr); // +1 fudge factor: aligns better with the center of most chars
 
     // Restrict drawing, to keep a region free for the distance values
-    setCrop(0, 0, dividerX - 1, height());
+    // Only if both we and node have position
+    if ((contact->gps_lat != 0 || contact->gps_lon != 0) && (sensors.node_lat != 0 || sensors.node_lon != 0))
+        setCrop(0, 0, dividerX - 1, height());
 
     printAt(lh * 2, cardY, contact->name);
 
