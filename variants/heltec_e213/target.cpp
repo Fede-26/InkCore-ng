@@ -14,6 +14,7 @@
 #include "Applets/User/Nearby/NearbyApplet.h"
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
+#include "Applets/User/SenderLocation/SenderLocationApplet.h"
 
 #include "Inputs/TwoButton.h"
 #include "Inputs/CardKB.h"
@@ -133,7 +134,8 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_MESSAGES, new InkCore::AllMessageApplet, false, false);
   ui->addApplet(STR_APPLET_ADVERTS, new InkCore::AdvertApplet, true, false);
   ui->addApplet(STR_APPLET_NEARBY, new InkCore::NearbyApplet, true, false, 1);
-  ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, true, false);
+  ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
+  ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
   ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, false, false); // Disabled by default
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
 

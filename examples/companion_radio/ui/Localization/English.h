@@ -92,11 +92,12 @@
 #define STR_COMPOSEMESSAGE "Compose Message"   // When typing a message to send
 #define STR_SELECTRECIPIENT "Select Recipient" // Choose destination for message
 
-#define STR_APPLET_CONTACTMSG "Contact Msg" // Applet menu label. Displays messages from contacts
-#define STR_APPLET_CHANNELMSG "Channel Msg" // Applet menu label. Displays messages from group channel
-#define STR_APPLET_MESSAGES "Messages"      // Applet menu label. Displays all messages
-#define STR_APPLET_ADVERTS "Adverts"        // Applet menu label. Displays list of adverts received via mesh
-#define STR_APPLET_NEARBY "Nearby"          // Applet menu label. Displays list of nearby repeaters
-#define STR_APPLET_PATHPLOT "Path Plot"     // Applet menu label. Displays path of received packet on a map
-#define STR_APPLET_GPSINFO "GPS Info"       // Applet menu label. Display info about GNSS hardware
-#define STR_APPLET_NOISEFLOOR "Noise Floor" // Applet menu label. Displays info about noise floor level
+#define STR_APPLET_CONTACTMSG "Contact Msg"         // Applet menu label. Displays messages from contacts
+#define STR_APPLET_CHANNELMSG "Channel Msg"         // Applet menu label. Displays messages from group channel
+#define STR_APPLET_MESSAGES "Messages"              // Applet menu label. Displays all messages
+#define STR_APPLET_ADVERTS "Adverts"                // Applet menu label. Displays list of adverts received via mesh
+#define STR_APPLET_NEARBY "Nearby"                  // Applet menu label. Displays list of nearby repeaters
+#define STR_APPLET_PATHPLOT "Path Plot"             // Applet menu label. Displays path of received packet on a map
+#define STR_APPLET_GPSINFO "GPS Info"               // Applet menu label. Display info about GNSS hardware
+#define STR_APPLET_NOISEFLOOR "Noise Floor"         // Applet menu label. Displays info about noise floor level
+#define STR_APPLET_SENDERLOCATION "Sender Location" // Applet menu label. Displays position of message sender

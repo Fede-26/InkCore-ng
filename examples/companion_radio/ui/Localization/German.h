@@ -92,11 +92,12 @@
 #define STR_COMPOSEMESSAGE "Nachricht verfassen"  // When typing a message to send
 #define STR_SELECTRECIPIENT "Empfänger auswählen" // Choose destination for message
 
-#define STR_APPLET_CONTACTMSG "Aus Kontakten" // Applet menu label. Displays messages from contacts
-#define STR_APPLET_CHANNELMSG "Im Kanal"      // Applet menu label. Displays messages from group channel
-#define STR_APPLET_MESSAGES "Nachrichten"     // Applet menu label. Displays all messages
-#define STR_APPLET_ADVERTS "Adverts"          // Applet menu label. Displays list of adverts received via mesh
-#define STR_APPLET_NEARBY "Nähe"              // Applet menu label. Displays list of nearby repeaters
-#define STR_APPLET_PATHPLOT "Pfade"           // Applet menu label. Displays path of received packet on a map
-#define STR_APPLET_GPSINFO "GPS-Info"         // Applet menu label. Display info about GNSS hardware
-#define STR_APPLET_NOISEFLOOR "Grundrauschen" // Applet menu label. Displays info about noise floor level
+#define STR_APPLET_CONTACTMSG "Aus Kontakten"              // Applet menu label. Displays messages from contacts
+#define STR_APPLET_CHANNELMSG "Im Kanal"                   // Applet menu label. Displays messages from group channel
+#define STR_APPLET_MESSAGES "Nachrichten"                  // Applet menu label. Displays all messages
+#define STR_APPLET_ADVERTS "Adverts"                       // Applet menu label. Displays list of adverts received via mesh
+#define STR_APPLET_NEARBY "Nähe"                           // Applet menu label. Displays list of nearby repeaters
+#define STR_APPLET_PATHPLOT "Pfade"                        // Applet menu label. Displays path of received packet on a map
+#define STR_APPLET_GPSINFO "GPS-Info"                      // Applet menu label. Display info about GNSS hardware
+#define STR_APPLET_NOISEFLOOR "Grundrauschen"              // Applet menu label. Displays info about noise floor level
+#define STR_APPLET_SENDERLOCATION "Standort des Absenders" // Applet menu label. Displays position of message sender
