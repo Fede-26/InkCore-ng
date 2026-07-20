@@ -517,6 +517,7 @@ void InkCore::MenuApplet::onRender()
             const int16_t cbT = center - (cbWH / 2);       // Checkbox : top
             // Checkbox ticked
             if (*(item.checkState)) {
+                fillRect(cbL, cbT, cbWH, cbWH, WHITE);
                 drawRect(cbL, cbT, cbWH, cbWH, BLACK);
                 // First point of tick: pen down
                 const int16_t t1Y = center;
@@ -534,8 +535,10 @@ void InkCore::MenuApplet::onRender()
                 drawLine(t2X + 1, t2Y, t3X + 1, t3Y, BLACK);
             }
             // Checkbox ticked
-            else
+            else {
+                fillRect(cbL, cbT, cbWH, cbWH, WHITE);
                 drawRect(cbL, cbT, cbWH, cbWH, BLACK);
+            }
         }
 
         // Increment the y value (top) as we go
