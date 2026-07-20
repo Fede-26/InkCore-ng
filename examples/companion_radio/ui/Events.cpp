@@ -364,6 +364,12 @@ void InkCore::Events::onJoystick(JoystickInput direction, bool relative)
 // Printable character from keyboard
 void InkCore::Events::onKey(char c)
 {
+    // Audio feedback
+#ifdef PIN_BUZZER
+    if (settings->optionalFeatures.keyTone)
+        buzzer->peep();
+#endif
+
     SystemApplet *handler = getHandler();
 
     if (handler)
@@ -378,6 +384,13 @@ void InkCore::Events::onKey(char c)
 void InkCore::Events::onKey(Inputs::SpecialKey k)
 {
     using namespace Inputs;
+
+    // Audio feedback
+#ifdef PIN_BUZZER
+    if (settings->optionalFeatures.keyTone)
+        buzzer->peep();
+#endif
+
     SystemApplet *handler = getHandler();
 
     if (handler)
