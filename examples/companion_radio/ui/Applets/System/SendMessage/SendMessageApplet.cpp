@@ -85,25 +85,18 @@ void InkCore::SendMessageApplet::populateRecipients(uint32_t limit)
         ChannelDetails channelDetails;
         bool channelFound = the_mesh.getChannel(i, channelDetails);
         if (channelFound) {
-            // Ignore if name shorter than search term
-            if (strlen(channelDetails.name) < search.length())
-                continue;
-
             // Ignore if channel is unused
             if (strlen(channelDetails.name) == 0) {
                 continue;
             }
 
-            // Check if contact matches search string (case insensitive)
-            bool match = true;
-            for (uint8_t i = 0; i < search.length(); i++) {
-                if (toupper(channelDetails.name[i]) != toupper(search[i])) { // If not match
-                    match = false;
-                    break;
-                }
-            }
+            // Make lower-case, and searchable
+            std::string channelName = channelDetails.name;
+            for (uint8_t i = 0; i < channelName.length(); i++)
+                channelName.at(i) = tolower(channelName.at(i));
 
-            if (match) {
+            // Check if match
+            if (channelName.find(search) != std::string::npos) {
                 Recipient r;
                 r.label = channelDetails.name;
                 r.index = i;
@@ -116,21 +109,14 @@ void InkCore::SendMessageApplet::populateRecipients(uint32_t limit)
     // Add any matching contacts
     ContactInfo contact;
     for (uint32_t i = 0; the_mesh.getContactByIdx(i, contact) && recipients.size() < limit; i++) {
-        // Ignore if name shorter than search term
-        if (strlen(contact.name) < search.length())
-            continue;
 
-        // Check if contact matches search string (case insensitive)
-        bool match = true;
-        for (uint8_t i = 0; i < search.length(); i++) {
-            if (toupper(contact.name[i]) != toupper(search[i])) { // If not match
-                match = false;
-                break;
-            }
-        }
+        // Make lower-case, and searchable
+        std::string contactName = contact.name;
+        for (uint8_t i = 0; i < contactName.length(); i++)
+            contactName.at(i) = tolower(contactName.at(i));
 
-        // If match
-        if (match) {
+        // Check if match
+        if (contactName.find(search) != std::string::npos) {
             Recipient r;
             r.label = contact.name;
             r.index = i;
@@ -304,6 +290,9 @@ int32_t InkCore::SendMessageApplet::runOnce()
     // Decide where the input should be sent
     switch (state) {
     case STATE::RECIPIENT_SELECT:
+        // Make search string lower-case, so we can match case-insensitive
+        for (uint32_t i = 0; i < input.length(); i++)
+            input.at(i) = tolower(input.at(i));
         search.append(input);
         break;
 
