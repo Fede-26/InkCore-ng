@@ -3,16 +3,18 @@
 #include "Mesh.h"
 
 // This block of memory will be modified by the patcher tool
-const uint8_t blob[4 + 4 + 4 + 10952] = "INKCORE_PATCHER_MAGIC_STRING123";
+volatile const uint8_t blob[4 + 4 + 4 + 10952] = "INKCORE_PATCHER_MAGIC_STRING123";
 
 // Get an int32_t val from the blob
 // Used for post-build customization
-int32_t getInt32(const uint8_t *addr)
+int32_t getInt32(volatile const uint8_t *addr)
 {
     // Having absolutely no luck wrangling pointers, so we'll just work with bytes manually
-    int32_t val = 0;
-    for (uint8_t i = 0; i < 4; i++)
-        val |= pgm_read_byte(addr + i) << (i * 8);
+    volatile int32_t val = 0;
+    for (uint8_t i = 0; i < 4; i++) {
+        volatile int32_t byteval = pgm_read_byte(addr + i);
+        val |= byteval << (i * 8);
+    }
 
     return val;
 }
@@ -63,5 +65,5 @@ int32_t getCustomMapSize()
 // Post build customization: address of bitmap data for basemap image
 const uint8_t *getCustomMapXBM()
 {
-    return blob + 12;
+    return const_cast<const uint8_t *>(blob + 12);
 }
