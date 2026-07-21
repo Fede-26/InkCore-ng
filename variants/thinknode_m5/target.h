@@ -10,10 +10,7 @@
 #include <helpers/SensorManager.h>
 #include <helpers/sensors/EnvironmentSensorManager.h>
 #include <helpers/sensors/LocationProvider.h>
-#ifdef DISPLAY_CLASS
-  #include <helpers/ui/GxEPDDisplay.h>
-  #include <helpers/ui/MomentaryButton.h>
-#endif
+#include <helpers/BaseSerialInterface.h>
 
 extern ThinknodeM5Board board;
 extern WRAPPER_CLASS radio_driver;
@@ -29,5 +26,5 @@ extern PCA9557 expander;
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
 
-
+void inkcore_init(BaseSerialInterface *serial);
  

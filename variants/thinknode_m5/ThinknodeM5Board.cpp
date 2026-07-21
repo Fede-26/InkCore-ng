@@ -20,6 +20,9 @@ void ThinknodeM5Board::begin() {
   }
 
   void ThinknodeM5Board::enterDeepSleep(uint32_t secs, int pin_wake_btn) {
+    assert(rtc_gpio_is_valid_gpio((gpio_num_t)PIN_USER_BTN));
+    rtc_gpio_hold_en((gpio_num_t) PIN_USER_BTN);
+    esp_sleep_enable_ext0_wakeup((gpio_num_t) PIN_USER_BTN, LOW);
     esp_deep_sleep_start();
   }
 

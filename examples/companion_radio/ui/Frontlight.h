@@ -31,6 +31,8 @@ class Frontlight
   private:
     Frontlight() {} // Constructor made private: force use of getInstance
 
+    void write(uint8_t pin, bool val);
+
     uint8_t pin = -1;
     bool logicActive = HIGH; // Is light active HIGH or active LOW
 
