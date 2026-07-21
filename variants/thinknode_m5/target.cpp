@@ -115,8 +115,9 @@ void inkcore_init(BaseSerialInterface *serial) {
   frontlight->setPin(EXP_PIN_BACKLIGHT);
 
   // Applets
-  ui->addApplet(STR_GROUPCHANNEL " 0", new InkCore::ThreadedMessageApplet(0), true, true, 0);
-  ui->addApplet(STR_GROUPCHANNEL " 1", new InkCore::ThreadedMessageApplet(1), false, true);
+  ui->addApplet(STR_GROUPCHANNEL " 0", new InkCore::ThreadedMessageApplet(), true, true, 0);
+  ui->addApplet(STR_GROUPCHANNEL " 1", new InkCore::ThreadedMessageApplet(), false, true);
+  ui->addApplet(STR_GROUPCHANNEL " 2", new InkCore::ThreadedMessageApplet(), false, true);
   ui->addApplet(STR_APPLET_CONTACTMSG, new InkCore::ContactMessageApplet, true, true);
   ui->addApplet(STR_APPLET_CHANNELMSG, new InkCore::ChannelMessageApplet, false, true);
   ui->addApplet(STR_APPLET_MESSAGES, new InkCore::AllMessageApplet, false, false);

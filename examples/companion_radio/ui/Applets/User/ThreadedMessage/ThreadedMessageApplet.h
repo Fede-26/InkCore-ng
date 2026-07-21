@@ -26,8 +26,7 @@ class Applet;
 class ThreadedMessageApplet : public Applet
 {
   public:
-    explicit ThreadedMessageApplet(uint8_t channelIndex);
-    ThreadedMessageApplet() = delete;
+    ThreadedMessageApplet();
 
     void onRender() override;
     void onChannelMessage(const mesh::GroupChannel &channel, mesh::Packet *pkt, uint32_t timestamp, std::string sender,
@@ -46,7 +45,7 @@ class ThreadedMessageApplet : public Applet
     */
 
     MessageStore *store; // Messages, held in RAM for use, ready to save to flash on shutdown
-    uint8_t channelIndex = 0;
+    uint8_t channelIndex = 0xFF;
 };
 
 } // namespace InkCore

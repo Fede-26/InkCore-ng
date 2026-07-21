@@ -2,6 +2,8 @@
 
 #include "MyMesh.h"
 
+#include "assert.h"
+
 /* Message persistence is mothballed
 // Hard limits on how much message data to write to flash
 // Avoid filling the storage if something goes wrong
@@ -10,8 +12,27 @@ constexpr uint8_t MAX_MESSAGES_SAVED = 10;
 constexpr uint32_t MAX_MESSAGE_SIZE = 250;
 */
 
-InkCore::ThreadedMessageApplet::ThreadedMessageApplet(uint8_t channelIndex) : channelIndex(channelIndex)
+InkCore::ThreadedMessageApplet::ThreadedMessageApplet()
 {
+    // Attempt to find next channel in sequence
+    // This is because MeshCore doesn't adjust indexes when a channel is deleted
+    // If channel 1 is deleted, channel 2 will remain at index 2, and channel 1 will be empty
+    ChannelDetails channelDetails;
+    bool found = false;
+    static uint8_t channelSearch = 0;
+    for (/* channelSearch */; channelSearch < MAX_GROUP_CHANNELS; channelSearch++) {
+        the_mesh.getChannel(channelSearch, channelDetails);
+        if (channelDetails.name[0]) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found) {
+        channelIndex = channelSearch;
+        channelSearch++; // Increment, so next instance of ThreadedMessageApplet will start searching from next channel
+    }
+
     // Create the message store (RAM only)
     store = new MessageStore("ch" + to_string(channelIndex));
 }
