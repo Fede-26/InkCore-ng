@@ -43,7 +43,7 @@ void InkCore::NearbyApplet::onRender()
         if (!contact)
             continue;
 
-        drawCard(cursorY, contact, ob.snr);
+        drawCard(cursorY, contact, ob.signal);
 
         // Move down, ready to draw next line
         cursorY += lh + pad;
@@ -54,13 +54,13 @@ void InkCore::NearbyApplet::onRender()
     }
 }
 
-void InkCore::NearbyApplet::drawCard(int16_t cardY, ContactInfo *contact, float snr)
+void InkCore::NearbyApplet::drawCard(int16_t cardY, ContactInfo *contact, SignalStrength signal)
 {
     const uint16_t lh = getLineHeight();
     const uint16_t dividerX = (width() - 1) - getUTF8Width("XXXkm");
 
     // Mobile phone style indicator
-    drawSignalIndicator(0, cardY + 1, lh * 1.5, lh, snr); // +1 fudge factor: aligns better with the center of most chars
+    drawSignalIndicator(0, cardY + 1, lh * 1.5, lh, signal); // +1 fudge factor: aligns better with the center of most chars
 
     // Restrict drawing, to keep a region free for the distance values
     // Only if both we and node have position
@@ -96,7 +96,7 @@ void InkCore::NearbyApplet::drawCard(int16_t cardY, ContactInfo *contact, float 
 // Draw element: a "mobile phone" style signal indicator
 // We will calculate values as floats, then "rasterize" at the last moment, relative to x and w, etc
 // This prevents issues with premature rounding when rendering tiny elements
-void InkCore::NearbyApplet::drawSignalIndicator(int16_t x, int16_t y, uint16_t w, uint16_t h, float snr)
+void InkCore::NearbyApplet::drawSignalIndicator(int16_t x, int16_t y, uint16_t w, uint16_t h, SignalStrength signal)
 {
 
     /*
@@ -127,9 +127,6 @@ void InkCore::NearbyApplet::drawSignalIndicator(int16_t x, int16_t y, uint16_t w
     float barW = (1.0 - (paddingW + ((barCount - 1) * gutterW) + paddingW)) / barCount;
     float barHMax = 1.0 - (paddingH + paddingH);
 
-    // Interpret the SNR
-    SignalStrength strength = getSignalStrength(snr);
-
     int16_t rBot = 0;
 
     // Draw signal bar rectangles, then placeholder lines once strength reached
@@ -152,7 +149,7 @@ void InkCore::NearbyApplet::drawSignalIndicator(int16_t x, int16_t y, uint16_t w
         rY = rBot - rH; // Realign
 
         // Draw signal bars, until we are displaying the correct "signal strength", then just draw placeholder lines
-        if (i <= strength)
+        if (i <= signal)
             drawRect(rX, rY, rW, rH, BLACK);
         else {
             // Just draw a placeholder line

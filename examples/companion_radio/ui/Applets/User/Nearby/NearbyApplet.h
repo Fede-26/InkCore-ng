@@ -19,8 +19,8 @@ class NearbyApplet : public Applet
     void onNearbyRepeater(ContactInfo &contact) override;
 
   private:
-    void drawCard(int16_t y, ContactInfo *contact, float snr);
-    void drawSignalIndicator(int16_t x, int16_t y, uint16_t w, uint16_t h, float snr);
+    void drawCard(int16_t y, ContactInfo *contact, SignalStrength signal);
+    void drawSignalIndicator(int16_t x, int16_t y, uint16_t w, uint16_t h, SignalStrength signal);
 };
 
 } // namespace InkCore

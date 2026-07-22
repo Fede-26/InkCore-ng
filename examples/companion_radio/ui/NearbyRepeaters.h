@@ -7,6 +7,8 @@
 #pragma once
 
 #include "Concurrency/OSThread.h"
+#include "SignalStrength.h"
+
 #include "Mesh.h"
 #include "helpers/ContactInfo.h"
 
@@ -18,7 +20,7 @@ namespace InkCore
 struct NodeObservation {
     mesh::Identity id;
     uint32_t timestamp = 0; // By our clock
-    float snr;
+    SignalStrength signal = SignalStrength::SIGNAL_UNKNOWN;
 };
 
 class NearbyRepeaters : OSThread

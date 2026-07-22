@@ -55,32 +55,70 @@ void InkCore::NearbyRepeaters::onPacket(mesh::Packet *packet)
     ContactInfo c;
     bool foundContact = MapUtils::resolvePathHash(&c, hash, hash_size, sensors.node_lat, sensors.node_lon);
 
+    // If no contact, don't use the observation
+    if (!foundContact)
+        return;
+
+    // Check if entry already exists
+    // If so, cache the details, so we can check if any info has changed, requiring a display refresh
+    bool foundEntry = false;
+    SignalStrength cachedSignal = SignalStrength::SIGNAL_UNKNOWN;
+    uint32_t cachedIndex = 0;
+    uint32_t index = 0; // Manually count items, because list, not vector.
+    for (auto it = observations.begin(); it != observations.end(); ++it) {
+        if (it->id.isHashMatch(c.id.pub_key, 3)) {
+            foundEntry = true;
+            cachedSignal = it->signal;
+            cachedIndex = index;
+            break;
+        }
+        index++;
+    }
+
     // Update the list of nearby repeaters (and raise an event)
-    if (foundContact)
-        storeObservation(c, packet->getSNR());
+    storeObservation(c, packet->getSNR());
+
+    // Check if anything changed in the list
+    index = 0; // Manually count items, because list, not vector.
+    for (auto it = observations.begin(); it != observations.end(); ++it) {
+        if (it->id.isHashMatch(c.id.pub_key, 3)) {
+            // Found the new observation in list
+            if (index != cachedIndex || it->signal != cachedSignal) {
+                // Something has changed
+                // Allow applets to react to this event
+                UI::getInstance()->handleNearbyRepeater(c);
+            }
+
+            break;
+        }
+        index++;
+    }
 }
 
 void InkCore::NearbyRepeaters::storeObservation(ContactInfo &contact, float snr)
 {
     // Check (approx) if an entry for this repeater already exists
+    // If so, update it
+    bool existing = false;
     for (auto it = observations.begin(); it != observations.end(); ++it) {
         if (it->id.isHashMatch(contact.id.pub_key, 3)) {
-            // Remove existing entry. We will re-add below
-            observations.erase(it);
+            it->timestamp = the_mesh.getRTCClock()->getCurrentTime();
+            it->signal = getSignalStrength(snr);
+            existing = true;
             break;
         }
     }
 
-    // Add the new entry
-    if (observations.size() < MAX_NEARBY_REPEATER_OBS) {
+    // If we didn't find an existing entry, add a new one
+    if (!existing && observations.size() < MAX_NEARBY_REPEATER_OBS) {
         observations.push_front(NodeObservation());
         observations.front().id = contact.id;
         observations.front().timestamp = the_mesh.getRTCClock()->getCurrentTime();
-        observations.front().snr = snr;
+        observations.front().signal = getSignalStrength(snr);
     }
 
-    // Allow applets to react to this event
-    UI::getInstance()->handleNearbyRepeater(contact);
+    // Sort the collection by strength
+    observations.sort([](const NodeObservation &a, const NodeObservation &b) -> bool { return (a.signal > b.signal); });
 }
 
 // Periodically purge old observations
@@ -96,6 +134,12 @@ int32_t InkCore::NearbyRepeaters::runOnce()
                                   });
     observations.erase(toErase, observations.end());
     uint8_t sizeAfter = observations.size();
+
+    if (sizeAfter != sizeBefore) {
+        // Something has changed
+        // Redraw to update any details which are now invalid
+        UI::getInstance()->forceUpdate();
+    }
 
     return PURGE_MS;
 }
