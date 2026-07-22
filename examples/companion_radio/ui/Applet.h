@@ -17,6 +17,7 @@
 #include "./AppletFont.h"
 #include "./EInk/EInk.h"
 #include "./Persistence.h"
+#include "./SignalStrength.h"
 #include "./Tile.h"
 #include "./UI.h"
 
@@ -41,16 +42,6 @@ class Applet : public U8G2GFX
         LEFT,
         RIGHT,
         CENTER,
-    };
-
-    // An easy-to-understand interpretation of SNR
-    // Calculate with Applet::getSignalStrength
-    enum SignalStrength : int8_t {
-        SIGNAL_UNKNOWN = -1,
-        SIGNAL_NONE,
-        SIGNAL_BAD,
-        SIGNAL_FAIR,
-        SIGNAL_GOOD,
     };
 
     Applet();
@@ -150,7 +141,6 @@ class Applet : public U8G2GFX
                   Color color = BLACK); // Draw the InkCore logo
 
     // std::string hexifyNodeNum(NodeNum num);                    // Style as !0123abdc
-    SignalStrength getSignalStrength(float snr);      // Interpret SNR as an easy to understand value
     std::string getTimeString(uint32_t epochSeconds); // Human readable
     std::string getTimeString();                      // Current time, human readable
     uint32_t applyTimeZone(uint32_t epochSeconds);    // Convert time from UTC to our saved time zone
