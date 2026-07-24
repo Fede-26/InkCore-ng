@@ -52,11 +52,36 @@ int32_t InkCore::GPSInfo::runOnce()
         const double lon = lp->getLongitude() / 1E6;
         const double alt = lp->getAltitude() / 1000.0;
 
+        // Lost fix
+        // =========
+
+        // Check if just lost GPS lock
+        // Delay reacting to this
+        if (hadFix && !hasFix) {
+            lostFix = true;
+            lostFixMs = now;
+            hadFix = false;
+        }
+
+        // Check if lost GPS more than 3 seconds ago
+        // "Debouncing"
+        // Workaround for Elecrow ThinkNode M5 GPS, which reports lost fix every second??
+        if (lostFix && now - lostFixMs > 3 * 1000UL) {
+            lostFix = false;
+            update = true;
+        }
+
+        // Got fix
+        // ========
+
         // Check if lost or found GPS lock
         if (hasFix != hadFix) {
             update = true;
-            hadFix = hasFix;
+            hadFix = true;
         }
+
+        // Values changed
+        // ==============
 
         // Rate limit updating the remaining values
         const bool tooSoonForUpdate = (now - prevUpdateMs < 60 * 1000UL);

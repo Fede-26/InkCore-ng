@@ -30,11 +30,13 @@ class GPSInfo : public Applet, public OSThread
     bool wasSwitchOn = false;  // Whether GPS hardware switch was on when runOnce last ran
     bool wasAppOn = false;     // Whether GPS enable prefs was on when runOnce last ran
     bool hadFix = false;       // Whether the GPS had a fix when runOnce last ran
+    bool lostFix = false;      // If GPS lost fix, but too soon to update. "Debouncing"..
     uint32_t prevSats = 0;     // Count of satellites when runOnce last ran
     double prevLat = 0;        // Latitude when runOnce last ran
     double prevLon = 0;        // Longitude when runOnce last ran
     double prevAlt = 0;        // Altitude when runOnce last run
     uint32_t prevUpdateMs = 0; // When the display was last updated
+    uint32_t lostFixMs = 0;    // When GPS lost fix. For "debouncing".
 
     LocationProvider *lp; // For accessing GPS info
 };
