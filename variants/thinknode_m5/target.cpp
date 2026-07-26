@@ -152,12 +152,12 @@ void inkcore_init(BaseSerialInterface *serial) {
   buttons->setWiring(1, PIN_BUTTON2);
   buttons->setTiming(1, 50, 500); // 500ms before latch
   buttons->setHandlerDown(1, [frontlight]() { frontlight->peek(); });
-  buttons->setHandlerLongPress(1, [frontlight, buzzer]() {
-    buzzer->peepHigh();
+  buttons->setHandlerLongPress(1, [ui, buzzer, frontlight]() {
+    if(ui->persistence->settings.optionalFeatures.keyTone) buzzer->peepHigh();
     frontlight->latch();
   });
-  buttons->setHandlerShortPress(1, [frontlight, buzzer]() {
-    buzzer->peep();
+  buttons->setHandlerShortPress(1, [ui, buzzer, frontlight]() {
+    if(ui->persistence->settings.optionalFeatures.keyTone) buzzer->peep();
     frontlight->off();
   });
 

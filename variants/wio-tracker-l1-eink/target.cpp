@@ -131,8 +131,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   buttons->setWiring(0, PIN_BUTTON1);
   buttons->setTiming(0, 0, 500);
   buttons->setHandlerLongPress(0, [ui, buzzer]() { 
-    if(ui->persistence->settings.optionalFeatures.keyTone)
-      buzzer->peepHigh();
+    if(ui->persistence->settings.optionalFeatures.keyTone) buzzer->peepHigh();
     ui->shutdown(); 
   });
 
