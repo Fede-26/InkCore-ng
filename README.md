@@ -1,6 +1,11 @@
 # InkCore
 MeshCore-based, BLE-companion firmware for small E-Ink devices.  
 
+<p float="left">
+  <img src="docs/m1.png" width="30%" />
+  <img src="docs/m5.png" width="30%" />
+</p>
+
 ## Features
 * Configurable selection of applets
 * Emoji
@@ -10,9 +15,10 @@ MeshCore-based, BLE-companion firmware for small E-Ink devices.
 
 ## Supported Devices
 
-As of v1.16.1:
+As of v1.16.2:
 
 * Elecrow ThinkNode M1
+* Elecrow ThinkNode M5
 * LilyGo T-Echo
 * LilyGo T3S3 EPaper
 * Heltec MeshPocket
@@ -23,11 +29,11 @@ As of v1.16.1:
 
 ## Installation
 
-Download the release zip for your device: https://codeberg.org/todd-herbert/InkCore/releases
+Download the *InkCore Customization Tool* to generate firmware for your device. Alternatively, use one of the ready-to-go generic firmware files.
 
 ### NRF52 Devices
 
-Visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</a>, select "Custom Firmware", and upload the `-ota.zip` file.
+Connect to computer, double press your device's reset button, then drag the `.uf2` file into the removable drive which appears.
 
 
 ### ESP32 Devices
@@ -38,13 +44,12 @@ Place the device into firmware download mode:
 * Press and release the reset button
 * Release the `BOOT` / `PRG` button
 
-Then visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</a>, select "Custom Firmware", and upload either the `-merged.bin` file (new install), or the `.bin` file (update) from the downloaded zip.
+Then visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</a>, select "Custom Firmware", and upload the `.bin` file.
 
 ## Planned Features
-* UI Translation (crowd-sourced?)
-* BaseMap image
-* Support for more devices
 * DIY builds (ProMicro or T114 + WeAct)
+* UI translation to other languages (PRs open!)
+* Inverted "light-on-dark" color mode
 
 ## License
 InkCore firmware components are released under the GNU General Public License v3.0. Different licenses may apply to some components / dependencies.
