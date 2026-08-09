@@ -10,10 +10,12 @@ Responsible for managing which applets are shown, and their sizes / positions
 #include "./Tile.h"
 #include "./UI.h"
 
+#include "target.h"
+
 namespace InkCore
 {
 
-class WindowManager
+class WindowManager : public OSThread
 {
   public:
     WindowManager();
@@ -47,16 +49,21 @@ class WindowManager
     void addSystemApplet(const char *name, SystemApplet *applet, Tile *tile);
     void createSystemApplets(); // Instantiate the system applets
     void placeSystemTiles();    // Assign manual positions to (most) system applets
-
-    void createUserApplets(); // Activate user's selected applets
-    void createUserTiles();   // Instantiate enough tiles for user's selected layout
+    void createUserApplets();   // Activate user's selected applets
+    void createUserTiles();     // Instantiate enough tiles for user's selected layout
     void assignUserAppletsToTiles();
     void placeUserTiles(); // Automatically place tiles, according to user's layout
     void refocusTile();    // Ensure focused tile has a valid applet
 
+    int32_t runOnce();        // Periodically check for invalid timestamps / distances
     void findOrphanApplets(); // Find any applets left-behind when layout changes
 
     std::vector<Tile *> userTiles; // Tiles which can host user applets
+
+    LocationProvider *lp; // For accessing GPS info
+    uint32_t prevRefreshTimestampMs = 0;
+    float prevRefreshLat = 0.0;
+    float prevRefreshLon = 0.0;
 
     // For convenience
     UI *ui = nullptr;

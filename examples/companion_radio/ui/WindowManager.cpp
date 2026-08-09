@@ -11,14 +11,24 @@
 #include "./Applets/System/QueueIcon/QueueIconApplet.h"
 #include "./Applets/System/SendMessage/SendMessageApplet.h"
 #include "./Applets/System/Timezone/TimezoneApplet.h"
+#include "MapUtils.h"
+#include "MyMesh.h"
 
 #include <assert.h>
 
-InkCore::WindowManager::WindowManager()
+InkCore::WindowManager::WindowManager() : OSThread("WindowManager")
 {
     // Convenient references
     ui = UI::getInstance();
     settings = &ui->persistence->settings;
+
+    // Attempt to get the LocationProvider instance, for accessing info about the gps
+    lp = sensors.getLocationProvider();
+
+    // Set interval and start thread
+    // Will check if times or distances become invalid
+    OSThread::setIntervalFromNow(5 * 60 * 1000UL);
+    OSThread::enabled = true;
 }
 
 // Register a user applet with InkCore
@@ -605,4 +615,38 @@ void InkCore::WindowManager::findOrphanApplets()
         if (!foundOwner)
             a->sendToBackground();
     }
+}
+
+// Runs periodically
+// Checks for invalidated distances / timestamps
+int32_t InkCore::WindowManager::runOnce()
+{
+    bool shouldUpdate = false;
+    uint32_t now = the_mesh.getRTCClock()->getCurrentTime();
+
+    // To ensure timestamps remain up to date
+    if (now - prevRefreshTimestampMs > 6 * 60 * 1000UL) { // Every six hours
+        prevRefreshTimestampMs = now;
+        shouldUpdate = true;
+    }
+
+    // To update distances, in case node moves
+    if (lp->isValid()) {
+        float lat = lp->getLatitude() / 1E6;
+        float lon = lp->getLongitude() / 1E6;
+
+        float distance = MapUtils::latLongToMeter(lat, lon, prevRefreshLat, prevRefreshLon);
+
+        // If more than 500m difference
+        if (distance > 500) {
+            prevRefreshLat = lat;
+            prevRefreshLon = lon;
+            shouldUpdate = true;
+        }
+    }
+
+    if (shouldUpdate)
+        ui->forceUpdate();
+
+    return OSThread::interval; // Set in constructor
 }
