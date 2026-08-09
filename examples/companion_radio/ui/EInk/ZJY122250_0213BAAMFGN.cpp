@@ -26,7 +26,10 @@ void ZJY122250_0213BAAMFGN::configWaveform()
     case FULL:
     default:
         sendCommand(0x3C); // Border waveform:
-        sendData(0x01);    // Follow LUT 1 (blink same as white pixels)
+        if (borderColor == BorderColor::BLACK)
+            sendData(0x00); // Follow LUT 0 (black pixels)
+        else
+            sendData(0x01); // Follow LUT 1 (blink same as white pixels)
         break;
     }
 

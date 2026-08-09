@@ -112,7 +112,8 @@ class UI
     void toggleBatteryIcon();
     void shutdown(); // Safe shutdown. Call this.
     void reboot();
-    void erase(); // Remove InkCore's prefs and data
+    void erase();                  // Remove InkCore's prefs and data
+    void invertColor(bool invert); // If true, draws white text on black bg
 
     // Updating the display
     // - called by various UI components

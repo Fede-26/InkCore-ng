@@ -48,6 +48,8 @@ class Renderer : public OSThread
     uint16_t width();
     uint16_t height();
 
+    void invertColor(bool invert);
+
   private:
     // Make attempts to render / update, once triggered by requestUpdate or forceUpdate
     int32_t runOnce() override;

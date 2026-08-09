@@ -70,7 +70,12 @@ void DEPG0213BNS800::configWaveform()
 
     case FULL:
     default:
-        // From OTP memory
+        sendCommand(0x3C); // Border waveform:
+        if (borderColor == BorderColor::BLACK)
+            sendData(0x04); // Screen border should follow LUT0 waveform (actively drive pixels black);
+        else
+            sendData(0x05); // Screen border should follow LUT1 waveform (actively drive pixels white)
+        // LUT from OTP memory
         break;
     }
 }

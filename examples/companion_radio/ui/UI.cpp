@@ -318,6 +318,11 @@ void InkCore::UI::erase()
     clearFlashData();
 }
 
+void InkCore::UI::invertColor(bool invert)
+{
+    renderer->invertColor(invert);
+}
+
 // An applet asking for the display to be updated
 // This does not occur immediately
 // Instead, rendering is scheduled ASAP, for the next Renderer::runOnce call

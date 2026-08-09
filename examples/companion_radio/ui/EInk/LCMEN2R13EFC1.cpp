@@ -194,11 +194,17 @@ void LCMEN213EFC1::configFull()
              | 1 << 0  // Reset: no
     );
 
-    sendCommand(0x50);     // VCOM and data interval setting register
-    sendData(0b10 << 6     // Border driven white
-             | 0b11 << 4   // Invert image colors: no
-             | 0b0111 << 0 // Interval between VCOM on and image data (default)
-    );
+    sendCommand(0x50); // VCOM and data interval setting register
+    if (borderColor == BorderColor::BLACK)
+        sendData(0b01 << 6     // Border driven black
+                 | 0b11 << 4   // Invert image colors: no
+                 | 0b0111 << 0 // Interval between VCOM on and image data (default)
+        );
+    else
+        sendData(0b10 << 6     // Border driven white
+                 | 0b11 << 4   // Invert image colors: no
+                 | 0b0111 << 0 // Interval between VCOM on and image data (default)
+        );
 }
 
 void LCMEN213EFC1::configFast()

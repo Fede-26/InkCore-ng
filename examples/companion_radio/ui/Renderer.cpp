@@ -52,6 +52,11 @@ void InkCore::Renderer::setDisplayResilience(uint8_t fastPerFull, float stressMu
 
 void InkCore::Renderer::begin()
 {
+    // If white-on-black, tell driver to use a black border
+    // May not be implemented for all drivers
+    if (settings->invertColor)
+        driver->setBorderColor(Drivers::EInk::BorderColor::BLACK);
+
     forceUpdate(Drivers::EInk::UpdateTypes::FULL, false);
 }
 
@@ -220,12 +225,12 @@ void InkCore::Renderer::render(bool async)
         renderPlaceholders();
         renderSystemApplets();
 
-        /*         // Invert Buffer if set by user
-                if (config.display.displaymode == meshtastic_Config_DisplayConfig_DisplayMode_INVERTED) {
-                    for (size_t i = 0; i < imageBufferWidth * imageBufferHeight; ++i) {
-                        imageBuffer[i] = ~imageBuffer[i];
-                    }
-                } */
+        // Invert Buffer if set by user
+        if (settings->invertColor) {
+            for (size_t i = 0; i < imageBufferWidth * imageBufferHeight; ++i) {
+                imageBuffer[i] = ~imageBuffer[i];
+            }
+        }
 
         // Tell display to begin process of drawing new image
         driver->update(imageBuffer, updateType);
@@ -426,4 +431,15 @@ void InkCore::Renderer::renderPlaceholders()
     uint32_t stop = millis();
     MESH_DEBUG_PRINTLN("Placeholders took %dms to render", stop - start);
 #endif
+}
+
+void InkCore::Renderer::invertColor(bool invert)
+{
+    settings->invertColor = invert;
+    if (invert)
+        driver->setBorderColor(EInk::BorderColor::BLACK);
+    else
+        driver->setBorderColor(EInk::BorderColor::WHITE);
+
+    forceUpdate(Drivers::EInk::UpdateTypes::FULL); // Full refresh because partial may not drive the border
 }

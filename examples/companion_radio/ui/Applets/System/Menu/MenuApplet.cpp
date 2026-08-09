@@ -234,7 +234,8 @@ void InkCore::MenuApplet::execute(MenuItem item)
         */
 
     case TOGGLE_INVERT_COLOR:
-        // Todo
+        ui->invertColor(!settings->invertColor);
+        savePending = true;
         break;
 
     case SHUTDOWN:
@@ -385,12 +386,10 @@ void InkCore::MenuApplet::showPage(MenuPage page)
                                  &settings->optionalFeatures.notifications));
         */
 
+        items.push_back(
+            MenuItem(STR_INVERTCOLOR, MenuAction::TOGGLE_INVERT_COLOR, MenuPage::DISPLAY_OPTIONS, &settings->invertColor));
         items.push_back(MenuItem(STR_BATICON, MenuAction::TOGGLE_BATTERY_ICON, MenuPage::DISPLAY_OPTIONS,
                                  &settings->optionalFeatures.batteryIcon));
-        /*
-        items.push_back(MenuItem(STR_INVERTCOLOR, MenuAction::TOGGLE_INVERT_COLOR, MenuPage::DISPLAY_OPTIONS));
-        */
-
         items.push_back(
             MenuItem(STR_24HCLOCK_ABRV, MenuAction::TOGGLE_24H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twentyFourHourTime));
 

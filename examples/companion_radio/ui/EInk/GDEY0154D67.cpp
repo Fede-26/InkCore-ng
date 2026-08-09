@@ -18,7 +18,10 @@ void GDEY0154D67::configScanning()
 void GDEY0154D67::configWaveform()
 {
     sendCommand(0x3C); // Border waveform:
-    sendData(0x05);    // Screen border should follow LUT1 waveform (actively drive pixels white)
+    if (borderColor == BorderColor::BLACK)
+        sendData(0x04); // Screen border should follow LUT0 waveform (actively drive pixels black);
+    else
+        sendData(0x05); // Screen border should follow LUT1 waveform (actively drive pixels white)
 
     sendCommand(0x18); // Temperature sensor:
     sendData(0x80);    // Use internal temperature sensor to select an appropriate refresh waveform

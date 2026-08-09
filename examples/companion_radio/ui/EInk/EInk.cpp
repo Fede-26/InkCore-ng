@@ -83,3 +83,8 @@ void EInk::await()
         yield();
     }
 }
+
+void EInk::setBorderColor(BorderColor bc)
+{
+    borderColor = bc;
+}

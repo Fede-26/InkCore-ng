@@ -55,7 +55,10 @@ void DEPG0290BNS800::configWaveform()
     switch (updateType) {
     case FAST:
         sendCommand(0x3C); // Border waveform:
-        sendData(0x60);    // Actively hold screen border during update
+        if (borderColor == BorderColor::BLACK)
+            sendData(0x50); // VSH1
+        else
+            sendData(0x60); // VSL
 
         sendCommand(0x32);                    // Write LUT register from MCU:
         sendData(LUT_FAST, sizeof(LUT_FAST)); // (describes operation for a FAST refresh)
@@ -63,7 +66,12 @@ void DEPG0290BNS800::configWaveform()
 
     case FULL:
     default:
-        // From OTP memory
+        sendCommand(0x3C); // Border waveform:
+        if (borderColor == BorderColor::BLACK)
+            sendData(0x04); // Screen border should follow LUT0 waveform (actively drive pixels black);
+        else
+            sendData(0x05); // Screen border should follow LUT1 waveform (actively drive pixels white)
+        // Load LUT from OTP memory
         break;
     }
 }

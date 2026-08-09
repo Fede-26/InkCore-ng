@@ -24,12 +24,15 @@ class EInk : private OSThread
         FAST = 1 << 1, // "Partial Refresh"
     };
 
+    enum class BorderColor : uint16_t { BLACK, WHITE };
+
     EInk(uint16_t width, uint16_t height, UpdateTypes supported);
     virtual void begin(SPIClass *spi, uint8_t pin_dc, uint8_t pin_cs, uint8_t pin_busy, uint8_t pin_rst = -1) = 0;
     virtual void update(uint8_t *imageData, UpdateTypes type) = 0; // Change the display image
     void await();                                                  // Wait for an in-progress update to complete before proceeding
     bool supports(UpdateTypes type);                               // Can display perform a certain update type
     bool busy() { return updateRunning; }                          // Display able to update right now?
+    void setBorderColor(BorderColor bc);
 
     const uint16_t width; // Public so that NicheGraphics implementations can access. Safe because const.
     const uint16_t height;
@@ -39,6 +42,7 @@ class EInk : private OSThread
     virtual bool isUpdateDone() = 0;                                 // Check once if update finished
     virtual void finalizeUpdate() {}                                 // Run any post-update code
     bool failed = false;                                             // If an error occurred during update
+    BorderColor borderColor = BorderColor::WHITE;
 
   private:
     int32_t runOnce() override; // Repeated checking if update finished
