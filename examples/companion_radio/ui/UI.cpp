@@ -170,22 +170,6 @@ void InkCore::UI::handlePacket(mesh::Packet *packet)
     events->onPacket(packet); // Offer to applets
 }
 
-// Call this when we receive data directed to us (onPeerDataRecv)
-// We're not intending to actually parse this packet, just react to its arrival
-// Includes contact messages
-void InkCore::UI::handlePeerData(mesh::Packet *packet, uint8_t type, ContactInfo &from)
-{
-    events->onPeerData(packet, type, from);
-}
-
-// Call this when we receive data directed to us (onGroupDataRecv)
-// We're not intending to actually parse this packet, just react to its arrival
-// Includes channel messages
-void InkCore::UI::handleGroupData(mesh::Packet *packet, uint8_t type, const mesh::GroupChannel &channel)
-{
-    events->onGroupData(packet, type, channel);
-}
-
 // Call this when we receive an advert
 void InkCore::UI::handleAdvert(ContactInfo &contact)
 {

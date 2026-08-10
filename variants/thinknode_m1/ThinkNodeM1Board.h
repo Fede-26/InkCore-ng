@@ -49,7 +49,6 @@ public:
     nrf_gpio_cfg_sense_set(PIN_BUTTON2, NRF_GPIO_PIN_SENSE_LOW);
 
     // power off board
-    sd_power_system_off();
-
+    NRF52Board::powerOff();
   }
 };

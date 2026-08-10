@@ -63,7 +63,7 @@ bool InkCore::MapUtils::resolvePathHash(ContactInfo *contact, uint8_t *pathHash,
     }
     // ===================================================
 
-    ContactsIterator iter;
+    ContactsIterator iter = the_mesh.startContactsIterator();
     ContactInfo candidate;
     ContactInfo bestMatch;
     bool foundMatch = false;

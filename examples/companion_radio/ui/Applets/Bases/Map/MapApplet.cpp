@@ -51,7 +51,7 @@ void InkCore::MapApplet::getMapCenter(float *lat, float *lng)
     float zAvg = 0;
 
     // For each contact
-    ContactsIterator iter;
+    ContactsIterator iter = the_mesh.startContactsIterator();
     ContactInfo node;
     while (iter.hasNext(&the_mesh, node)) {
         // Skip if no position
@@ -144,7 +144,7 @@ void InkCore::MapApplet::getMapCenter(float *lat, float *lng)
     float easternmost = lngCenter;
     float westernmost = lngCenter;
 
-    iter = ContactsIterator();
+    iter = the_mesh.startContactsIterator();
     while (iter.hasNext(&the_mesh, node)) {
 
         // Skip if no position
@@ -226,7 +226,7 @@ InkCore::MapApplet::Marker InkCore::MapApplet::calculateMarker(float lat, float 
 bool InkCore::MapApplet::enoughMarkers()
 {
     uint8_t count = 0;
-    ContactsIterator iter;
+    ContactsIterator iter = the_mesh.startContactsIterator();
     ContactInfo node;
     while (iter.hasNext(&the_mesh, node)) {
         // Count node if has position
@@ -294,7 +294,7 @@ void InkCore::MapApplet::calculateMarkers()
     markers.clear();
 
     // For each node in db
-    ContactsIterator iter;
+    ContactsIterator iter = the_mesh.startContactsIterator();
     ContactInfo node;
     while (iter.hasNext(&the_mesh, node)) {
         // Skip if no position
