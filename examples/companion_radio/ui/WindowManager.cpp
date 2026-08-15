@@ -625,7 +625,7 @@ int32_t InkCore::WindowManager::runOnce()
     uint32_t now = the_mesh.getRTCClock()->getCurrentTime();
 
     // To ensure timestamps remain up to date
-    if (now - prevRefreshTimestampMs > 6 * 60 * 1000UL) { // Every six hours
+    if (now - prevRefreshTimestampMs > 6 * 60 * 60 * 1000UL) { // Every six hours
         prevRefreshTimestampMs = now;
         shouldUpdate = true;
     }
