@@ -626,7 +626,7 @@ std::string InkCore::Applet::localizeDistance(uint32_t meters)
     std::string localized;
 
     // Imperial
-    if (false /*todo: setting for imperial units*/) {
+    if (settings->imperialUnits) {
         uint32_t feet = meters * FEET_PER_METER;
         // Distant (miles, rounded)
         if (feet > FEET_PER_MILE / 2) {

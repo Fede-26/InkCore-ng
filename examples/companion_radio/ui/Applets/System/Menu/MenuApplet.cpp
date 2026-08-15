@@ -318,6 +318,11 @@ void InkCore::MenuApplet::execute(MenuItem item)
         the_mesh.advert();
         break;
 
+    case TOGGLE_IMPERIAL_UNITS:
+        settings->imperialUnits = !settings->imperialUnits;
+        savePending = true;
+        break;
+
     default:
         MESH_DEBUG_PRINTLN("WARN: Action not implemented");
     }
@@ -392,6 +397,8 @@ void InkCore::MenuApplet::showPage(MenuPage page)
                                  &settings->optionalFeatures.batteryIcon));
         items.push_back(
             MenuItem(STR_24HCLOCK_ABRV, MenuAction::TOGGLE_24H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twentyFourHourTime));
+        items.push_back(
+            MenuItem(STR_IMPERIAL_UNITS, MenuAction::TOGGLE_IMPERIAL_UNITS, MenuPage::DISPLAY_OPTIONS, &settings->imperialUnits));
 
         items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;

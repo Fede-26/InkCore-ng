@@ -31,6 +31,7 @@ enum MenuAction {
     // TOGGLE_NOTIFICATIONS, -- Mothballed --
     TOGGLE_INVERT_COLOR,
     TOGGLE_24H_CLOCK,
+    TOGGLE_IMPERIAL_UNITS,
     SET_TIMEZONE,
 };
 

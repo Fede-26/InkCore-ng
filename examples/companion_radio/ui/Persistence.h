@@ -22,7 +22,7 @@ class Persistence
 
     // Used to invalidate old settings, if needed
     // Version 0 is reserved for testing, and will always load defaults
-    static constexpr uint32_t SETTINGS_VERSION = 2;
+    static constexpr uint32_t SETTINGS_VERSION = 3;
 
     struct Settings {
         struct Meta {
@@ -126,6 +126,9 @@ class Persistence
 
         // Whether to draw display as light-on-dark, rather than the usual dark-on-light
         bool invertColor = false;
+
+        // Feet and miles rather than meters and km
+        bool imperialUnits = false;
     };
 
     void load();
