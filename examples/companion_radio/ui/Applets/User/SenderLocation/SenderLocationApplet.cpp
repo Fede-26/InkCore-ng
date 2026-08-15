@@ -19,7 +19,12 @@ void InkCore::SenderLocationApplet::onRender()
         const int16_t basemapCenter = mapPx / 2; // Image is square
         const int16_t basemapX = X(0.5) - basemapCenter;
         const int16_t basemapY = Y(0.5) - basemapCenter;
-        drawXBitmap(basemapX, basemapY, getCustomMapXBM(), mapPx, mapPx, BLACK);
+        if (settings->invertColor) {
+            // If display is inverted, we also draw the basemap inverted, so the second inversion returns it to normal
+            fillScreen(BLACK);
+            drawXBitmap(basemapX, basemapY, getCustomMapXBM(), mapPx, mapPx, WHITE);
+        } else
+            drawXBitmap(basemapX, basemapY, getCustomMapXBM(), mapPx, mapPx, BLACK);
     } else {
         // Draw dots indicating position of all nodes
         MapApplet::plotMarkers();
