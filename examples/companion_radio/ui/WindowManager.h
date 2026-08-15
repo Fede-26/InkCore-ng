@@ -26,6 +26,7 @@ class WindowManager : public OSThread
 
     void nextTile(bool reverse = false);
     void openMenu();
+    void closeMenu();
     void composeMessage();
     void nextApplet(bool reverse = false);
     void rotate();

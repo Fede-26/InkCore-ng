@@ -121,6 +121,12 @@ void InkCore::WindowManager::openMenu()
     menu->show(userTiles.at(settings->userTiles.focused));
 }
 
+void InkCore::WindowManager::closeMenu()
+{
+    MenuApplet *menu = (MenuApplet *)ui->getSystemApplet("Menu");
+    menu->sendToBackground();
+}
+
 // Open the message composer, for devices with a keyboard
 void InkCore::WindowManager::composeMessage()
 {

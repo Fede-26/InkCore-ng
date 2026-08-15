@@ -130,6 +130,10 @@ void inkcore_init(BaseSerialInterface *serial) {
   // #0: Aux button, beside joystick
   buttons->setWiring(0, PIN_BUTTON1);
   buttons->setTiming(0, 0, 500);
+  buttons->setHandlerShortPress(0, [ui, buzzer]() {
+    if(ui->persistence->settings.optionalFeatures.keyTone) buzzer->peepHigh();
+    ui->closeMenu();
+  });
   buttons->setHandlerLongPress(0, [ui, buzzer]() { 
     if(ui->persistence->settings.optionalFeatures.keyTone) buzzer->peepHigh();
     ui->shutdown(); 

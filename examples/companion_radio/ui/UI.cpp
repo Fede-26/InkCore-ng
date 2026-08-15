@@ -254,6 +254,11 @@ void InkCore::UI::openMenu()
     windowManager->openMenu();
 }
 
+void InkCore::UI::closeMenu()
+{
+    windowManager->closeMenu();
+}
+
 // Show the SendMessageApplet,
 // which devices with a connected keyboard can use to send a message
 void InkCore::UI::composeMessage()

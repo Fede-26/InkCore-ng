@@ -105,6 +105,7 @@ class UI
     void nextApplet();
     void previousApplet(); // Reverse of nextApplet
     void openMenu();
+    void closeMenu();
     void composeMessage();
     void nextTile();
     void previousTile(); // Reverse of nextTile
