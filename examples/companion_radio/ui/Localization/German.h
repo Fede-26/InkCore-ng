@@ -54,8 +54,8 @@
 #define STR_ROTATE_INPUT "Joystick drehen" // Rotate direction of joystick (or other input)
 #define STR_BATICON "Batterie"             // Small battery-level indicator, in top right of display
 #define STR_INVERTCOLOR "Farbe umkehren"
-#define STR_24HCLOCK_ABRV "24h Mode"            // 23:00 rather than 11:00PM
-#define STR_IMPERIAL_UNITS "Imperial-Einheiten" // Feet & miles instead of meters and km
+#define STR_24HCLOCK_ABRV "24h Mode" // 23:00 rather than 11:00PM
+#define STR_METRIC_UNITS "Metrisch"  // Meters and km rather than feet and miles
 
 #define STR_RECENTADVERTS "Ankündigungen"
 

@@ -55,7 +55,7 @@
 #define STR_BATICON "Battery Icon"         // Small battery-level indicator, in top right of display
 #define STR_INVERTCOLOR "Invert Color"
 #define STR_24HCLOCK_ABRV "24H Clock" // 23:00 rather than 11:00PM
-#define STR_IMPERIAL_UNITS "Miles"    // Feet & miles instead of meters and km
+#define STR_METRIC_UNITS "Metric"     // Meters and km rather than feet and miles
 
 #define STR_RECENTADVERTS "Recent Adverts"
 

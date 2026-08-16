@@ -318,8 +318,8 @@ void InkCore::MenuApplet::execute(MenuItem item)
         the_mesh.advert();
         break;
 
-    case TOGGLE_IMPERIAL_UNITS:
-        settings->imperialUnits = !settings->imperialUnits;
+    case TOGGLE_METRIC_UNITS:
+        settings->metricUnits = !settings->metricUnits;
         savePending = true;
         break;
 
@@ -398,7 +398,7 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         items.push_back(
             MenuItem(STR_24HCLOCK_ABRV, MenuAction::TOGGLE_24H_CLOCK, MenuPage::DISPLAY_OPTIONS, &settings->twentyFourHourTime));
         items.push_back(
-            MenuItem(STR_IMPERIAL_UNITS, MenuAction::TOGGLE_IMPERIAL_UNITS, MenuPage::DISPLAY_OPTIONS, &settings->imperialUnits));
+            MenuItem(STR_METRIC_UNITS, MenuAction::TOGGLE_METRIC_UNITS, MenuPage::DISPLAY_OPTIONS, &settings->metricUnits));
 
         items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;

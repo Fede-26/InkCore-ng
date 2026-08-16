@@ -127,8 +127,8 @@ class Persistence
         // Whether to draw display as light-on-dark, rather than the usual dark-on-light
         bool invertColor = false;
 
-        // Feet and miles rather than meters and km
-        bool imperialUnits = false;
+        // Kilometers rather than miles
+        bool metricUnits = true;
     };
 
     void load();

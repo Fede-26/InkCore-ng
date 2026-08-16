@@ -625,8 +625,22 @@ std::string InkCore::Applet::localizeDistance(uint32_t meters)
     // Resulting string
     std::string localized;
 
+    // Metric
+    if (settings->metricUnits) {
+        // Distant (kilometers, rounded)
+        if (meters >= 500) {
+            localized += to_string((uint32_t)roundf(meters / 1000.0));
+            localized += STR_KILOMETERS_ABRV;
+        }
+        // Nearby (meters)
+        else {
+            localized += to_string(meters);
+            localized += STR_METERS_ABRV;
+        }
+    }
+
     // Imperial
-    if (settings->imperialUnits) {
+    else {
         uint32_t feet = meters * FEET_PER_METER;
         // Distant (miles, rounded)
         if (feet > FEET_PER_MILE / 2) {
@@ -637,20 +651,6 @@ std::string InkCore::Applet::localizeDistance(uint32_t meters)
         else {
             localized += to_string(feet);
             localized += STR_FEET_ABRV;
-        }
-    }
-
-    // Metric
-    else {
-        // Distant (kilometers, rounded)
-        if (meters >= 500) {
-            localized += to_string((uint32_t)roundf(meters / 1000.0));
-            localized += STR_KILOMETERS_ABRV;
-        }
-        // Nearby (meters)
-        else {
-            localized += to_string(meters);
-            localized += STR_METERS_ABRV;
         }
     }
 

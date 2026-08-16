@@ -54,8 +54,8 @@
 #define STR_ROTATE_INPUT "Turni Stirstangon" // Rotate direction of joystick (or other input)
 #define STR_BATICON "Baterion"               // Small battery-level indicator, in top right of display
 #define STR_INVERTCOLOR "Sanĝi Koloron"
-#define STR_24HCLOCK_ABRV "24-horan Tempon"   // Way of displaying time using AM/PM
-#define STR_IMPERIAL_UNITS "Uson-angla Unuoj" // Feet & miles instead of meters and km
+#define STR_24HCLOCK_ABRV "24-horan Tempon" // Way of displaying time using AM/PM
+#define STR_METRIC_UNITS "Metrika"          // Meters and km rather than feet and miles
 
 #define STR_RECENTADVERTS "Nomdissendaĵojn"
 
