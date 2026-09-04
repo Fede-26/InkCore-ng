@@ -25,8 +25,9 @@ NRF52_devices=(TEcho[@] MeshPocket[@] M1[@] L1[@])
 English=("English" "")
 German=("Deutsch" "de_")
 Esperanto=("Esperanto" "eo_")
+Italian=("Italian" "it_")
 
-Languages=(English[@] German[@] Esperanto[@])
+Languages=(English[@] German[@] Esperanto[@] Italian[@])
 
 
 # =============================================================

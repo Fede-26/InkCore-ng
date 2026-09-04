@@ -10,6 +10,7 @@
 #define EN 0
 #define EO 1
 #define DE 2
+#define IT 3
 
 #if INKCORE_LOCALIZATION == EN
 #include "English.h"
@@ -17,6 +18,8 @@
 #include "Esperanto.h"
 #elif INKCORE_LOCALIZATION == DE
 #include "German.h"
+#elif INKCORE_LOCALIZATION == IT
+#include "Italian.h"
 #else
 #include "English.h" // Fallback, so IDE can see the strings during dev
 #endif
