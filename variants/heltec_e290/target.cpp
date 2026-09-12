@@ -11,6 +11,7 @@
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
 #include "Applets/User/Advert/AdvertApplet.h"
 #include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/GPSExtendedInfo/GPSExtendedInfoApplet.h"
 #include "Applets/User/Nearby/NearbyApplet.h"
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
@@ -119,6 +120,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
   ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, false, false); // Disabled by default
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_APPLET_GPSEXTINFO, new InkCore::GPSExtendedInfoApplet, false, false);
 
   // Start running the InkCore UI
   ui->begin();
