@@ -17,6 +17,9 @@ static const double MOVED_ENOUGH = 0.001;
 // 11 gives roughly 3.5 x 2.8 m, and still fits the narrowest panel in fontMedium
 static const uint8_t OLC_DIGITS = 11;
 
+// NUmber of pairs in the Maidenhead locator
+static const uint8_t MAIDENHEAD_PAIRS = 4;
+
 // Label and value blocks we draw
 static const uint8_t BLOCK_COUNT = 2;
 
@@ -98,10 +101,9 @@ void InkCore::GPSExtendedInfoApplet::onRender()
     const double lon = lp->getLongitude() / 1E6;
 
     const std::string plusCode = GeoFormat::toOLC(lat, lon, OLC_DIGITS);
-    const std::string locator = GeoFormat::toMaidenhead(lat, lon);
+    const std::string locator = GeoFormat::toMaidenhead(lat, lon, MAIDENHEAD_PAIRS);
 
-    // The plus code is always the wider of the two
-    const AppletFont fontValue = chooseValueFont(plusCode);
+    const AppletFont fontValue = chooseValueFont(plusCode, locator);
 
     // Center the group vertically, so it doesn't hug the header on a tall tile
     setFont(fontSmall);
@@ -118,8 +120,16 @@ void InkCore::GPSExtendedInfoApplet::onRender()
     printBlock(y, fontValue, STR_MAIDENHEAD, locator);
 }
 
+// How far the value is indented beneath its label
+// Call with the value font already set
+uint16_t InkCore::GPSExtendedInfoApplet::valueIndent()
+{
+    return getLineHeight() / 4;
+}
+
+
 // Largest value font which fits this tile, both down it and across it
-InkCore::AppletFont InkCore::GPSExtendedInfoApplet::chooseValueFont(const std::string &widest)
+InkCore::AppletFont InkCore::GPSExtendedInfoApplet::chooseValueFont(const std::string &plusCode, const std::string &locator)
 {
     // Labels always use the small font to leave more room for the value
     setFont(fontSmall);
@@ -132,14 +142,19 @@ InkCore::AppletFont InkCore::GPSExtendedInfoApplet::chooseValueFont(const std::s
     for (const AppletFont &candidate : candidates) {
         setFont(candidate);
 
+        // Values are drawn indented, so they have less room than the full width of the tile
+        const uint16_t room = (width() > valueIndent()) ? width() - valueIndent() : 0;
+
         const uint16_t needed = (BLOCK_COUNT * (hLabel + getLineHeight())) + ((BLOCK_COUNT - 1) * gap);
-        if (needed <= avail && getUTF8Width(widest.c_str()) <= width())
+        if (needed <= avail && getUTF8Width(plusCode.c_str()) <= room && getUTF8Width(locator.c_str()) <= room)
             return candidate;
     }
 
     // Nothing fits properly and fall back to the smallest font
     return fontSmall;
 }
+
+
 
 // Draw one label + value block, advancing y past it
 void InkCore::GPSExtendedInfoApplet::printBlock(int16_t &y, const AppletFont &fontValue, const char *label,
@@ -150,6 +165,6 @@ void InkCore::GPSExtendedInfoApplet::printBlock(int16_t &y, const AppletFont &fo
     y += getLineHeight();
 
     setFont(fontValue);
-    printAt(getLineHeight() / 4, y, value); // Slight indent, to sit the value under its label
+    printAt(valueIndent(), y, value); // Slight indent, to sit the value under its label
     y += getLineHeight();
 }
