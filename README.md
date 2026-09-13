@@ -63,7 +63,7 @@ Periodically re-adverts your position to nodes within direct range, so companion
 * Sends once you have moved far enough, and now and then when you have not. Distance and both intervals are set in *System > Beacon*
 * Stops after the duration you choose, and on reboot
 * Needs a GPS fix, and location sharing enabled in the phone app
-* A flag in the title bar shows it is running. Hollow: armed, but waiting for a fix
+* A flag in the title bar shows it is running. Hollow: armed, but waiting for a usable fix
 
 ## Planned Features
 * DIY builds (ProMicro or T114 + WeAct)

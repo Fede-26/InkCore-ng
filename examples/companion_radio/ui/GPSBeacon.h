@@ -64,7 +64,8 @@ class GPSBeacon : public OSThread
     bool armed = false;
     bool ready = false;
     bool sentSinceArmed = false;
-    uint8_t missedFixes = 0; // Runs without a fix. A receiver which drops out for a moment shouldn't flicker the icon
+    uint8_t blockedRuns = 0; // Runs unable to transmit. A GPS which drops out for a moment shouldn't flicker the icon
+    uint8_t settledRuns = 0; // Runs able to transmit. A receiver which has just reacquired isn't trusted yet
 
     uint32_t armedAtMs = 0;
     uint32_t lastTxMs = 0;

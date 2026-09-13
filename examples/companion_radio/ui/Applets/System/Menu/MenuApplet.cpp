@@ -777,10 +777,10 @@ void InkCore::MenuApplet::populateBeaconPage()
     GPSBeacon *beacon = GPSBeacon::getInstance();
     const Persistence::Settings::Beacon &cfg = settings->beacon;
 
-    // Arming a beacon which has nothing to transmit would only look like it worked
-    // An armed beacon always keeps its toggle though, or the user couldn't switch it off again
+    // Say what's missing, whether the beacon is running or not: a hollow icon alone doesn't explain itself
+    // Selecting the warning reloads the page, so it doubles as a way to check again
     const GPSBeacon::Blocker blocker = beacon->blocker();
-    if (blocker != GPSBeacon::Blocker::NONE && !beacon->isArmed()) {
+    if (blocker != GPSBeacon::Blocker::NONE) {
         std::string warning = "⚠ ";
         switch (blocker) {
         case GPSBeacon::Blocker::LOCATION_POLICY:
@@ -794,7 +794,11 @@ void InkCore::MenuApplet::populateBeaconPage()
             break;
         }
         items.push_back(MenuItem(warning.c_str(), MenuAction::NO_ACTION, MenuPage::BEACON));
-    } else {
+    }
+
+    // No switching on a beacon which has nothing to transmit: the item isn't there to press
+    // A running beacon keeps its item whatever is wrong, or there'd be no way to switch it off
+    if (blocker == GPSBeacon::Blocker::NONE || beacon->isArmed()) {
         beaconArmed = beacon->isArmed();
         items.push_back(MenuItem(STR_BEACON_ACTIVE, MenuAction::TOGGLE_BEACON, MenuPage::BEACON, &beaconArmed));
     }

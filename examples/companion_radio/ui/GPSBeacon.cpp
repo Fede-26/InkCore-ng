@@ -13,9 +13,14 @@ using namespace InkCore;
 // How often we take a look. Well below the shortest interval on offer, so a move is noticed promptly
 static constexpr uint32_t CHECK_INTERVAL_MS = 60 * 1000UL;
 
-// Runs without a fix before we admit we've lost it
-// The M5's receiver drops out for a moment at a time (see GPSInfo), and the icon shouldn't follow it
-static constexpr uint8_t MISSED_FIXES_ALLOWED = 3;
+// Runs unable to transmit before we admit there's a problem
+// The M5's receiver drops its fix for a moment at a time (see GPSInfo), and the icon shouldn't follow it
+static constexpr uint8_t BLOCKED_RUNS_ALLOWED = 3;
+
+// Runs with a fix before we trust it
+// A receiver which has just reacquired can be badly wrong, and that position would also become
+// the reference for every distance check after it
+static constexpr uint8_t SETTLE_RUNS = 2;
 
 // Values the menu offers, in the order it cycles them
 // Below 25m we'd be reacting to the receiver's own noise rather than to the user walking
@@ -78,7 +83,8 @@ void GPSBeacon::arm()
     armed = true;
     ready = true;
     sentSinceArmed = false;
-    missedFixes = 0;
+    blockedRuns = 0;
+    settledRuns = SETTLE_RUNS; // The fix has been there all along: nothing to settle
     armedAtMs = millis();
 
     // The first advert goes out now: no point making the user wait to find out it works
@@ -117,21 +123,29 @@ int32_t GPSBeacon::runOnce()
         return OSThread::disable();
     }
 
-    // Believe a fix as soon as we see one, but wait a few runs before believing it's gone
-    const bool fix = lp->isEnabled() && lp->isValid();
-    if (fix)
-        missedFixes = 0;
-    else if (missedFixes < MISSED_FIXES_ALLOWED)
-        missedFixes++;
+    // The whole lot, not just the fix: location sharing can be switched off from the app while we run,
+    // and an advert with no position in it is worse than no advert at all
+    if (blocker() == Blocker::NONE) {
+        blockedRuns = 0;
+        if (settledRuns < SETTLE_RUNS)
+            settledRuns++;
+    } else {
+        settledRuns = 0;
+        if (blockedRuns < BLOCKED_RUNS_ALLOWED)
+            blockedRuns++;
+    }
 
-    const bool nowReady = (missedFixes < MISSED_FIXES_ALLOWED);
+    const bool lost = (blockedRuns >= BLOCKED_RUNS_ALLOWED);
+    const bool settled = (settledRuns >= SETTLE_RUNS); // Implies we can transmit: the counter resets whenever we can't
+
+    // The icon rides out a brief dropout, and waits for the receiver to settle before claiming we're back
+    const bool nowReady = ready ? !lost : settled;
     if (nowReady != ready) {
         ready = nowReady;
         updateIcon();
     }
 
-    // Whatever the icon says, we only ever transmit a position we have right now
-    if (!fix)
+    if (!settled)
         return CHECK_INTERVAL_MS;
 
     // First advert of this session
