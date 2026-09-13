@@ -1,5 +1,6 @@
-# InkCore
-MeshCore-based, BLE-companion firmware for small E-Ink devices.  
+# InkCore-ng
+
+This is a fork of [InkCore](https://codeberg.org/todd-herbert/InkCore), a MeshCore-based, BLE-companion firmware for small E-Ink devices. This fork exists to develop new features with the help of AI tools, under full human supervision of every change (see [AI Policy](#ai-policy) below).
 
 <p float="left">
   <img src="docs/m1.png" width="30%" />
@@ -55,4 +56,4 @@ Then visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</
 InkCore firmware components are released under the GNU General Public License v3.0. Different licenses may apply to some components / dependencies.
 
 ## AI Policy
-Strictly no AI tools used in the creation of InkCore.
+This fork is developed with the help of AI tools, but every change is written and reviewed under human supervision — nothing is committed without review. Note that upstream InkCore has the opposite policy ("Strictly no AI tools used in the creation of InkCore"), which is why this work happens in a separate fork rather than being proposed back upstream.
