@@ -19,6 +19,7 @@ enum MenuPage : uint8_t {
     DISPLAY_OPTIONS,
     APPLETS,
     AUTOSHOW,
+    AUX_BUTTON,
     EXIT, // Dismiss the menu applet
 };
 

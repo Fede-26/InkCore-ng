@@ -7,6 +7,7 @@
 #include "./MenuPage.h"
 
 #include "Concurrency/OSThread.h"
+#include "Inputs/ButtonActions.h"
 
 namespace InkCore
 {
@@ -41,9 +42,10 @@ class MenuApplet : public SystemApplet, public OSThread
     void execute(MenuItem item);  // Perform the MenuAction associated with a MenuItem, if any
     void showPage(MenuPage page); // Load and display a MenuPage
 
-    void populateAppletPage();   // Dynamically create MenuItems for toggling loaded applets
-    void populateAutoshowPage(); // Dynamically create MenuItems for selecting which applets can autoshow
-    void populateRecentsPage();  // Create menu items: a choice of values for settings.recentlyActiveSeconds
+    void populateAppletPage();    // Dynamically create MenuItems for toggling loaded applets
+    void populateAutoshowPage();  // Dynamically create MenuItems for selecting which applets can autoshow
+    void populateRecentsPage();   // Create menu items: a choice of values for settings.recentlyActiveSeconds
+    void populateAuxButtonPage(); // Create menu items: one per aux button preset
 
     uint16_t getSystemInfoPanelHeight();
     void drawSystemInfoPanel(int16_t left, int16_t top, uint16_t width,
@@ -95,6 +97,9 @@ class MenuApplet : public SystemApplet, public OSThread
     bool bleEnabled = true;
     bool gpsEnabled = false;
     bool frontlightEnabled = false; // Whether frontlight is kept on once menu closes
+
+    // Checkboxes for the aux button presets. MenuItem::checkState points in here
+    bool auxPresetSelected[Inputs::ButtonActions::PRESET_COUNT] = {false};
 
     bool savePending = false; // Set when InkCore's settings have been updated in RAM, but not yet saved to flash
 };

@@ -11,6 +11,8 @@
 #include "./MessageStore.h"
 #include "./UI.h"
 
+#include "Inputs/ButtonActions.h"
+
 namespace InkCore
 {
 
@@ -22,7 +24,7 @@ class Persistence
 
     // Used to invalidate old settings, if needed
     // Version 0 is reserved for testing, and will always load defaults
-    static constexpr uint32_t SETTINGS_VERSION = 3;
+    static constexpr uint32_t SETTINGS_VERSION = 4;
 
     struct Settings {
         struct Meta {
@@ -93,6 +95,16 @@ class Persistence
             // Whether to allow user to rotate joystick relative to display
             bool inputRotation = false;
         } optionalMenuItems;
+
+        // Behavior of the aux ("function") button
+        // Kept as the actions themselves, not as an index into ButtonActions' presets:
+        // reordering those shouldn't silently change the user's choice
+        struct AuxButton {
+            Inputs::ButtonAction shortPress = Inputs::ButtonAction::LIGHT_PEEK;
+            Inputs::ButtonAction longPress = Inputs::ButtonAction::LIGHT_LATCH;
+
+            uint16_t longPressMs = 500; // How long to hold, before the long press fires
+        } auxButton;
 
         /* Message persistence is mothballed
         // Values are updated by InkCore::Events, as a courtesy to applets
