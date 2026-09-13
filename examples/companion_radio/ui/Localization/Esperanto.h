@@ -67,6 +67,18 @@
 #define STR_AUXACT_MENU "Menuo"      // Aux button action: open the menu
 #define STR_AUXACT_ADVERT "Anonco"   // Aux button action: announce our device to mesh
 
+#define STR_BEACON "Radiofaro"                   // Menu: periodic advert carrying our GPS position
+#define STR_BEACON_ACTIVE "Aktiva"               // Menu: whether the beacon is currently running
+#define STR_BEACON_DISTANCE "Distanco"           // Menu: how far we must move, before adverting again
+#define STR_BEACON_MOVING "Moviĝante"            // Menu: shortest gap between adverts, while we are moving
+#define STR_BEACON_STILL "Senmove"               // Menu: longest gap between adverts, while we are stationary
+#define STR_BEACON_DURATION "Daŭro"              // Menu: how long the beacon runs, before switching itself off
+#define STR_BEACON_NOGPS "GPS estas for"         // Menu: why the beacon can't be switched on
+#define STR_BEACON_NOSHARE "Loko en anonco: for" // Menu: why the beacon can't be switched on. App isn't sharing our position
+#define STR_NEVER "Neniam"                       // A gap between adverts so long that it never comes
+#define STR_MINUTES_ABRV "min"                   // Minutes, unit of time
+#define STR_HOURS_ABRV "h"                       // Hours, unit of time
+
 #define STR_RECENTADVERTS "Nomdissendaĵojn"
 
 #define STR_UNKNOWNCHANNEL "Kanalo Nekonata" // MeshCore group channel

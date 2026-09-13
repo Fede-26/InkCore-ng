@@ -67,6 +67,18 @@
 #define STR_AUXACT_MENU "Menü"      // Aux button action: open the menu
 #define STR_AUXACT_ADVERT "Advert"  // Aux button action: announce our device to mesh
 
+#define STR_BEACON "Bake"                    // Menu: periodic advert carrying our GPS position
+#define STR_BEACON_ACTIVE "Aktiv"            // Menu: whether the beacon is currently running
+#define STR_BEACON_DISTANCE "Distanz"        // Menu: how far we must move, before adverting again
+#define STR_BEACON_MOVING "In Bewegung"      // Menu: shortest gap between adverts, while we are moving
+#define STR_BEACON_STILL "Stillstand"        // Menu: longest gap between adverts, while we are stationary
+#define STR_BEACON_DURATION "Dauer"          // Menu: how long the beacon runs, before switching itself off
+#define STR_BEACON_NOGPS "GPS ist aus"       // Menu: why the beacon can't be switched on
+#define STR_BEACON_NOSHARE "Advert-Ort: aus" // Menu: why the beacon can't be switched on. App isn't sharing our position
+#define STR_NEVER "Nie"                      // A gap between adverts so long that it never comes
+#define STR_MINUTES_ABRV "Min"               // Minutes, unit of time
+#define STR_HOURS_ABRV "Std"                 // Hours, unit of time
+
 #define STR_RECENTADVERTS "Ankündigungen"
 
 #define STR_UNKNOWNCHANNEL "Unbekannter Kanal" // MeshCore group channel

@@ -3,6 +3,7 @@
 
 #include "Buzzer.h"
 #include "Frontlight.h"
+#include "GPSBeacon.h"
 #include "Persistence.h"
 #include "SystemApplet.h"
 #include "UI.h"
@@ -215,6 +216,7 @@ bool ButtonActions::run(ButtonAction action)
         if (inputClaimed())
             return false;
         the_mesh.advert();
+        GPSBeacon::getInstance()->deferNext();
         return true;
     }
 

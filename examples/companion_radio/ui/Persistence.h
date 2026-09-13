@@ -24,7 +24,7 @@ class Persistence
 
     // Used to invalidate old settings, if needed
     // Version 0 is reserved for testing, and will always load defaults
-    static constexpr uint32_t SETTINGS_VERSION = 4;
+    static constexpr uint32_t SETTINGS_VERSION = 5;
 
     struct Settings {
         struct Meta {
@@ -105,6 +105,15 @@ class Persistence
 
             uint16_t longPressMs = 500; // How long to hold, before the long press fires
         } auxButton;
+
+        // Periodic zero-hop advert carrying our position
+        // Whether it is running is deliberately not saved: a beacon shouldn't outlive a reboot
+        struct Beacon {
+            uint16_t thresholdMeters = 50; // How far we must have moved, before it's worth telling anyone
+            uint8_t movingMinutes = 10;    // Shortest gap between adverts
+            uint8_t stillMinutes = 30;     // Longest gap between adverts. 0: say nothing while stationary
+            uint8_t durationHours = 4;     // How long the beacon stays armed
+        } beacon;
 
         /* Message persistence is mothballed
         // Values are updated by InkCore::Events, as a courtesy to applets
