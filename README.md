@@ -13,6 +13,9 @@ This is a fork of [InkCore](https://codeberg.org/todd-herbert/InkCore), a MeshCo
 * Font support for many languages https://fonts.google.com/noto/specimen/Noto+Sans/glyphs
 * Display Rotation
 * Periodic full-refresh (keeps E-Ink display clean)
+* Configurable aux button (ThinkNode M1)
+* GPS Extra applet: Plus Code and Maidenhead locator
+* Periodic zero-hop GPS beacon
 
 ## Supported Devices
 
@@ -46,6 +49,22 @@ Place the device into firmware download mode:
 * Release the `BOOT` / `PRG` button
 
 Then visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</a>, select "Custom Firmware", and upload the `.bin` file.
+
+## Aux Button
+
+The second hardware button can do more than hold the front light on. *System > Aux Button* offers preset pairs of actions, one for a short press and one for a long press: front light, previous applet, focused tile, menu, or send an advert. The same page sets how long a long press has to be held.
+
+Wired on the ThinkNode M1 for now.
+
+## GPS Beacon
+
+Periodically re-adverts your position to nodes within direct range, so companions see you move without loading the mesh.
+
+* Zero-hop only: neighbours receive it, repeaters do not forward it
+* Sends once you have moved far enough, and now and then when you have not. Distance and both intervals are set in *System > Beacon*
+* Stops after the duration you choose, and on reboot
+* Needs a GPS fix, and location sharing enabled in the phone app
+* A flag in the title bar shows it is running. Hollow: armed, but waiting for a usable fix
 
 ## Planned Features
 * DIY builds (ProMicro or T114 + WeAct)

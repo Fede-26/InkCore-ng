@@ -316,6 +316,7 @@ void InkCore::MenuApplet::execute(MenuItem item)
 
     case ADVERT:
         the_mesh.advert();
+        GPSBeacon::getInstance()->deferNext();
         break;
 
     case TOGGLE_METRIC_UNITS:
@@ -338,6 +339,37 @@ void InkCore::MenuApplet::execute(MenuItem item)
     case CYCLE_AUX_HOLD_TIME:
         settings->auxButton.longPressMs = Inputs::ButtonActions::nextHoldTime(settings->auxButton.longPressMs);
         Inputs::ButtonActions::getInstance()->applySettings();
+        savePending = true;
+        break;
+
+    case TOGGLE_BEACON: {
+        GPSBeacon *beacon = GPSBeacon::getInstance();
+        if (beacon->isArmed())
+            beacon->disarm();
+        else
+            beacon->arm();
+        // Note: savePending not applicable. Whether the beacon runs is deliberately never saved
+        break;
+    }
+
+    case CYCLE_BEACON_DISTANCE:
+        settings->beacon.thresholdMeters =
+            GPSBeacon::nextValue(GPSBeacon::Setting::THRESHOLD_M, settings->beacon.thresholdMeters);
+        savePending = true;
+        break;
+
+    case CYCLE_BEACON_MOVING:
+        settings->beacon.movingMinutes = GPSBeacon::nextValue(GPSBeacon::Setting::MOVING_MIN, settings->beacon.movingMinutes);
+        savePending = true;
+        break;
+
+    case CYCLE_BEACON_STILL:
+        settings->beacon.stillMinutes = GPSBeacon::nextValue(GPSBeacon::Setting::STILL_MIN, settings->beacon.stillMinutes);
+        savePending = true;
+        break;
+
+    case CYCLE_BEACON_DURATION:
+        settings->beacon.durationHours = GPSBeacon::nextValue(GPSBeacon::Setting::DURATION_H, settings->beacon.durationHours);
         savePending = true;
         break;
 
@@ -390,6 +422,10 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         if (Inputs::ButtonActions::getInstance()->isAttached())
             items.push_back(MenuItem(STR_AUXBUTTON, MenuPage::AUX_BUTTON));
 
+        // Optional: gps beacon
+        if (GPSBeacon::getInstance()->hasHardware())
+            items.push_back(MenuItem(STR_BEACON, MenuPage::BEACON));
+
         items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
@@ -437,6 +473,11 @@ void InkCore::MenuApplet::showPage(MenuPage page)
 
     case AUX_BUTTON:
         populateAuxButtonPage();
+        items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
+        break;
+
+    case BEACON:
+        populateBeaconPage();
         items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
@@ -727,6 +768,53 @@ void InkCore::MenuApplet::populateAuxButtonPage()
     holdLabel += to_string(settings->auxButton.longPressMs);
     holdLabel += "ms";
     items.push_back(MenuItem(holdLabel.c_str(), MenuAction::CYCLE_AUX_HOLD_TIME, MenuPage::AUX_BUTTON));
+}
+
+void InkCore::MenuApplet::populateBeaconPage()
+{
+    assert(items.size() == 0);
+
+    GPSBeacon *beacon = GPSBeacon::getInstance();
+    const Persistence::Settings::Beacon &cfg = settings->beacon;
+
+    // Say what's missing, whether the beacon is running or not: a hollow icon alone doesn't explain itself
+    // Selecting the warning reloads the page, so it doubles as a way to check again
+    const GPSBeacon::Blocker blocker = beacon->blocker();
+    if (blocker != GPSBeacon::Blocker::NONE) {
+        std::string warning = "⚠ ";
+        switch (blocker) {
+        case GPSBeacon::Blocker::LOCATION_POLICY:
+            warning += STR_BEACON_NOSHARE;
+            break;
+        case GPSBeacon::Blocker::GPS_OFF:
+            warning += STR_BEACON_NOGPS;
+            break;
+        default:
+            warning += STR_GNSSNOFIX;
+            break;
+        }
+        items.push_back(MenuItem(warning.c_str(), MenuAction::NO_ACTION, MenuPage::BEACON));
+    }
+
+    // No switching on a beacon which has nothing to transmit: the item isn't there to press
+    // A running beacon keeps its item whatever is wrong, or there'd be no way to switch it off
+    if (blocker == GPSBeacon::Blocker::NONE || beacon->isArmed()) {
+        beaconArmed = beacon->isArmed();
+        items.push_back(MenuItem(STR_BEACON_ACTIVE, MenuAction::TOGGLE_BEACON, MenuPage::BEACON, &beaconArmed));
+    }
+
+    std::string label = STR_BEACON_DISTANCE ": " + to_string(cfg.thresholdMeters) + STR_METERS_ABRV;
+    items.push_back(MenuItem(label.c_str(), MenuAction::CYCLE_BEACON_DISTANCE, MenuPage::BEACON));
+
+    label = STR_BEACON_MOVING ": " + to_string(cfg.movingMinutes) + STR_MINUTES_ABRV;
+    items.push_back(MenuItem(label.c_str(), MenuAction::CYCLE_BEACON_MOVING, MenuPage::BEACON));
+
+    label = STR_BEACON_STILL ": ";
+    label += cfg.stillMinutes ? to_string(cfg.stillMinutes) + STR_MINUTES_ABRV : STR_NEVER;
+    items.push_back(MenuItem(label.c_str(), MenuAction::CYCLE_BEACON_STILL, MenuPage::BEACON));
+
+    label = STR_BEACON_DURATION ": " + to_string(cfg.durationHours) + STR_HOURS_ABRV;
+    items.push_back(MenuItem(label.c_str(), MenuAction::CYCLE_BEACON_DURATION, MenuPage::BEACON));
 }
 
 // Renders the panel shown at the top of the root menu.

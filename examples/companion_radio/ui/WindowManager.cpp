@@ -3,6 +3,7 @@
 #include "./SystemApplet.h"
 
 #include "./Applets/System/BatteryIcon/BatteryIconApplet.h"
+#include "./Applets/System/BeaconIcon/BeaconIconApplet.h"
 #include "./Applets/System/Logo/LogoApplet.h"
 #include "./Applets/System/LowBattery/LowBatteryApplet.h"
 #include "./Applets/System/Menu/MenuApplet.h"
@@ -395,6 +396,7 @@ void InkCore::WindowManager::createSystemApplets()
     /* addSystemApplet("Notification", new NotificationApplet, new Tile); - Mothballed */
     addSystemApplet("BatteryIcon", new BatteryIconApplet, new Tile);
     addSystemApplet("QueueIcon", new QueueIconApplet, new Tile);
+    addSystemApplet("BeaconIcon", new BeaconIconApplet, new Tile);
 
     // Special handling only, via Rendering::renderPlaceholders
     addSystemApplet("Placeholder", new PlaceholderApplet, nullptr);
@@ -464,6 +466,13 @@ void InkCore::WindowManager::placeSystemTiles()
         queueTileWidth + 1;
 
     queueIconApplet->getTile()->setRegion(queueTileX, queueTileY, queueTileWidth, queueTileHeight);
+
+    // BeaconIcon
+    // Sits in its own place whether or not the queue icon is currently showing
+    SystemApplet *beaconIconApplet = ui->getSystemApplet("BeaconIcon");
+    const int16_t beaconTileX = queueTileX - queueTileWidth - (2 * BeaconIconApplet::paddingX);
+
+    beaconIconApplet->getTile()->setRegion(beaconTileX, queueTileY, queueTileWidth, queueTileHeight);
 
     // Note: the tiles of placeholder and menu applets are manipulated specially
     // - menuApplet borrows user tiles
