@@ -77,6 +77,9 @@
 #define STR_GNSSERROR "Fallito"      // State of GNSS hardware: not functioning correctly (no hardware installed?)
 #define STR_GNSSNOFIX "No Fix"       // State of GNSS hardware: searching for position
 #define STR_GNSSFIX "Fix"            // State of GNSS hardware: position known
+#define STR_GNSSEXTINFO "GPS Extra"   // Name of applet which displays info derived from the GNSS position
+#define STR_PLUSCODE "Plus code"           // Open Location Code, a.k.a. Plus Code
+#define STR_MAIDENHEAD "Locator"         // Maidenhead locator, as used by amateur radio
 
 #define STR_NEARBYREPEATERS "Repeater Vicini" // Title of applet. Shows names of repeaters which have a direct connection to
 #define STR_NEARBYREPEATERS_ABRV "Vicini"     // Shorter version of STR_NEARBYREPEATERS, if screen is small
@@ -100,5 +103,6 @@
 #define STR_APPLET_NEARBY "Vicini"                     // Applet menu label. Displays list of nearby repeaters
 #define STR_APPLET_PATHPLOT "Mappa Percorsi"           // Applet menu label. Displays path of received packet on a map
 #define STR_APPLET_GPSINFO "Info GPS"                  // Applet menu label. Display info about GNSS hardware
+#define STR_APPLET_GPSEXTINFO "GPS Extra"           // Applet menu label. Display info derived from the GNSS position
 #define STR_APPLET_NOISEFLOOR "Rumore di Fondo"        // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Posizione Mittente" // Applet menu label. Displays position of message sender

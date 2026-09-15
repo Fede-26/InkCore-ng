@@ -12,7 +12,7 @@ InkCore::GPSInfo::GPSInfo() : OSThread("GPS Info")
 void InkCore::GPSInfo::onForeground()
 {
     // Begin calling runOnce periodically
-    OSThread::setIntervalFromNow(3 * 100UL); // Every three seconds
+    OSThread::setIntervalFromNow(3 * 100UL); // Every three hundred milliseconds
     OSThread::enabled = true;
 }
 

@@ -77,6 +77,9 @@
 #define STR_GNSSERROR "Paneo"           // State of GNSS hardware: not functioning correctly (no hardware installed?)
 #define STR_GNSSNOFIX "Serĉas"          // State of GNSS hardware: searching for position
 #define STR_GNSSFIX "Scias Pozicion"    // State of GNSS hardware: position known
+#define STR_GNSSEXTINFO "GPS Extra"   // Name of applet which displays info derived from the GNSS position
+#define STR_PLUSCODE "Plus-kodo"          // Open Location Code, a.k.a. Plus Code
+#define STR_MAIDENHEAD "Krado"         // Maidenhead locator, as used by amateur radio
 
 #define STR_NEARBYREPEATERS "Proksimaj Ripetiloj" // Title of applet. Shows names of repeaters which have a direct connection to
 #define STR_NEARBYREPEATERS_ABRV "Proksimaj"      // Shorter version of STR_NEARBYREPEATERS, if screen is small
@@ -100,5 +103,6 @@
 #define STR_APPLET_NEARBY "Proksimaj"                // Applet menu label. Displays list of nearby repeaters
 #define STR_APPLET_PATHPLOT "Vojoj"                  // Applet menu label. Displays path of received packet on a map
 #define STR_APPLET_GPSINFO "TLS"                     // Applet menu label. Display info about GNSS hardware
+#define STR_APPLET_GPSEXTINFO "GPS Extra"           // Applet menu label. Display info derived from the GNSS position
 #define STR_APPLET_NOISEFLOOR "Brunivelo"            // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Loko de Sendinto" // Applet menu label. Displays position of message sender

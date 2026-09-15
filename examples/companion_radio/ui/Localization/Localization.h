@@ -28,3 +28,4 @@
 #undef EN
 #undef EO
 #undef DE
+#undef IT
