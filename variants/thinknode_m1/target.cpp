@@ -21,6 +21,7 @@
 
 #include "Fonts/NotoUniMoji16px.h"
 
+#include "Inputs/ButtonActions.h"
 #include "Inputs/TwoButton.h"
 #include "Frontlight.h"
 #include "EInk/GDEY0154D67.h"
@@ -214,8 +215,8 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
   ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, true, false);
-  ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
   ui->addApplet(STR_APPLET_GPSEXTINFO, new InkCore::GPSExtendedInfoApplet, false, false);
+  ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
 
   // Start running the InkCore UI
   ui->begin();
@@ -236,19 +237,9 @@ void inkcore_init(BaseSerialInterface *serial) {
 
   // #1: Aux Button
   // Labeled "Function Button" by manual
-  // Frontlight for display
-  Buzzer *buzzer = Buzzer::getInstance();
+  // Frontlight for display, plus whatever else the user picked in the menu
   buttons->setWiring(1, PIN_BUTTON2);
-  buttons->setTiming(1, 50, 500); // 500ms before latch
-  buttons->setHandlerDown(1, [frontlight]() { frontlight->peek(); });
-  buttons->setHandlerLongPress(1, [ui, buzzer, frontlight]() {
-    if(ui->persistence->settings.optionalFeatures.keyTone) buzzer->peepHigh();
-    frontlight->latch();
-  });
-  buttons->setHandlerShortPress(1, [ui, buzzer, frontlight]() {
-    if(ui->persistence->settings.optionalFeatures.keyTone) buzzer->peep();
-    frontlight->off();
-  });
+  Inputs::ButtonActions::getInstance()->attach(buttons, 1);
 
   // Begin handling button events
   buttons->start();

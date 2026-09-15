@@ -85,6 +85,11 @@ void InkCore::Buzzer::peepHigh()
     play("peep:d=32,o=7,b=240:g");
 }
 
+void InkCore::Buzzer::ping()
+{
+    play("ping:d=32,o=7,b=240:c,e,g");
+}
+
 void InkCore::Buzzer::sweep()
 {
     play("sweep:d=4,o=6,b=200:32e,32g,32b,16c7");

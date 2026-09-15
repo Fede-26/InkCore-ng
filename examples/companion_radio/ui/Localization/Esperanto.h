@@ -57,6 +57,16 @@
 #define STR_24HCLOCK_ABRV "24-horan Tempon" // Way of displaying time using AM/PM
 #define STR_METRIC_UNITS "Metrika"          // Meters and km rather than feet and miles
 
+#define STR_AUXBUTTON "Kroma Butono" // Menu: settings for the aux ("function") button
+#define STR_AUXHOLD "Teno"           // Menu: how long the aux button must be held, for a long press
+#define STR_AUXACT_NONE "Nenio"      // Aux button action: do nothing
+#define STR_AUXACT_LIGHT "Lumo"      // Aux button action: display light on, while button held
+#define STR_AUXACT_LOCK "Fiksa"      // Aux button action: display light on / off, permanently
+#define STR_AUXACT_BACK "Reen"       // Aux button action: show previous applet
+#define STR_AUXACT_TILE "Fokuso"     // Aux button action: change which tile is focused
+#define STR_AUXACT_MENU "Menuo"      // Aux button action: open the menu
+#define STR_AUXACT_ADVERT "Anonco"   // Aux button action: announce our device to mesh
+
 #define STR_RECENTADVERTS "Nomdissendaĵojn"
 
 #define STR_UNKNOWNCHANNEL "Kanalo Nekonata" // MeshCore group channel

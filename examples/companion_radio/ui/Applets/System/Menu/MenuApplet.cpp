@@ -323,6 +323,24 @@ void InkCore::MenuApplet::execute(MenuItem item)
         savePending = true;
         break;
 
+    case SET_AUX_PRESET: {
+        // Cursor isn't the preset index: unavailable presets are left out of the page. The checkbox tells us
+        const uint8_t index = static_cast<uint8_t>(item.checkState - auxPresetSelected);
+        const Inputs::ButtonActions::Preset &p = Inputs::ButtonActions::preset(index);
+
+        settings->auxButton.shortPress = p.shortPress;
+        settings->auxButton.longPress = p.longPress;
+        Inputs::ButtonActions::getInstance()->applySettings();
+        savePending = true;
+        break;
+    }
+
+    case CYCLE_AUX_HOLD_TIME:
+        settings->auxButton.longPressMs = Inputs::ButtonActions::nextHoldTime(settings->auxButton.longPressMs);
+        Inputs::ButtonActions::getInstance()->applySettings();
+        savePending = true;
+        break;
+
     default:
         MESH_DEBUG_PRINTLN("WARN: Action not implemented");
     }
@@ -368,6 +386,10 @@ void InkCore::MenuApplet::showPage(MenuPage page)
                                  &settings->optionalFeatures.keyTone));
 #endif
 
+        // Optional: aux button
+        if (Inputs::ButtonActions::getInstance()->isAttached())
+            items.push_back(MenuItem(STR_AUXBUTTON, MenuPage::AUX_BUTTON));
+
         items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
@@ -410,6 +432,11 @@ void InkCore::MenuApplet::showPage(MenuPage page)
 
     case AUTOSHOW:
         populateAutoshowPage();
+        items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
+        break;
+
+    case AUX_BUTTON:
+        populateAuxButtonPage();
         items.push_back(MenuItem(STR_EXIT, MenuPage::EXIT));
         break;
 
@@ -674,6 +701,32 @@ void InkCore::MenuApplet::populateAutoshowPage()
             items.push_back(MenuItem(name, MenuAction::TOGGLE_AUTOSHOW_APPLET, MenuPage::AUTOSHOW, isActive));
         }
     }
+}
+
+// Dynamically create MenuItem entries for the aux button presets, plus the long press duration
+// A preset pairs an action for short press with one for long press; the checkbox marks the one in use
+void InkCore::MenuApplet::populateAuxButtonPage()
+{
+    assert(items.size() == 0);
+
+    Inputs::ButtonActions *auxButton = Inputs::ButtonActions::getInstance();
+
+    for (uint8_t i = 0; i < Inputs::ButtonActions::PRESET_COUNT; i++) {
+        if (!auxButton->isPresetAvailable(i))
+            continue;
+
+        const Inputs::ButtonActions::Preset &p = Inputs::ButtonActions::preset(i);
+        auxPresetSelected[i] = (p.shortPress == settings->auxButton.shortPress && p.longPress == settings->auxButton.longPress);
+
+        items.push_back(MenuItem(Inputs::ButtonActions::presetLabel(i).c_str(), MenuAction::SET_AUX_PRESET,
+                                 MenuPage::AUX_BUTTON, &auxPresetSelected[i]));
+    }
+
+    std::string holdLabel = STR_AUXHOLD;
+    holdLabel += ": ";
+    holdLabel += to_string(settings->auxButton.longPressMs);
+    holdLabel += "ms";
+    items.push_back(MenuItem(holdLabel.c_str(), MenuAction::CYCLE_AUX_HOLD_TIME, MenuPage::AUX_BUTTON));
 }
 
 // Renders the panel shown at the top of the root menu.

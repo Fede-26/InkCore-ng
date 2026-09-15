@@ -26,6 +26,7 @@ class Buzzer : public OSThread
 
     void peep();
     void peepHigh();
+    void ping(); // Something of ours went out onto the air
     void sweep();
     void kerplop();
     void hello();

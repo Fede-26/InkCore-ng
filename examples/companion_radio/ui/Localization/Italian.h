@@ -57,6 +57,16 @@
 #define STR_24HCLOCK_ABRV "Ora 24H" // 23:00 rather than 11:00PM
 #define STR_METRIC_UNITS "Metrico"  // Meters and km rather than feet and miles
 
+#define STR_AUXBUTTON "Tasto Funzione" // Menu: settings for the aux ("function") button
+#define STR_AUXHOLD "Attesa"           // Menu: how long the aux button must be held, for a long press
+#define STR_AUXACT_NONE "Niente"       // Aux button action: do nothing
+#define STR_AUXACT_LIGHT "Luce"        // Aux button action: display light on, while button held
+#define STR_AUXACT_LOCK "Fissa"        // Aux button action: display light on / off, permanently
+#define STR_AUXACT_BACK "Indietro"     // Aux button action: show previous applet
+#define STR_AUXACT_TILE "Focus"        // Aux button action: change which tile is focused
+#define STR_AUXACT_MENU "Menu"         // Aux button action: open the menu
+#define STR_AUXACT_ADVERT "Advert"     // Aux button action: announce our device to mesh
+
 #define STR_RECENTADVERTS "Adverts Recenti"
 
 #define STR_UNKNOWNCHANNEL "Canale Sconosciuto" // MeshCore group channel

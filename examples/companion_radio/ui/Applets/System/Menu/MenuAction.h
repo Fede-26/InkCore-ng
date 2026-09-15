@@ -33,6 +33,8 @@ enum MenuAction {
     TOGGLE_24H_CLOCK,
     TOGGLE_METRIC_UNITS,
     SET_TIMEZONE,
+    SET_AUX_PRESET,
+    CYCLE_AUX_HOLD_TIME,
 };
 
 } // namespace InkCore
