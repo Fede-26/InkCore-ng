@@ -97,7 +97,6 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_NEARBY, new InkCore::NearbyApplet, true, false, 1);
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
-  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, true, false);
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
 
   // Start running the InkCore UI
