@@ -33,7 +33,7 @@ OSThread::OSThread(const char *_name, uint32_t period) : Thread(NULL, period)
     if (threadCount == MAX_THREADS)
         MESH_DEBUG_PRINTLN("ERROR: Too many OSThreads");
     else
-        MESH_DEBUG_PRINTLN("OSThread Count: %u", threadCount);
+        MESH_DEBUG_PRINTLN("OSThread Count: %u, Name: %s", threadCount, _name);
 #endif
 
     // Set own name
