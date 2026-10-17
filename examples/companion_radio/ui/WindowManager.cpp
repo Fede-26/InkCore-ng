@@ -637,7 +637,7 @@ int32_t InkCore::WindowManager::runOnce()
     }
 
     // To update distances, in case node moves
-    if (lp->isValid()) {
+    if (lp && lp->isValid()) {
         float lat = lp->getLatitude() / 1E6;
         float lon = lp->getLongitude() / 1E6;
 
