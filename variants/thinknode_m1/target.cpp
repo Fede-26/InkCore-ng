@@ -227,7 +227,7 @@ void inkcore_init(BaseSerialInterface *serial) {
 
   // #0: Main User Button
   // Labeled "Page Turn Button" by manual
-  buttons->setWiring(0, PIN_BUTTON1);
+  buttons->setWiring(0, PIN_BUTTON1, true);
   buttons->setTiming(0, 50, 500);
   buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
   buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
@@ -236,7 +236,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   // Labeled "Function Button" by manual
   // Frontlight for display
   Buzzer *buzzer = Buzzer::getInstance();
-  buttons->setWiring(1, PIN_BUTTON2);
+  buttons->setWiring(1, PIN_BUTTON2, true);
   buttons->setTiming(1, 50, 500); // 500ms before latch
   buttons->setHandlerDown(1, [frontlight]() { frontlight->peek(); });
   buttons->setHandlerLongPress(1, [ui, buzzer, frontlight]() {
