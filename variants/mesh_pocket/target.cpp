@@ -85,6 +85,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->persistence->settings.rotation = 3;           // 270 degrees clockwise
   ui->persistence->settings.userTiles.count = 1;    // Two tiles by default, so joystick makes sense
   ui->persistence->settings.userTiles.maxCount = 2; // Two applets side-by-side
+  ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device has built-in battery
 
   // Applets
   ui->addApplet(STR_GROUPCHANNEL " 0", new InkCore::ThreadedMessageApplet(), true, true, 0);
