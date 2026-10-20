@@ -1,4 +1,4 @@
-#include "./GPSInfo.h"
+#include "./GPSInfoApplet.h"
 
 InkCore::GPSInfo::GPSInfo() : OSThread("GPS Info")
 {

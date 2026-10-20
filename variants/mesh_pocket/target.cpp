@@ -12,7 +12,7 @@
 #include "Applets/User/AllMessage/AllMessageApplet.h"
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
 #include "Applets/User/Advert/AdvertApplet.h"
-#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/GPSInfo/GPSInfoApplet.h"
 #include "Applets/User/Nearby/NearbyApplet.h"
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
