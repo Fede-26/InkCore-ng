@@ -4,7 +4,7 @@
 
 InkCore::LogoApplet::LogoApplet() : OSThread("LogoApplet")
 {
-    OSThread::setIntervalFromNow(8 * 1000UL);
+    OSThread::setIntervalFromNow(4 * 1000UL);
     OSThread::enabled = true;
 
     fontTitle = fontMedium;
