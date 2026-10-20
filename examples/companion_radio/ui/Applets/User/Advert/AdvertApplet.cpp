@@ -15,19 +15,20 @@ void InkCore::AdvertApplet::onRender()
         // Print the advert
         AdvertObservation ao = records.at(i);
         std::string text;
-        text += getTimeString(ao.timestamp);
-        text += ": ";
+        std::string timeString = getTimeString(ao.timestamp);
+        if (!timeString.empty()) {
+            text += getTimeString(ao.timestamp);
+            text += ": ";
+        }
         text += ao.name;
         printAt(0, cursorY, text);
 
         // Move the cursor down
         cursorY += getLineHeight();
 
-        // If cursor is below bottom of screen, stop looping and prune the list
-        if (cursorY > height()) {
-            records.resize(i + 1); // (+1 because i is an index and resize takes a count)
+        // If cursor is below bottom of screen, stop looping
+        if (cursorY > height())
             break;
-        }
     }
 }
 
@@ -45,5 +46,14 @@ void InkCore::AdvertApplet::onAdvert(ContactInfo &contact)
     // Suggest that our applet becomes foreground, if permitted
     requestAutoshow();
 
-    // We will prune the list in onRender
+    // Need to prune list here
+    // Previously we were pruning in onRender, which would consume more and more memory if the applet wasn't rendered
+
+    setFont(fontMedium); // So that we can get line height. A bit silly to call outside render..
+    uint16_t lineHeight = getLineHeight();
+    uint16_t displayHeight = ui->height(); // Keep enough records to fill display height. We don't know applet height until render
+    uint32_t maxLines = displayHeight / lineHeight;
+
+    if (records.size() > maxLines)
+        records.resize(maxLines); // (+1 because i is an index and resize takes a count)
 }
