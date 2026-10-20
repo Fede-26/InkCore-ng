@@ -51,6 +51,7 @@ class WindowManager : public OSThread
     void createSystemApplets(); // Instantiate the system applets
     void placeSystemTiles();    // Assign manual positions to (most) system applets
     void createUserApplets();   // Activate user's selected applets
+    void createDebugApplets();  // Create applets used for debugging
     void createUserTiles();     // Instantiate enough tiles for user's selected layout
     void assignUserAppletsToTiles();
     void placeUserTiles(); // Automatically place tiles, according to user's layout

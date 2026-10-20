@@ -11,6 +11,7 @@
 #include "./Applets/System/QueueIcon/QueueIconApplet.h"
 #include "./Applets/System/SendMessage/SendMessageApplet.h"
 #include "./Applets/System/Timezone/TimezoneApplet.h"
+#include "./Applets/User/DebugStats/DebugStatsApplet.h"
 #include "MapUtils.h"
 #include "MyMesh.h"
 
@@ -71,6 +72,7 @@ void InkCore::WindowManager::begin()
     createSystemApplets();
     placeSystemTiles();
     createUserApplets();
+    createDebugApplets();
     createUserTiles();
     placeUserTiles();
     assignUserAppletsToTiles();
@@ -474,6 +476,7 @@ void InkCore::WindowManager::placeSystemTiles()
 // Called at boot, or after run-time config changes via menu
 // Note: this method does not instantiate the applets;
 // this is done in setupNicheGraphics, when passing to InkCore::addApplet
+// (apart from debugging applets)
 void InkCore::WindowManager::createUserApplets()
 {
     // Deactivate and remove any no-longer-needed applets
@@ -496,6 +499,15 @@ void InkCore::WindowManager::createUserApplets()
         if (!ui->userApplets.at(i)->isActive() && settings->userApplets.active[i])
             ui->userApplets.at(i)->activate();
     }
+}
+
+// Add applets used for debugging
+// Automatically included if MESH_DEBUG == 1
+void InkCore::WindowManager::createDebugApplets()
+{
+#if defined(MESH_DEBUG) && MESH_DEBUG == 1
+    addApplet("Debug Stats", new DebugStatsApplet, true, false, -1);
+#endif
 }
 
 // Creates the tiles which will host user applets
