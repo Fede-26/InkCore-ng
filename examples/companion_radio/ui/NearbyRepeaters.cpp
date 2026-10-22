@@ -29,18 +29,16 @@ void InkCore::NearbyRepeaters::onPacket(mesh::Packet *packet)
 {
     ContactInfo *contact = NULL;
 
-    // Abort if direct contact
-    // Can't handle yet (not decoded?)
-    if (packet->isRouteDirect())
-        return;
-
     uint8_t hash_size = packet->getPathHashSize();
     uint8_t hash_count = packet->getPathHashCount();
     uint8_t n = 0;
     const uint8_t *path = packet->path;
     uint8_t hash[3] = {0, 0, 0}; // To accommodate up to 3 byte path hashes
 
-    assert(hash_count > 0);
+    // Abort if direct contact
+    // Can't handle yet (not decoded?)
+    if (packet->isRouteDirect() || hash_count == 0)
+        return;
 
     // Burn off all hops except last
     while (hash_count > 1) {
