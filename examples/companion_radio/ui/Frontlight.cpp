@@ -34,7 +34,7 @@ void InkCore::Frontlight::setPin(uint8_t pin, bool activeWhen)
 // Ensures the frontlight is off
 void InkCore::Frontlight::onShutdown()
 {
-    if (pin != -1) {
+    if (pin != 0xFF) {
         off();
 #ifdef EXP_PIN_BACKLIGHT
         expander.pinMode(pin, INPUT);
@@ -82,7 +82,7 @@ void InkCore::Frontlight::latch()
 // Suitable for ending both peek and latch
 void InkCore::Frontlight::off()
 {
-    assert(pin != static_cast<uint8_t>(-1));
+    assert(pin != 0xFF);
     write(pin, !logicActive); // Off
     on = false;
     latched = false;
