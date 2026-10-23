@@ -211,6 +211,10 @@ void InkCore::Renderer::render(bool async)
     // then check if this newly displayed applet makes a pending notification redundant
     ui->autoshow();
 
+    // Check whether the battery icon and or message queue icon should be drawn
+    // Considers user prefs and requests from applets
+    ui->updateIcons();
+
     // If an update is justified.
     // We don't know this until after autoshow has run, as new applets may now be in foreground
     if (shouldUpdate()) {
@@ -379,11 +383,6 @@ void InkCore::Renderer::renderSystemApplets()
 
         // Skip if locked by another applet
         if (lockRendering && lockRendering != sa)
-            continue;
-
-        // Don't draw the battery or notifications overtop the menu
-        // Todo: smarter way to handle this
-        if (menu->isForeground() && (sa == battery || sa == queue /*|| sa == notifications*/))
             continue;
 
         assert(sa->getTile());

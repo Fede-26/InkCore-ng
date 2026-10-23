@@ -29,6 +29,9 @@ class MenuApplet : public SystemApplet, public OSThread
     void onJoystickCenter() override;
     void onKey(Inputs::SpecialKey k) override;
 
+    bool wantsBatteryIcon() override { return false; } // Do not draw battery icon overtop our applet
+    bool wantsQueueIcon() override { return false; }   // Do not draw message queue icon overtop our applet
+
     void show(Tile *t); // Open the menu, onto a user tile
     void goBack();      // Up one menu layer
 

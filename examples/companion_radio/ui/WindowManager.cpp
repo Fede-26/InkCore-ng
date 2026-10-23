@@ -336,6 +336,54 @@ void InkCore::WindowManager::autoshow()
     }
 }
 
+// Decides whether the various status icon applets should draw
+// These icons are drawn on-top of one of the tiles, after its applet has rendered
+// An applet may ask request that these icons not be drawn
+// If the requesting applet's tile is underneath the icons, this request will be honest
+// Also, users may optionally disable some of the icons
+void InkCore::WindowManager::updateIcons()
+{
+    SystemApplet *battery = ui->getSystemApplet("BatteryIcon");
+    SystemApplet *queue = ui->getSystemApplet("QueueIcon");
+
+    bool showBattery = settings->optionalFeatures.batteryIcon;
+    bool showQueue = true;
+
+    // Check for user applets which would be covered by icons, and wish to hide them
+    for (Applet *ua : ui->userApplets) {
+        if (!ua->wantsBatteryIcon() && iconsObscure(ua))
+            showBattery = false;
+        if (!ua->wantsQueueIcon() && iconsObscure(ua))
+            showQueue = false;
+    }
+
+    // Check for system applets which would be covered by icons, and wish to hide them
+    for (SystemApplet *sa : ui->systemApplets) {
+        if (!sa->wantsBatteryIcon() && iconsObscure(sa))
+            showBattery = false;
+        if (!sa->wantsQueueIcon() && iconsObscure(sa))
+            showQueue = false;
+    }
+
+    // Show / Hide the battery icon, and update tile positions accordingly
+    if (showBattery && !battery->isForeground()) {
+        battery->bringToForeground();
+        placeSystemTiles(); // Queue icon's tile needs to move leftwards
+    } else if (!showBattery && battery->isForeground()) {
+        battery->sendToBackground();
+        placeSystemTiles(); // Queue icon's tile needs to move rightwards
+    }
+
+    // Show / Hide queue icon
+    if (!showQueue && queue->isForeground())
+        queue->sendToBackground();
+    else if (showQueue && !queue->isForeground())
+        queue->bringToForeground();
+    // Note: we are only *offering* to restore QueueIconApplet here.
+    // It will decide for itself onForeground whether there are still unread messages queued
+    // Hacky, but saves having to pass a bunch of data backwards and forwards between Renderer and WindowManager
+}
+
 // A collection of any user tiles which do not have a valid user applet
 // This can occur in various situations, such as when a user enables fewer applets than their layout has tiles
 // The tiles (and which regions the occupy) are private information of the window manager
@@ -353,6 +401,33 @@ std::vector<InkCore::Tile *> InkCore::WindowManager::getEmptyTiles()
     }
 
     return empty;
+}
+
+// Determine whether an applet would be partly obscured by any icon applets
+// Used to determine whether to honour an applets request to suppress the icons
+bool InkCore::WindowManager::iconsObscure(Applet *a)
+{
+    uint8_t batIndex; // Which tile is below the battery
+
+    switch (settings->userTiles.count) {
+    case 1:
+        batIndex = 0;
+        break;
+    case 2:
+        batIndex = 1; // Rightmost of two
+        break;
+    case 4:
+        batIndex = 1; // Top right of four
+        break;
+    default:
+        assert(false); // Layout not handled
+        break;
+    }
+
+    if (userTiles.at(batIndex) == a->getTile())
+        return true;
+    else
+        return false;
 }
 
 // Complete the configuration of one newly instantiated system applet
@@ -439,7 +514,6 @@ void InkCore::WindowManager::placeSystemTiles()
     batteryIconApplet->getTile()->setRegion(batteryTileX, batteryTileY, batteryTileWidth, batteryTileHeight);
 
     // QueueIcon
-    // Todo: tidy all this
     SystemApplet *queueIconApplet = ui->getSystemApplet("QueueIcon");
     const uint16_t queueHeight = batteryHeight;
     const uint16_t queueWidth = queueHeight * 1.5; // (Aesthetic choice)
@@ -449,17 +523,11 @@ void InkCore::WindowManager::placeSystemTiles()
     uint16_t queueTileWidth;
     uint16_t queueTileHeight;
 
-    if (settings->optionalFeatures.batteryIcon) {
-        queueTileX = batteryTileX - queueWidth - (2 * QueueIconApplet::paddingX);
-        queueTileY = batteryTileY;
-        queueTileWidth = queueWidth;
-        queueTileHeight = batteryTileHeight;
-    } else {
-        queueTileX = ui->width() - queueWidth - (2 * QueueIconApplet::paddingX);
-        queueTileY = batteryTileY;
-        queueTileWidth = queueWidth;
-        queueTileHeight = queueHeight;
-    }
+    // X position of the tile changes to make space for the battery icon
+    queueTileX = (batteryIconApplet->isForeground() ? batteryTileX : ui->width()) - queueWidth - (2 * QueueIconApplet::paddingX);
+    queueTileY = batteryTileY;
+    queueTileWidth = queueWidth;
+    queueTileHeight = batteryTileHeight;
 
     // Make sure icon has even width, for symmetry
     if (queueTileWidth % 2)

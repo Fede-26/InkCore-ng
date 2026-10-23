@@ -51,12 +51,14 @@ class Applet : public U8G2GFX
 
     // Rendering
 
-    void render();                       // Draw the applet
-    bool wantsToRender();                // Check whether applet wants to render
-    bool wantsToAutoshow();              // Check whether applet wants to become foreground
-    EInk::UpdateTypes wantsUpdateType(); // Check which display update type the applet would prefer
-    void updateDimensions();             // Get current size from tile
-    void resetDrawingSpace();            // Makes sure every render starts with same parameters
+    void render();                                   // Draw the applet
+    bool wantsToRender();                            // Check whether applet wants to render
+    bool wantsToAutoshow();                          // Check whether applet wants to become foreground
+    virtual bool wantsBatteryIcon() { return true; } // Check whether applet tolerates battery icon drawn overtop
+    virtual bool wantsQueueIcon() { return true; }   // Check whether applet tolerates message queue icon drawn overotp
+    EInk::UpdateTypes wantsUpdateType();             // Check which display update type the applet would prefer
+    void updateDimensions();                         // Get current size from tile
+    void resetDrawingSpace();                        // Makes sure every render starts with same parameters
 
     // State of the applet
 

@@ -6,6 +6,18 @@ InkCore::QueueIconApplet::QueueIconApplet() : OSThread("QueueIcon")
     OSThread::disable();
 }
 
+void InkCore::QueueIconApplet::onForeground()
+{
+    // Applets can request that queue icon not be drawn
+    // If this happens, QueueIconApplet is sent to background
+    // When the applet no longer requests to hide the queue icon, it is brought back to foreground by WindowManager
+    // Here we are deciding whether we actually want to be foreground
+    // Not an ideal solution, but saves having to pass a bunch of information between WindowManager and Renderer
+
+    if (queueLength == 0)
+        sendToBackground();
+}
+
 void InkCore::QueueIconApplet::onOfflineQueueChange(uint32_t queueLength)
 {
     this->queueLength = queueLength;

@@ -40,6 +40,7 @@ class WindowManager : public OSThread
     // - called during the rendering operation
 
     void autoshow();                     // Show a different applet, to display new info
+    void updateIcons();                  // Decide whether the status icons should be drawn overtop the applets
     std::vector<Tile *> getEmptyTiles(); // Any user tiles without a valid applet
 
   private:
@@ -57,8 +58,9 @@ class WindowManager : public OSThread
     void placeUserTiles(); // Automatically place tiles, according to user's layout
     void refocusTile();    // Ensure focused tile has a valid applet
 
-    int32_t runOnce();        // Periodically check for invalid timestamps / distances
-    void findOrphanApplets(); // Find any applets left-behind when layout changes
+    int32_t runOnce();            // Periodically check for invalid timestamps / distances
+    void findOrphanApplets();     // Find any applets left-behind when layout changes
+    bool iconsObscure(Applet *a); // Would an applet be over-drawn by the icon applets?
 
     std::vector<Tile *> userTiles; // Tiles which can host user applets
 

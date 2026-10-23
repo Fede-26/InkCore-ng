@@ -128,6 +128,7 @@ class UI
     void autoshow();              // Bring an applet to foreground
     void updateAppletSelection(); // Change which applets are active
     void updateLayout();          // Change multiplexing (count, rotation)
+    void updateIcons();           // Change which of the icons (battery, mesasge queue) are shown
 
     // Information passed between components
 

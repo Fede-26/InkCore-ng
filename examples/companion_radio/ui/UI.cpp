@@ -365,6 +365,13 @@ void InkCore::UI::updateLayout()
     windowManager->changeLayout();
 }
 
+// Tell the window manager to check for any applets which do not want icons drawn overtop,
+// and to foreground/background + move tiles accordingly
+void InkCore::UI::updateIcons()
+{
+    windowManager->updateIcons();
+}
+
 // Width of the display, in the context of the current rotation
 uint16_t InkCore::UI::width()
 {
