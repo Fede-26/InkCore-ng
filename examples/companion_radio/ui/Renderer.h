@@ -70,6 +70,7 @@ class Renderer : public OSThread
     void renderUserApplets();
     void renderSystemApplets();
     void renderPlaceholders();
+    void clearAppletFlags();
 
     Drivers::EInk *driver = nullptr; // Interacts with your variants display hardware
     DisplayHealth displayHealth;     // Manages display health by controlling type of update

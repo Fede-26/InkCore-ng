@@ -249,6 +249,7 @@ void InkCore::Renderer::render(bool async)
     // but that's all handled by NicheGraphics::Drivers::EInk
 
     // Tidy up, ready for a new request
+    clearAppletFlags();
     requested = false;
     forced = false;
 }
@@ -430,6 +431,17 @@ void InkCore::Renderer::renderPlaceholders()
     uint32_t stop = millis();
     MESH_DEBUG_PRINTLN("Placeholders took %dms to render", stop - start);
 #endif
+}
+
+// Reset any requests made by applets, ready for next render
+// (A clean up stage)
+void InkCore::Renderer::clearAppletFlags()
+{
+    for (Applet *ua : ui->userApplets)
+        ua->clearFlags();
+
+    for (Applet *sa : ui->systemApplets)
+        sa->clearFlags();
 }
 
 void InkCore::Renderer::invertColor(bool invert)

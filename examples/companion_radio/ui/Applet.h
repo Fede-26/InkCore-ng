@@ -59,6 +59,7 @@ class Applet : public U8G2GFX
     EInk::UpdateTypes wantsUpdateType();             // Check which display update type the applet would prefer
     void updateDimensions();                         // Get current size from tile
     void resetDrawingSpace();                        // Makes sure every render starts with same parameters
+    void clearFlags();                               // Reset requestUpdate, requestAutoshow, etc
 
     // State of the applet
 

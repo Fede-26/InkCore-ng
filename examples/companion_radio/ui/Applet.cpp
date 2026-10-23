@@ -64,12 +64,6 @@ void InkCore::Applet::render()
     assert(assignedTile);                              // Ensure that we have a tile
     assert(assignedTile->getAssignedApplet() == this); // Ensure that we have a reciprocal link with the tile
 
-    // WindowManager::update has now consumed the info about our update request
-    // Clear everything for future requests
-    wantRender = false;                                       // Flag set by requestUpdate
-    wantAutoshow = false;                                     // Flag set by requestAutoShow. May or may not have been honored.
-    wantUpdateType = Drivers::EInk::UpdateTypes::UNSPECIFIED; // Update type we wanted. May on may not have been granted.
-
     updateDimensions();
     resetDrawingSpace();
     onRender(); // Derived applet's drawing takes place here
@@ -138,6 +132,15 @@ void InkCore::Applet::resetDrawingSpace()
     setTextColor(BLACK); // Reset text params
     setCursor(0, 0);
     setFont(fontMedium);
+}
+
+// Called for each applet after a rendering run
+// Flags may or may not have been honored
+void InkCore::Applet::clearFlags()
+{
+    wantRender = false;
+    wantAutoshow = false;
+    wantUpdateType = EInk::UpdateTypes::UNSPECIFIED;
 }
 
 // Tell InkCore::Renderer that we want to render now
@@ -563,8 +566,6 @@ std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
         uint32_t hour = hms / SEC_PER_HOUR;
         uint32_t min = (hms % SEC_PER_HOUR) / SEC_PER_MIN;
 
-        // Todo: add to InkCore::persistence
-        // Format the clock string, either 12 hour or 24 hour
         char clockStr[11];
         if (settings->twentyFourHourTime)
             sprintf(clockStr, "%02u:%02u", hour, min);

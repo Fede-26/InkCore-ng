@@ -315,21 +315,24 @@ void InkCore::WindowManager::autoshow()
     for (uint8_t i = 0; i < ui->userApplets.size(); i++) {
         Applet *a = ui->userApplets.at(i);
         if (a->wantsToAutoshow()                  // Applet wants to become foreground
-            && !a->isForeground()                 // Not yet foreground
             && settings->userApplets.autoshow[i]) // User permits this applet to autoshow
         {
-            Tile *t = userTiles.at(settings->userTiles.focused); // Get focused tile
-            t->getAssignedApplet()->sendToBackground();          // Background whichever applet is already on the tile
-            t->assignApplet(a);                                  // Assign our new applet to tile
-            a->bringToForeground();                              // Foreground our new applet
+            // Applet may *already* be foreground
+            // Still need to break the for loop though to prevent conflicts
+            if (!a->isForeground()) {
+                Tile *t = userTiles.at(settings->userTiles.focused); // Get focused tile
+                t->getAssignedApplet()->sendToBackground();          // Background whichever applet is already on the tile
+                t->assignApplet(a);                                  // Assign our new applet to tile
+                a->bringToForeground();                              // Foreground our new applet
 
-            /* -- Notifications are mothballed --
-            // Check if autoshown applet shows the same information as notification intended to
-            // In this case, we can dismiss the notification before it is shown
-            // Note: we are re-running the approval process. This normally occurs when the notification is initially triggered.
-            if (notificationApplet->isForeground() && !notificationApplet->isApproved())
-                notificationApplet->dismiss();
-            */
+                /* -- Notifications are mothballed --
+                // Check if autoshown applet shows the same information as notification intended to
+                // In this case, we can dismiss the notification before it is shown
+                // Note: we are re-running the approval process. This normally occurs when the notification is initially
+                triggered. if (notificationApplet->isForeground() && !notificationApplet->isApproved())
+                    notificationApplet->dismiss();
+                */
+            }
 
             break; // One autoshow only! Avoid conflicts
         }
