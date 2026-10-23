@@ -655,6 +655,12 @@ void InkCore::MenuApplet::populateAppletPage()
     for (uint8_t i = 0; i < ui->userApplets.size(); i++) {
         const char *name = ui->userApplets.at(i)->name;
         bool *isActive = &(settings->userApplets.active[i]);
+
+        // DebugStatsApplet is automatically added when built with MESH_DEBUG=1
+        // We do not need to activate / deactivate it
+        if (name == "Debug Stats")
+            continue;
+
         items.push_back(MenuItem(name, MenuAction::TOGGLE_APPLET, MenuPage::APPLETS, isActive));
     }
 }

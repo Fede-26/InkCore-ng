@@ -574,7 +574,9 @@ void InkCore::WindowManager::createUserApplets()
 void InkCore::WindowManager::createDebugApplets()
 {
 #if defined(MESH_DEBUG) && MESH_DEBUG == 1
-    addApplet("Debug Stats", new DebugStatsApplet, true, false, -1);
+    DebugStatsApplet *dsa = new DebugStatsApplet();
+    addApplet("Debug Stats", dsa, true, false, -1);
+    dsa->activate();
 #endif
 }
 
