@@ -677,6 +677,12 @@ void InkCore::MenuApplet::populateAutoshowPage()
         if (settings->userApplets.active[i]) {
             const char *name = ui->userApplets.at(i)->name;
             bool *isActive = &(settings->userApplets.autoshow[i]);
+
+            // DebugStatsApplet is only for debugging with MESH_DEBUG=1
+            // We do not need to consider it for autoshow
+            if (name == "Debug Stats")
+                continue;
+
             items.push_back(MenuItem(name, MenuAction::TOGGLE_AUTOSHOW_APPLET, MenuPage::AUTOSHOW, isActive));
         }
     }
