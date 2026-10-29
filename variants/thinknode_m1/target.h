@@ -8,7 +8,7 @@
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/SensorManager.h>
 #include <helpers/sensors/LocationProvider.h>
-#include <helpers/BaseSerialInterface.h>
+#include <helpers/MultiSerialInterface.h>
 
 class ThinkNodeM1SensorManager : public SensorManager {
   bool gps_active = false;
@@ -42,4 +42,4 @@ extern ThinkNodeM1SensorManager sensors;
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
 
-void inkcore_init(BaseSerialInterface *serial);
+void inkcore_init(MultiSerialInterface *interfaceManager);

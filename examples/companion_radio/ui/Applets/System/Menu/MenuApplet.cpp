@@ -18,9 +18,6 @@ InkCore::MenuApplet::MenuApplet() : OSThread("MenuApplet")
     if (settings->optionalMenuItems.frontlight)
         frontlight = Frontlight::getInstance();
 
-    // For disable/enable bluetooth
-    serial = ui->getSerialInterface();
-
     /*
     // Initialize the Canned Message store
     // This is a shared nicheGraphics component
@@ -56,7 +53,7 @@ void InkCore::MenuApplet::onForeground()
     SystemApplet::handleInput = true;
 
     // Update state of toggles
-    bleEnabled = serial->isEnabled();
+    bleEnabled = ui->getSerialInterfaces()->isBluetoothEnabled();
     if (settings->optionalMenuItems.gps)
         gpsEnabled = the_mesh.getNodePrefs()->gps_enabled; // May need to do this the long way... See GPSInfoApplet
     if (settings->optionalMenuItems.frontlight)
@@ -301,10 +298,10 @@ void InkCore::MenuApplet::execute(MenuItem item)
 
     case TOGGLE_BLUETOOTH:
         if (bleEnabled) {
-            serial->disable();
+            ui->getSerialInterfaces()->disableBluetooth();
             bleEnabled = false;
         } else {
-            serial->enable();
+            ui->getSerialInterfaces()->enableBluetooth();
             bleEnabled = true;
         }
         break;

@@ -296,7 +296,7 @@ void setup() {
   the_mesh.applyGpsPrefs();
 #endif
 
-  inkcore_init(&bluetooth_interface);
+  inkcore_init(&interface_manager);
 
   board.onBootComplete();
 }
