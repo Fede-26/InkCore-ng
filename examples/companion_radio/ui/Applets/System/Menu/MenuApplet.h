@@ -96,10 +96,12 @@ class MenuApplet : public SystemApplet, public OSThread
 
     bool invertedColors = false; // Helper to display current state of config.display.displaymode in InkCore options
     bool bleEnabled = true;
+    bool wifiEnabled = false;
     bool gpsEnabled = false;
     bool frontlightEnabled = false; // Whether frontlight is kept on once menu closes
 
     bool savePending = false; // Set when InkCore's settings have been updated in RAM, but not yet saved to flash
+    bool rebootPending = false;
 };
 
 } // namespace InkCore

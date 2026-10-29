@@ -93,6 +93,13 @@
 #define STR_COMPOSEMESSAGE "Scrivi Messaggio"        // When typing a message to send
 #define STR_SELECTRECIPIENT "Seleziona Destinatario" // Choose destination for message
 
+#define STR_WIFIINFO "Wi-Fi"               // Title of WiFi Info applet
+#define STR_WIFISSID "SSID"                // Name of WiFi network
+#define STR_WIFIIP "IP"                    // Local IP address of our device
+#define STR_WIFICONNECTED "Verbunden"      // State of WiFi: connected
+#define STR_WIFIDISCONNECTED "Disconnesso" // State of Wifi: not connected
+#define STR_WIFIDISABLED "Disattivato"     // State of WiFi: hardware disabled by user
+
 #define STR_APPLET_CONTACTMSG "Msg Contatti"           // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Msg Canale"             // Applet menu label. Displays messages from group channel
 #define STR_APPLET_MESSAGES "Messaggi"                 // Applet menu label. Displays all messages
@@ -102,4 +109,5 @@
 #define STR_APPLET_GPSINFO "Info GPS"                  // Applet menu label. Display info about GNSS hardware
 #define STR_APPLET_NOISEFLOOR "Rumore di Fondo"        // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Posizione Mittente" // Applet menu label. Displays position of message sender
-#define STR_APPLET_BATTERYPERCENT "Batteria"           // Applet menu label. Displays SOC of battery.
+#define STR_APPLET_BATTERYPERCENT "Batteria"           // Applet menu label. Displays SOC of battery
+#define STR_APPLET_WIFIINFO "Info Wi-Fi"               // Applet menu label. Displays info about WiFi

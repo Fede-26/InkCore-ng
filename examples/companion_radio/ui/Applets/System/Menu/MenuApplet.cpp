@@ -54,6 +54,9 @@ void InkCore::MenuApplet::onForeground()
 
     // Update state of toggles
     bleEnabled = ui->getSerialInterfaces()->isBluetoothEnabled();
+#ifdef ENABLE_WIFI_INTERFACE
+    wifiEnabled = the_mesh.getNodePrefs()->wifi_enabled;
+#endif
     if (settings->optionalMenuItems.gps)
         gpsEnabled = the_mesh.getNodePrefs()->gps_enabled; // May need to do this the long way... See GPSInfoApplet
     if (settings->optionalMenuItems.frontlight)
@@ -105,7 +108,14 @@ void InkCore::MenuApplet::onBackground()
     // If anything changed, write updated settings to flash
     if (savePending) {
         ui->persistence->save();
+        the_mesh.savePrefs();
         savePending = false;
+    }
+
+    // If we need to reboot to apply a change
+    if (rebootPending) {
+        ui->reboot();
+        // System reboots now
     }
 
     // Need to force an update, as a polite request wouldn't be honored, seeing how we are now in the background
@@ -306,6 +316,14 @@ void InkCore::MenuApplet::execute(MenuItem item)
         }
         break;
 
+#ifdef ENABLE_WIFI_INTERFACE
+    case TOGGLE_WIFI:
+        the_mesh.getNodePrefs()->wifi_enabled = !the_mesh.getNodePrefs()->wifi_enabled;
+        savePending = true;
+        rebootPending = true;
+        break;
+#endif
+
     case SET_TIMEZONE:
         ui->getSystemApplet("TimeZone")->bringToForeground();
         // Note: saved to flash by applet
@@ -354,6 +372,10 @@ void InkCore::MenuApplet::showPage(MenuPage page)
             items.push_back(MenuItem(STR_FRONTLIGHT, MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
 
         items.push_back(MenuItem(STR_BLUETOOTH, MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
+
+#ifdef ENABLE_WIFI_INTERFACE
+        items.push_back(MenuItem(STR_WIFI, MenuAction::TOGGLE_WIFI, MenuPage::EXIT, &wifiEnabled));
+#endif
 
         if (settings->optionalMenuItems.gps)
             items.push_back(MenuItem(STR_GNSS_ABRV, MenuAction::TOGGLE_GPS, MenuPage::EXIT, &gpsEnabled));

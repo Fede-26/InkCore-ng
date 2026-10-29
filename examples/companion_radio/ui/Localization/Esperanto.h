@@ -93,6 +93,13 @@
 #define STR_COMPOSEMESSAGE "Sendi Mesaĝon"      // When typing a message to send
 #define STR_SELECTRECIPIENT "Elekti Ricevonton" // Choose destination for messag
 
+#define STR_WIFIINFO "Vifio"               // Title of WiFi Info applet
+#define STR_WIFISSID "Nomo"                // Name of WiFi network
+#define STR_WIFIIP "IP"                    // Local IP address of our device
+#define STR_WIFICONNECTED "Konektita"      // State of WiFi: connected
+#define STR_WIFIDISCONNECTED "Nekonektita" // State of Wifi: not connected
+#define STR_WIFIDISABLED "Neŝaltita"       // State of WiFi: hardware disabled by user
+
 #define STR_APPLET_CONTACTMSG "Kontaktmesĝoj"        // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Kanalmesaĝoj"         // Applet menu label. Displays messages from group channel
 #define STR_APPLET_MESSAGES "Mesaĝoj"                // Applet menu label. Displays all messages
@@ -102,4 +109,5 @@
 #define STR_APPLET_GPSINFO "TLS"                     // Applet menu label. Display info about GNSS hardware
 #define STR_APPLET_NOISEFLOOR "Brunivelo"            // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Loko de Sendinto" // Applet menu label. Displays position of message sender
-#define STR_APPLET_BATTERYPERCENT "Batterio"         // Applet menu label. Displays SOC of battery.
+#define STR_APPLET_BATTERYPERCENT "Batterio"         // Applet menu label. Displays SOC of battery
+#define STR_APPLET_WIFIINFO "Vifio"                  // Applet menu label. Displays info about WiFi
