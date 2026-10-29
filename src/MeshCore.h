@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+#include <Arduino.h>
 
 #define MAX_HASH_SIZE        8
 #define PUB_KEY_SIZE        32
@@ -90,6 +91,34 @@ public:
   // Called from the example main loops. Lets a board feed its watchdog and
   // run periodic housekeeping. Default no-op.
   virtual void loop() { /* no op */ }
+
+  // Battery voltage lookup table interpolation to obtain a more
+  // precise percentage rather than the old proportional one.
+  // Source:  Gabriele Russo, Meshtastic firmware, 2024/02/06
+  // https://github.com/meshtastic/firmware/blob/c39728e3fb9304fc3b1160ebf14801b3b5f0a213/src/Power.cpp#L399
+
+  #ifndef BATTERY_CURVE
+  #define BATTERY_CURVE {4190, 4050, 3990, 3890, 3800, 3720, 3630, 3530, 3420, 3300, 3100}
+  #endif
+
+  uint8_t getBattPercent() {
+    const uint16_t lut[] = BATTERY_CURVE;
+    const uint8_t lutSize = sizeof(lut) / sizeof(lut[0]);
+    const uint16_t mV = getBattMilliVolts();
+
+    float soc = 0.0;
+    for (int i = 0; i < lutSize; i++) {
+      if (lut[i] <= mV) {
+        if (i == 0)
+          soc = 100.0; // 100% full
+        else // Interpolate
+          soc = (float)100.0 / (lutSize - 1.0) * (lutSize - 1.0 - i + ((float)mV - lut[i]) / (lut[i - 1] - lut[i]));
+        break;
+      }
+    }
+
+    return constrain((int8_t)round(soc), 0, 100);
+  }
 };
 
 /**

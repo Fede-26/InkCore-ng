@@ -25,16 +25,7 @@ int32_t InkCore::BatteryIconApplet::runOnce()
     assert(isActive());
 
     // Get current battery state of charge
-#ifndef BATT_MIN_MILLIVOLTS
-#define BATT_MIN_MILLIVOLTS 3000
-#endif
-#ifndef BATT_MAX_MILLIVOLTS
-#define BATT_MAX_MILLIVOLTS 4200
-#endif
-    const uint32_t minMilliVolts = BATT_MIN_MILLIVOLTS;
-    const uint32_t maxMilliVolts = BATT_MAX_MILLIVOLTS;
-    int32_t rawSoc = ((board.getBattMilliVolts() - minMilliVolts) * 100) / (maxMilliVolts - minMilliVolts);
-    int8_t newSoc = constrain(rawSoc, 0, 100);
+    const uint8_t newSoc = board.getBattPercent();
 
     // Round to the nearest 10%
     const int8_t newSocRounded = max(0, ((newSoc + 5) / 10) * 10);
