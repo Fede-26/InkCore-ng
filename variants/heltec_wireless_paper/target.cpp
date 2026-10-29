@@ -16,6 +16,8 @@
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
 #include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
 
+#include "Fonts/NotoUniMoji16px.h"
+
 #include "Inputs/TwoButton.h"
 
 #include "einkDetect.h"
@@ -114,8 +116,8 @@ void inkcore_init(MultiSerialInterface *interfaceManager) {
 
   // Select fonts
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
-  Applet::fontMedium = AppletFont(u8g2_font_helvR10_te, 5, 16);
-  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
+  Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
 
   // Customize default settings
   ui->persistence->settings.userTiles.maxCount = 2; // How many tiles can the display handle?
