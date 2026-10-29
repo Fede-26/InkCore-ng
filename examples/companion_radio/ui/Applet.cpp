@@ -393,7 +393,8 @@ std::string InkCore::Applet::hexifyNodeNum(NodeNum num)
 
 // Print text, with word wrapping
 // Avoids splitting words in half, instead moving the entire word to a new line wherever possible
-void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text)
+void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text,
+                                   const std::string &delimiters)
 {
     // Place the AdafruitGFX cursor to suit our "top" coord
     setCursor(left, top + currentFont.yAdjust + (getLineHeight() / 2));
@@ -407,9 +408,11 @@ void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, co
     uint16_t wordStart = 0;
     for (uint16_t i = 0; i < text.length(); i++) {
 
-        // Found: end of word (split by spaces or newline)
+        // Found: end of word (split by spaces, newline, etc)
         // Also handles end of string
-        if (text[i] == ' ' || text[i] == '\n' || i == text.length() - 1) {
+        if (delimiters.find(text[i]) != std::string::npos // Usually: space or newline. See delimeters arg.
+            || i == text.length() - 1)                    // End of string
+        {
             // Isolate this word
             uint16_t wordLength = (i - wordStart) + 1; // Plus one. Imagine: "a". End - Start is 0, but length is 1
             std::string word = text.substr(wordStart, wordLength);
