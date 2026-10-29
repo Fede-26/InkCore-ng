@@ -102,3 +102,4 @@
 #define STR_APPLET_GPSINFO "TLS"                     // Applet menu label. Display info about GNSS hardware
 #define STR_APPLET_NOISEFLOOR "Brunivelo"            // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Loko de Sendinto" // Applet menu label. Displays position of message sender
+#define STR_APPLET_BATTERYPERCENT "Batterio"         // Applet menu label. Displays SOC of battery.

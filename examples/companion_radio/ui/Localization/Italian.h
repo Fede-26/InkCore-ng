@@ -102,3 +102,4 @@
 #define STR_APPLET_GPSINFO "Info GPS"                  // Applet menu label. Display info about GNSS hardware
 #define STR_APPLET_NOISEFLOOR "Rumore di Fondo"        // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Posizione Mittente" // Applet menu label. Displays position of message sender
+#define STR_APPLET_BATTERYPERCENT "Batteria"           // Applet menu label. Displays SOC of battery.

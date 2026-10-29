@@ -17,6 +17,7 @@
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
+#include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
 
 #include "Fonts/NotoUniMoji16px.h"
 
@@ -99,6 +100,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, true, false);
 
   // Start running the InkCore UI
   ui->begin();

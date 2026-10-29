@@ -15,6 +15,7 @@
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
+#include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
 
 #include "Inputs/TwoButton.h"
 #include "EInk/DEPG0290BNS800.h"
@@ -119,6 +120,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
   ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, false, false); // Disabled by default
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, false, false);
 
   // Start running the InkCore UI
   ui->begin();
