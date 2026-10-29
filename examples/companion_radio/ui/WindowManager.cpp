@@ -417,7 +417,11 @@ bool InkCore::WindowManager::iconsObscure(Applet *a)
         batIndex = 0;
         break;
     case 2:
-        batIndex = 1; // Rightmost of two
+        // ">", not ">=", because square displays are vertical
+        if (ui->width() > ui->height())
+            batIndex = 1; // Rightmost of two side-by-side
+        else
+            batIndex = 0; // Topmost of two vertical
         break;
     case 4:
         batIndex = 1; // Top right of four
