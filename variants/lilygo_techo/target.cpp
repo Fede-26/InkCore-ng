@@ -18,6 +18,7 @@
 #include "Applets/User/PathPlot/PathPlotApplet.h"
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
 #include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
+#include "Applets/User/Clock/ClockApplet.h"
 
 #include "Fonts/NotoUniMoji16px.h"
 
@@ -118,6 +119,7 @@ void inkcore_init(MultiSerialInterface *interfaceManager) {
   ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, true, false);
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
   ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, false, false);
+  ui->addApplet(STR_APPLET_CLOCK, new InkCore::ClockApplet, false, false);
 
   // Start running the InkCore UI
   ui->begin();

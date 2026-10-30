@@ -111,3 +111,4 @@
 #define STR_APPLET_SENDERLOCATION "Posizione Mittente" // Applet menu label. Displays position of message sender
 #define STR_APPLET_BATTERYPERCENT "Batteria"           // Applet menu label. Displays SOC of battery
 #define STR_APPLET_WIFIINFO "Info Wi-Fi"               // Applet menu label. Displays info about WiFi
+#define STR_APPLET_CLOCK "Uhr"                         // Applet menu label. Displays current time

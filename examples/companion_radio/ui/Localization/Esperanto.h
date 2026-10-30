@@ -111,3 +111,4 @@
 #define STR_APPLET_SENDERLOCATION "Loko de Sendinto" // Applet menu label. Displays position of message sender
 #define STR_APPLET_BATTERYPERCENT "Batterio"         // Applet menu label. Displays SOC of battery
 #define STR_APPLET_WIFIINFO "Vifio"                  // Applet menu label. Displays info about WiFi
+#define STR_APPLET_CLOCK "Horloĝo"                   // Applet menu label. Displays current time
