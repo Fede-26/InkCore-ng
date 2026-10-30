@@ -105,6 +105,7 @@ class Applet : public U8G2GFX
     static AppletFont fontSmall;
     static AppletFont fontMedium;
     static AppletFont fontLarge;
+    static AppletFont fontHuge;
 
     const char *name = nullptr; // Shown in applet selection menu. Also used as an identifier by InkCore::getSystemApplet
 

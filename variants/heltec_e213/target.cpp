@@ -116,6 +116,7 @@ void inkcore_init(MultiSerialInterface *interfaceManager) {
   ui->setSerialInterfaces(interfaceManager);
 
   // Select fonts
+  Applet::fontHuge = AppletFont(u8g2_font_logisoso42_tr, 21, 42);
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
   Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
   Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);

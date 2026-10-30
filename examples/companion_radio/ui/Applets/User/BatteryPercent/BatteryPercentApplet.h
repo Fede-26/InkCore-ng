@@ -25,7 +25,6 @@ class BatteryPercentApplet : public Applet, public OSThread
   private:
     int32_t runOnce() override;
 
-    const AppletFont fontHuge = AppletFont(u8g2_font_logisoso58_tr, 58 / 2, 58);
     float soc = 0; // Battery state of charge
 };
 

@@ -14,6 +14,7 @@ const inline uint32_t SEC_PER_MIN = 60;
 const inline uint32_t SEC_PER_HOUR = 60 * 60;
 const inline uint32_t SEC_PER_DAY = 60 * 60 * 24;
 
+InkCore::AppletFont InkCore::Applet::fontHuge;
 InkCore::AppletFont InkCore::Applet::fontLarge;
 InkCore::AppletFont InkCore::Applet::fontMedium;
 InkCore::AppletFont InkCore::Applet::fontSmall;
