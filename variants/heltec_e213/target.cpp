@@ -140,7 +140,7 @@ void inkcore_init(MultiSerialInterface *interfaceManager) {
   ui->addApplet(STR_APPLET_NEARBY, new InkCore::NearbyApplet, true, false, 1);
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
-  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, false, false); // Disabled by default
+  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfoApplet, false, false); // Disabled by default
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
   ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, false, false);
   ui->addApplet(STR_APPLET_CLOCK, new InkCore::ClockApplet, false, false);

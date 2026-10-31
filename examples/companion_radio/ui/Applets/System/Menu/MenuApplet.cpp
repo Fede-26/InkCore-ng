@@ -58,7 +58,7 @@ void InkCore::MenuApplet::onForeground()
     wifiEnabled = the_mesh.getNodePrefs()->wifi_enabled;
 #endif
     if (settings->optionalMenuItems.gps)
-        gpsEnabled = the_mesh.getNodePrefs()->gps_enabled; // May need to do this the long way... See GPSInfoApplet
+        gpsEnabled = the_mesh.getNodePrefs()->gps_enabled;
     if (settings->optionalMenuItems.frontlight)
         frontlightEnabled = frontlight->isLatched();
 
