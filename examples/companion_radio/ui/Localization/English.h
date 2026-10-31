@@ -43,7 +43,7 @@
 #define STR_SHUTDOWN "Shut Down"     // Power off the device
 #define STR_EXIT "Exit"              // Close the menu
 #define STR_FRONTLIGHT "Front Light" // Light which illuminates the display
-#define STR_WIFI "WiFi"
+#define STR_WIFI "WiFi"              // WiFi, WLAN
 #define STR_GNSS_ABRV "GPS"
 #define STR_MSGTONE_ABRV "Msg Tone" // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Key Tone" // Noise from buzzer when hardware button is pressed
@@ -100,6 +100,8 @@
 #define STR_WIFIDISCONNECTED "Disconnected" // State of Wifi: not connected
 #define STR_WIFIDISABLED "Disabled"         // State of WiFi: hardware disabled by user
 #define STR_WIFIIP "IP"                     // Local IP address of our device
+
+#define STR_CLOCK_UNSET "Clock not set" // Displayed on fullscreen clock applet when time is unknown
 
 #define STR_APPLET_CONTACTMSG "Contact Msg"         // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Channel Msg"         // Applet menu label. Displays messages from group channel

@@ -43,6 +43,7 @@
 #define STR_SHUTDOWN "Malŝalti"     // Power off the device
 #define STR_EXIT "Eliri"            // Close the menu
 #define STR_FRONTLIGHT "Lumo"       // Light which illuminates the display
+#define STR_WIFI "Vifio"            // WiFi, WLAN
 #define STR_GNSS_ABRV "TLS"
 #define STR_MSGTONE_ABRV "Mesaĝtonoj" // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Butontonoj" // Noise from buzzer when hardware button is pressed
@@ -99,6 +100,8 @@
 #define STR_WIFICONNECTED "Konektita"      // State of WiFi: connected
 #define STR_WIFIDISCONNECTED "Nekonektita" // State of Wifi: not connected
 #define STR_WIFIDISABLED "Neŝaltita"       // State of WiFi: hardware disabled by user
+
+#define STR_CLOCK_UNSET "Clock not set" // Displayed on fullscreen clock applet when time is unknown
 
 #define STR_APPLET_CONTACTMSG "Kontaktmesĝoj"        // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Kanalmesaĝoj"         // Applet menu label. Displays messages from group channel

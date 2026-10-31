@@ -43,6 +43,7 @@
 #define STR_SHUTDOWN "Spegni"          // Power off the device
 #define STR_EXIT "Esci"                // Close the menu
 #define STR_FRONTLIGHT "Illuminazione" // Light which illuminates the display
+#define STR_WIFI "WiFi"                // WiFi, WLAN
 #define STR_GNSS_ABRV "GPS"
 #define STR_MSGTONE_ABRV "Tono Msg"   // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Tono Tasto" // Noise from buzzer when hardware button is pressed
@@ -99,6 +100,8 @@
 #define STR_WIFICONNECTED "Verbunden"      // State of WiFi: connected
 #define STR_WIFIDISCONNECTED "Disconnesso" // State of Wifi: not connected
 #define STR_WIFIDISABLED "Disattivato"     // State of WiFi: hardware disabled by user
+
+#define STR_CLOCK_UNSET "L'orologio non è impostato" // Displayed on fullscreen clock applet when time is unknown
 
 #define STR_APPLET_CONTACTMSG "Msg Contatti"           // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Msg Canale"             // Applet menu label. Displays messages from group channel

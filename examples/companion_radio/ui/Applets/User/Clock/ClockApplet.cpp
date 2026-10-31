@@ -14,6 +14,11 @@ void InkCore::ClockApplet::onRender()
 {
     std::string text = getTimeString();
 
+    if (text.empty()) {
+        printAt(X(0.5), Y(0.5), STR_CLOCK_UNSET, CENTER, MIDDLE);
+        return;
+    }
+
     uint16_t textWidth = 0;
     uint16_t textHeight = 0;
 
