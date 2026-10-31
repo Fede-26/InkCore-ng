@@ -75,7 +75,7 @@ void InkCore::DebugStatsApplet::onRender()
     prevStackHighWater = stackHighWater;
 
     std::string stack;
-    stack += "Stack free:";
+    stack += "Stack free: ";
     if (stackOverflow)
         stack += "Overflow!";
     else
