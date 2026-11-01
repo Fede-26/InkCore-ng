@@ -11,6 +11,9 @@ InkCore::LogoApplet::LogoApplet() : OSThread("LogoApplet")
     textLeft = "";
     textRight = "";
     textTitle1 = FIRMWARE_VERSION;
+#if defined(MESH_DEBUG) && MESH_DEBUG == 1
+    textTitle2 = "DEBUG";
+#endif
 
     bringToForeground();
     // This is then drawn with a FULL refresh by Renderer::begin
