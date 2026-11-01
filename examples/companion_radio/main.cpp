@@ -202,17 +202,13 @@ void setup() {
 
 #ifdef BLE_PIN_CODE // 123456 by default
   if (the_mesh.getNodePrefs()->ble_pin == 0) {
-#ifdef DISPLAY_CLASS
-    if (disp != NULL && BLE_PIN_CODE == 123456) {
+    if (BLE_PIN_CODE == 123456) {
       StdRNG rng;
       the_mesh.setBLEPin(rng.nextInt(100000, 999999)); // random pin each session
     } else {
       the_mesh.setBLEPin(BLE_PIN_CODE); // otherwise static pin
     }
-#else
-    the_mesh.setBLEPin(BLE_PIN_CODE); // otherwise static pin
-#endif
-  } else {
+    } else {
     the_mesh.setBLEPin(the_mesh.getNodePrefs()->ble_pin);
   }
 #else
