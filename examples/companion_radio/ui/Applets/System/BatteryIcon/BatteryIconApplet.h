@@ -18,7 +18,7 @@ class BatteryIconApplet : public SystemApplet, public OSThread
     BatteryIconApplet();
 
     void onRender() override;
-    static constexpr uint16_t hatchW = 3;   // Width of background blur to left of battery (depth effect for applet header)
+    static constexpr uint16_t hatchW = 0;   // Width of background blur to left of battery (depth effect for applet header)
     static constexpr uint16_t paddingY = 1; // Width of cleared whitespace above and below battery
 
   private:
