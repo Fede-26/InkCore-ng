@@ -9,13 +9,13 @@ MeshCore-based, BLE-companion firmware for small E-Ink devices.
 ## Features
 * Configurable selection of applets
 * Emoji
-* Font support for many languages https://fonts.google.com/noto/specimen/Noto+Sans/glyphs
+* Font support for [many languages](https://fonts.google.com/noto/specimen/Noto+Sans/glyphs)
 * Display Rotation
 * Periodic full-refresh (keeps E-Ink display clean)
 
 ## Supported Devices
 
-As of v1.16.2:
+As of v1.18.0:
 
 * Elecrow ThinkNode M1
 * Elecrow ThinkNode M5
@@ -45,11 +45,6 @@ Place the device into firmware download mode:
 * Release the `BOOT` / `PRG` button
 
 Then visit <a href="https://flasher.meshcore.io/">https://flasher.meshcore.io/</a>, select "Custom Firmware", and upload the `.bin` file.
-
-## Planned Features
-* DIY builds (ProMicro or T114 + WeAct)
-* UI translation to other languages (PRs open!)
-* Inverted "light-on-dark" color mode
 
 ## License
 InkCore firmware components are released under the GNU General Public License v3.0. Different licenses may apply to some components / dependencies.
