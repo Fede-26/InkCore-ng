@@ -48,6 +48,7 @@ class Renderer : public OSThread
     uint16_t width();
     uint16_t height();
 
+    // Draw all display contents with WHITE and BLACK reversed
     void invertColor(bool invert);
 
   private:
@@ -69,6 +70,7 @@ class Renderer : public OSThread
     void renderUserApplets();
     void renderSystemApplets();
     void renderPlaceholders();
+    void clearAppletFlags();
 
     Drivers::EInk *driver = nullptr; // Interacts with your variants display hardware
     DisplayHealth displayHealth;     // Manages display health by controlling type of update

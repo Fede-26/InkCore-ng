@@ -51,12 +51,15 @@ class Applet : public U8G2GFX
 
     // Rendering
 
-    void render();                       // Draw the applet
-    bool wantsToRender();                // Check whether applet wants to render
-    bool wantsToAutoshow();              // Check whether applet wants to become foreground
-    EInk::UpdateTypes wantsUpdateType(); // Check which display update type the applet would prefer
-    void updateDimensions();             // Get current size from tile
-    void resetDrawingSpace();            // Makes sure every render starts with same parameters
+    void render();                                   // Draw the applet
+    bool wantsToRender();                            // Check whether applet wants to render
+    bool wantsToAutoshow();                          // Check whether applet wants to become foreground
+    virtual bool wantsBatteryIcon() { return true; } // Check whether applet tolerates battery icon drawn overtop
+    virtual bool wantsQueueIcon() { return true; }   // Check whether applet tolerates message queue icon drawn overotp
+    EInk::UpdateTypes wantsUpdateType();             // Check which display update type the applet would prefer
+    void updateDimensions();                         // Get current size from tile
+    void resetDrawingSpace();                        // Makes sure every render starts with same parameters
+    void clearFlags();                               // Reset requestUpdate, requestAutoshow, etc
 
     // State of the applet
 
@@ -102,6 +105,7 @@ class Applet : public U8G2GFX
     static AppletFont fontSmall;
     static AppletFont fontMedium;
     static AppletFont fontLarge;
+    static AppletFont fontHuge;
 
     const char *name = nullptr; // Shown in applet selection menu. Also used as an identifier by InkCore::getSystemApplet
 
@@ -126,8 +130,9 @@ class Applet : public U8G2GFX
     void printAt(int16_t x, int16_t y, const char *text, HorizontalAlignment ha = LEFT, VerticalAlignment va = TOP);
     void printAt(int16_t x, int16_t y, const std::string &text, HorizontalAlignment ha = LEFT, VerticalAlignment va = TOP);
     void printThick(int16_t xCenter, int16_t yCenter, const std::string &text, uint8_t thicknessX,
-                    uint8_t thicknessY);                                                   // Faux bold
-    void printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text); // Per-word line wrapping
+                    uint8_t thicknessY); // Faux bold
+    void printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text,
+                      const std::string &delimiters = " \n"); // Per-word line wrapping
 
     void hatchRegion(int16_t x, int16_t y, uint16_t w, uint16_t h, uint8_t spacing, Color color); // Fill with sparse lines
     void drawHeader(const std::string &text, bool fillBg = false); // Draw the standard applet header

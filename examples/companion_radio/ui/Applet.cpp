@@ -14,6 +14,7 @@ const inline uint32_t SEC_PER_MIN = 60;
 const inline uint32_t SEC_PER_HOUR = 60 * 60;
 const inline uint32_t SEC_PER_DAY = 60 * 60 * 24;
 
+InkCore::AppletFont InkCore::Applet::fontHuge;
 InkCore::AppletFont InkCore::Applet::fontLarge;
 InkCore::AppletFont InkCore::Applet::fontMedium;
 InkCore::AppletFont InkCore::Applet::fontSmall;
@@ -63,12 +64,6 @@ void InkCore::Applet::render()
 {
     assert(assignedTile);                              // Ensure that we have a tile
     assert(assignedTile->getAssignedApplet() == this); // Ensure that we have a reciprocal link with the tile
-
-    // WindowManager::update has now consumed the info about our update request
-    // Clear everything for future requests
-    wantRender = false;                                       // Flag set by requestUpdate
-    wantAutoshow = false;                                     // Flag set by requestAutoShow. May or may not have been honored.
-    wantUpdateType = Drivers::EInk::UpdateTypes::UNSPECIFIED; // Update type we wanted. May on may not have been granted.
 
     updateDimensions();
     resetDrawingSpace();
@@ -138,6 +133,15 @@ void InkCore::Applet::resetDrawingSpace()
     setTextColor(BLACK); // Reset text params
     setCursor(0, 0);
     setFont(fontMedium);
+}
+
+// Called for each applet after a rendering run
+// Flags may or may not have been honored
+void InkCore::Applet::clearFlags()
+{
+    wantRender = false;
+    wantAutoshow = false;
+    wantUpdateType = EInk::UpdateTypes::UNSPECIFIED;
 }
 
 // Tell InkCore::Renderer that we want to render now
@@ -390,7 +394,8 @@ std::string InkCore::Applet::hexifyNodeNum(NodeNum num)
 
 // Print text, with word wrapping
 // Avoids splitting words in half, instead moving the entire word to a new line wherever possible
-void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text)
+void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text,
+                                   const std::string &delimiters)
 {
     // Place the AdafruitGFX cursor to suit our "top" coord
     setCursor(left, top + currentFont.yAdjust + (getLineHeight() / 2));
@@ -404,9 +409,11 @@ void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, co
     uint16_t wordStart = 0;
     for (uint16_t i = 0; i < text.length(); i++) {
 
-        // Found: end of word (split by spaces or newline)
+        // Found: end of word (split by spaces, newline, etc)
         // Also handles end of string
-        if (text[i] == ' ' || text[i] == '\n' || i == text.length() - 1) {
+        if (delimiters.find(text[i]) != std::string::npos // Usually: space or newline. See delimeters arg.
+            || i == text.length() - 1)                    // End of string
+        {
             // Isolate this word
             uint16_t wordLength = (i - wordStart) + 1; // Plus one. Imagine: "a". End - Start is 0, but length is 1
             std::string word = text.substr(wordStart, wordLength);
@@ -563,8 +570,6 @@ std::string InkCore::Applet::getTimeString(uint32_t epochSeconds)
         uint32_t hour = hms / SEC_PER_HOUR;
         uint32_t min = (hms % SEC_PER_HOUR) / SEC_PER_MIN;
 
-        // Todo: add to InkCore::persistence
-        // Format the clock string, either 12 hour or 24 hour
         char clockStr[11];
         if (settings->twentyFourHourTime)
             sprintf(clockStr, "%02u:%02u", hour, min);

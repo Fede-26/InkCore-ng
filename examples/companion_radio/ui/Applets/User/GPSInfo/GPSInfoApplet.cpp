@@ -1,6 +1,6 @@
-#include "./GPSInfo.h"
+#include "./GPSInfoApplet.h"
 
-InkCore::GPSInfo::GPSInfo() : OSThread("GPS Info")
+InkCore::GPSInfoApplet::GPSInfoApplet() : OSThread("GPS Info")
 {
     // Don't start running our thread just yet
     OSThread::disable();
@@ -9,20 +9,20 @@ InkCore::GPSInfo::GPSInfo() : OSThread("GPS Info")
     lp = sensors.getLocationProvider();
 }
 
-void InkCore::GPSInfo::onForeground()
+void InkCore::GPSInfoApplet::onForeground()
 {
     // Begin calling runOnce periodically
-    OSThread::setIntervalFromNow(3 * 100UL); // Every three hundred milliseconds
+    OSThread::setIntervalFromNow(3 * 1000UL); // Every three seconds
     OSThread::enabled = true;
 }
 
-void InkCore::GPSInfo::onBackground()
+void InkCore::GPSInfoApplet::onBackground()
 {
     OSThread::disable();
 }
 
 // Poll GPS. If any values have changed update display
-int32_t InkCore::GPSInfo::runOnce()
+int32_t InkCore::GPSInfoApplet::runOnce()
 {
     uint32_t now = millis();
     bool update = false;
@@ -125,7 +125,7 @@ int32_t InkCore::GPSInfo::runOnce()
     return OSThread::interval; // Same delay before next execution
 }
 
-void InkCore::GPSInfo::onRender()
+void InkCore::GPSInfoApplet::onRender()
 {
     // Applet name, in bar at top of our canvas
     drawHeader(STR_GNSSINFO);
@@ -256,7 +256,7 @@ void InkCore::GPSInfo::onRender()
 }
 
 // From the stock companion radio UI (UITask::getGPSState)
-bool InkCore::GPSInfo::getGPSState()
+bool InkCore::GPSInfoApplet::getGPSState()
 {
     int32_t num = sensors.getNumSettings();
     for (int32_t i = 0; i < num; i++) {

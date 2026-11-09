@@ -134,11 +134,13 @@ void InkCore::PathPlotApplet::onRender()
     std::string headerText;
     headerText += getTimeString(timestamp);
 
-    // If we have name/channel, and spare room to print
-    if (!from.empty()) {
+    // Only draw colon if we had a timestamp, and a sender
+    if (!headerText.empty() && !from.empty())
         headerText += ": ";
+
+    // If we have name/channel
+    if (!from.empty())
         headerText += from; // This will be sender for peer data, or channel for group data
-    }
 
     drawHeader(headerText, true); // True: fill background
 }

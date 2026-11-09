@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+#include <Arduino.h>
 
 #define MAX_HASH_SIZE        8
 #define PUB_KEY_SIZE        32
@@ -64,21 +65,60 @@ public:
   virtual uint8_t getStartupReason() const = 0;
   virtual bool getBootloaderVersion(char* version, size_t max_len) { return false; }
   virtual bool startOTAUpdate(const char* id, char reply[]) { return false; }   // not supported
-  virtual bool setLoRaFemLnaEnabled(bool enable) { return false; }
-  virtual bool canControlLoRaFemLna() const { return false; }
-  virtual bool isLoRaFemLnaEnabled() const { return false; }
-  // Software-selectable external FEM transmit gain. This is not a PA power switch.
-  virtual bool setLoRaFemPaGainEnabled(bool enable) { return false; }
-  virtual bool canControlLoRaFemPaGain() const { return false; }
-  virtual bool isLoRaFemPaGainEnabled() const { return false; }
 
   // Power management interface (boards with power management override these)
+  virtual bool isPwrMgtInitialised() const { return false; }
   virtual bool isExternalPowered() { return false; }
+  // True while a board can identify an active battery-charging source.
+  virtual bool isChargerActive() { return false; }
+
+  // Optional, source-specific power detection. Boards that can distinguish a USB
+  // supply from a solar charger override these; defaults keep every other board
+  // unaffected (the generic CLI prints "n/a" when a capability is absent).
+  virtual bool hasUsbPowerDetect() const { return false; }
+  virtual bool isUsbPowered() { return false; }
+  virtual bool hasSolarChargerDetect() const { return false; }
+  virtual bool isSolarChargerActive() { return false; }
   virtual uint16_t getBootVoltage() { return 0; }
+  virtual bool getWakeLpcompSupported() const { return false; }
   virtual uint32_t getResetReason() const { return 0; }
   virtual const char* getResetReasonString(uint32_t reason) { return "Not available"; }
   virtual uint8_t getShutdownReason() const { return 0; }
   virtual const char* getShutdownReasonString(uint8_t reason) { return "Not available"; }
+
+  virtual bool handleCommand(const char* command, uint32_t sender_timestamp, char* reply) { return false; }
+
+  // Called from the example main loops. Lets a board feed its watchdog and
+  // run periodic housekeeping. Default no-op.
+  virtual void loop() { /* no op */ }
+
+  // Battery voltage lookup table interpolation to obtain a more
+  // precise percentage rather than the old proportional one.
+  // Source:  Gabriele Russo, Meshtastic firmware, 2024/02/06
+  // https://github.com/meshtastic/firmware/blob/c39728e3fb9304fc3b1160ebf14801b3b5f0a213/src/Power.cpp#L399
+
+  #ifndef BATTERY_CURVE
+  #define BATTERY_CURVE {4190, 4050, 3990, 3890, 3800, 3720, 3630, 3530, 3420, 3300, 3100}
+  #endif
+
+  uint8_t getBattPercent() {
+    const uint16_t lut[] = BATTERY_CURVE;
+    const uint8_t lutSize = sizeof(lut) / sizeof(lut[0]);
+    const uint16_t mV = getBattMilliVolts();
+
+    float soc = 0.0;
+    for (int i = 0; i < lutSize; i++) {
+      if (lut[i] <= mV) {
+        if (i == 0)
+          soc = 100.0; // 100% full
+        else // Interpolate
+          soc = (float)100.0 / (lutSize - 1.0) * (lutSize - 1.0 - i + ((float)mV - lut[i]) / (lut[i - 1] - lut[i]));
+        break;
+      }
+    }
+
+    return constrain((int8_t)round(soc), 0, 100);
+  }
 };
 
 /**

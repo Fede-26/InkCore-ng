@@ -9,6 +9,8 @@
 #include "./Tile.h"
 #include "./WindowManager.h"
 
+#include "helpers/MultiSerialInterface.h"
+
 #include <assert.h>
 
 // Get or create the singleton
@@ -45,12 +47,11 @@ void InkCore::UI::setDisplayResilience(uint8_t fastPerFull, float stressMultipli
     renderer->setDisplayResilience(fastPerFull, stressMultiplier);
 }
 
-// Pass MeshCore's serial interface to the InkCore UI
+// Pass MeshCore's serial interfaces to the InkCore UI
 // This object lives in the example's main.cpp, and there doesn't seem to be a more convenient way to get at it
-// We only need it to enable / disable bluetooth
-void InkCore::UI::setSerialInterface(BaseSerialInterface *serial)
+void InkCore::UI::setSerialInterfaces(MultiSerialInterface *serialInterfaceManager)
 {
-    this->serial = serial;
+    this->serialInterfaceManager = serialInterfaceManager;
 }
 
 // Register a user applet with InkCore
@@ -365,6 +366,13 @@ void InkCore::UI::updateLayout()
     windowManager->changeLayout();
 }
 
+// Tell the window manager to check for any applets which do not want icons drawn overtop,
+// and to foreground/background + move tiles accordingly
+void InkCore::UI::updateIcons()
+{
+    windowManager->updateIcons();
+}
+
 // Width of the display, in the context of the current rotation
 uint16_t InkCore::UI::width()
 {
@@ -400,11 +408,11 @@ std::list<InkCore::NodeObservation> InkCore::UI::getNearbyRepeaterObservations()
     return nearbyRepeaters->getList();
 }
 
-// MeshCore's serial interface, created in the example's main.cpp file
-BaseSerialInterface *InkCore::UI::getSerialInterface()
+// MeshCore's various interfaces (bluetooth / wifi etc), created in the example's main.cpp file
+MultiSerialInterface *InkCore::UI::getSerialInterfaces()
 {
-    assert(serial); // Make sure serial was passed during inkcore_init
-    return serial;
+    assert(serialInterfaceManager); // Make sure interfaces wer passed during inkcore_init
+    return serialInterfaceManager;
 }
 
 // Get a system applet by its name

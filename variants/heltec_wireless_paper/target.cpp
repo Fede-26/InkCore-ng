@@ -14,6 +14,11 @@
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
+#include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
+#include "Applets/User/WifiInfo/WifiInfoApplet.h"
+#include "Applets/User/Clock/ClockApplet.h"
+
+#include "Fonts/NotoUniMoji16px.h"
 
 #include "Inputs/TwoButton.h"
 
@@ -57,7 +62,7 @@ mesh::LocalIdentity radio_new_identity() {
   return mesh::LocalIdentity(&rng); // create new random identity
 }
 
-void inkcore_init(BaseSerialInterface *serial) {
+void inkcore_init(MultiSerialInterface *interfaceManager) {
   using namespace InkCore;
 
   // Connect display to power
@@ -108,13 +113,14 @@ void inkcore_init(BaseSerialInterface *serial) {
   else if (displayModel == EInkDetectionResult::E0213A367) // V1.1.1, V1.2
     ui->setDisplayResilience(15, 3);
 
-  // Pass MeshCore's serial interface, from main.cpp
-  ui->setSerialInterface(serial);
+  // Pass MeshCore's interfaces, from main.cpp
+  ui->setSerialInterfaces(interfaceManager);
 
   // Select fonts
+  Applet::fontHuge = AppletFont(u8g2_font_logisoso42_tr, 21, 42);
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
-  Applet::fontMedium = AppletFont(u8g2_font_helvR10_te, 5, 16);
-  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
+  Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
+  Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 12);
 
   // Customize default settings
   ui->persistence->settings.userTiles.maxCount = 2; // How many tiles can the display handle?
@@ -133,6 +139,9 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, false, false);
+  ui->addApplet(STR_APPLET_WIFIINFO, new InkCore::WifiInfoApplet, true, false);
+  ui->addApplet(STR_APPLET_CLOCK, new InkCore::ClockApplet, false, false);
 
   // Start running the InkCore UI
   ui->begin();

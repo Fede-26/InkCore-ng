@@ -3,6 +3,7 @@
 #define PIN_VBAT_READ    8
 #define AREF_VOLTAGE            (3.0)
 #define ADC_MULTIPLIER (2.11F)
+#define BATTERY_CURVE {4100, 4050, 3990, 3890, 3800, 3720, 3630, 3530, 3420, 3300, 3100}
 #define PIN_BUZZER 9
 #define PIN_VEXT_EN_ACTIVE HIGH
 #define PIN_VEXT_EN 46

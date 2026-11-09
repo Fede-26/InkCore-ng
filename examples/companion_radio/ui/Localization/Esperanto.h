@@ -43,6 +43,7 @@
 #define STR_SHUTDOWN "Malŝalti"     // Power off the device
 #define STR_EXIT "Eliri"            // Close the menu
 #define STR_FRONTLIGHT "Lumo"       // Light which illuminates the display
+#define STR_WIFI "Vifio"            // WiFi, WLAN
 #define STR_GNSS_ABRV "TLS"
 #define STR_MSGTONE_ABRV "Mesaĝtonoj" // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Butontonoj" // Noise from buzzer when hardware button is pressed
@@ -118,6 +119,15 @@
 #define STR_COMPOSEMESSAGE "Sendi Mesaĝon"      // When typing a message to send
 #define STR_SELECTRECIPIENT "Elekti Ricevonton" // Choose destination for messag
 
+#define STR_WIFIINFO "Vifio"               // Title of WiFi Info applet
+#define STR_WIFISSID "Nomo"                // Name of WiFi network
+#define STR_WIFIIP "IP"                    // Local IP address of our device
+#define STR_WIFICONNECTED "Konektita"      // State of WiFi: connected
+#define STR_WIFIDISCONNECTED "Nekonektita" // State of Wifi: not connected
+#define STR_WIFIDISABLED "Neŝaltita"       // State of WiFi: hardware disabled by user
+
+#define STR_CLOCK_UNSET "Clock not set" // Displayed on fullscreen clock applet when time is unknown
+
 #define STR_APPLET_CONTACTMSG "Kontaktmesĝoj"        // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Kanalmesaĝoj"         // Applet menu label. Displays messages from group channel
 #define STR_APPLET_MESSAGES "Mesaĝoj"                // Applet menu label. Displays all messages
@@ -128,3 +138,6 @@
 #define STR_APPLET_GPSEXTINFO "GPS Extra"           // Applet menu label. Display info derived from the GNSS position
 #define STR_APPLET_NOISEFLOOR "Brunivelo"            // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Loko de Sendinto" // Applet menu label. Displays position of message sender
+#define STR_APPLET_BATTERYPERCENT "Batterio"         // Applet menu label. Displays SOC of battery
+#define STR_APPLET_WIFIINFO "Vifio"                  // Applet menu label. Displays info about WiFi
+#define STR_APPLET_CLOCK "Horloĝo"                   // Applet menu label. Displays current time

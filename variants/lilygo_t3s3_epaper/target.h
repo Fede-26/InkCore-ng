@@ -7,7 +7,7 @@
 #include <helpers/radiolib/CustomSX1262Wrapper.h>
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/SensorManager.h>
-#include <helpers/BaseSerialInterface.h>
+#include <helpers/MultiSerialInterface.h>
 #ifdef DISPLAY_CLASS
   #include <helpers/ui/SSD1306Display.h>
   #include <helpers/ui/MomentaryButton.h>
@@ -26,5 +26,5 @@ extern SensorManager sensors;
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
 
-void inkcore_init(BaseSerialInterface *serial);
+void inkcore_init(MultiSerialInterface *interfaceManager);
 

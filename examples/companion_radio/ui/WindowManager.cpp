@@ -12,6 +12,7 @@
 #include "./Applets/System/QueueIcon/QueueIconApplet.h"
 #include "./Applets/System/SendMessage/SendMessageApplet.h"
 #include "./Applets/System/Timezone/TimezoneApplet.h"
+#include "./Applets/User/DebugStats/DebugStatsApplet.h"
 #include "MapUtils.h"
 #include "MyMesh.h"
 
@@ -72,6 +73,7 @@ void InkCore::WindowManager::begin()
     createSystemApplets();
     placeSystemTiles();
     createUserApplets();
+    createDebugApplets();
     createUserTiles();
     placeUserTiles();
     assignUserAppletsToTiles();
@@ -314,25 +316,76 @@ void InkCore::WindowManager::autoshow()
     for (uint8_t i = 0; i < ui->userApplets.size(); i++) {
         Applet *a = ui->userApplets.at(i);
         if (a->wantsToAutoshow()                  // Applet wants to become foreground
-            && !a->isForeground()                 // Not yet foreground
             && settings->userApplets.autoshow[i]) // User permits this applet to autoshow
         {
-            Tile *t = userTiles.at(settings->userTiles.focused); // Get focused tile
-            t->getAssignedApplet()->sendToBackground();          // Background whichever applet is already on the tile
-            t->assignApplet(a);                                  // Assign our new applet to tile
-            a->bringToForeground();                              // Foreground our new applet
+            // Applet may *already* be foreground
+            // Still need to break the for loop though to prevent conflicts
+            if (!a->isForeground()) {
+                Tile *t = userTiles.at(settings->userTiles.focused); // Get focused tile
+                t->getAssignedApplet()->sendToBackground();          // Background whichever applet is already on the tile
+                t->assignApplet(a);                                  // Assign our new applet to tile
+                a->bringToForeground();                              // Foreground our new applet
 
-            /* -- Notifications are mothballed --
-            // Check if autoshown applet shows the same information as notification intended to
-            // In this case, we can dismiss the notification before it is shown
-            // Note: we are re-running the approval process. This normally occurs when the notification is initially triggered.
-            if (notificationApplet->isForeground() && !notificationApplet->isApproved())
-                notificationApplet->dismiss();
-            */
+                /* -- Notifications are mothballed --
+                // Check if autoshown applet shows the same information as notification intended to
+                // In this case, we can dismiss the notification before it is shown
+                // Note: we are re-running the approval process. This normally occurs when the notification is initially
+                triggered. if (notificationApplet->isForeground() && !notificationApplet->isApproved())
+                    notificationApplet->dismiss();
+                */
+            }
 
             break; // One autoshow only! Avoid conflicts
         }
     }
+}
+
+// Decides whether the various status icon applets should draw
+// These icons are drawn on-top of one of the tiles, after its applet has rendered
+// An applet may ask request that these icons not be drawn
+// If the requesting applet's tile is underneath the icons, this request will be honest
+// Also, users may optionally disable some of the icons
+void InkCore::WindowManager::updateIcons()
+{
+    SystemApplet *battery = ui->getSystemApplet("BatteryIcon");
+    SystemApplet *queue = ui->getSystemApplet("QueueIcon");
+
+    bool showBattery = settings->optionalFeatures.batteryIcon;
+    bool showQueue = true;
+
+    // Check for user applets which would be covered by icons, and wish to hide them
+    for (Applet *ua : ui->userApplets) {
+        if (!ua->wantsBatteryIcon() && iconsObscure(ua))
+            showBattery = false;
+        if (!ua->wantsQueueIcon() && iconsObscure(ua))
+            showQueue = false;
+    }
+
+    // Check for system applets which would be covered by icons, and wish to hide them
+    for (SystemApplet *sa : ui->systemApplets) {
+        if (!sa->wantsBatteryIcon() && iconsObscure(sa))
+            showBattery = false;
+        if (!sa->wantsQueueIcon() && iconsObscure(sa))
+            showQueue = false;
+    }
+
+    // Show / Hide the battery icon, and update tile positions accordingly
+    if (showBattery && !battery->isForeground()) {
+        battery->bringToForeground();
+        placeSystemTiles(); // Queue icon's tile needs to move leftwards
+    } else if (!showBattery && battery->isForeground()) {
+        battery->sendToBackground();
+        placeSystemTiles(); // Queue icon's tile needs to move rightwards
+    }
+
+    // Show / Hide queue icon
+    if (!showQueue && queue->isForeground())
+        queue->sendToBackground();
+    else if (showQueue && !queue->isForeground())
+        queue->bringToForeground();
+    // Note: we are only *offering* to restore QueueIconApplet here.
+    // It will decide for itself onForeground whether there are still unread messages queued
+    // Hacky, but saves having to pass a bunch of data backwards and forwards between Renderer and WindowManager
 }
 
 // A collection of any user tiles which do not have a valid user applet
@@ -352,6 +405,37 @@ std::vector<InkCore::Tile *> InkCore::WindowManager::getEmptyTiles()
     }
 
     return empty;
+}
+
+// Determine whether an applet would be partly obscured by any icon applets
+// Used to determine whether to honour an applets request to suppress the icons
+bool InkCore::WindowManager::iconsObscure(Applet *a)
+{
+    uint8_t batIndex; // Which tile is below the battery
+
+    switch (settings->userTiles.count) {
+    case 1:
+        batIndex = 0;
+        break;
+    case 2:
+        // ">", not ">=", because square displays are vertical
+        if (ui->width() > ui->height())
+            batIndex = 1; // Rightmost of two side-by-side
+        else
+            batIndex = 0; // Topmost of two vertical
+        break;
+    case 4:
+        batIndex = 1; // Top right of four
+        break;
+    default:
+        assert(false); // Layout not handled
+        break;
+    }
+
+    if (userTiles.at(batIndex) == a->getTile())
+        return true;
+    else
+        return false;
 }
 
 // Complete the configuration of one newly instantiated system applet
@@ -439,7 +523,6 @@ void InkCore::WindowManager::placeSystemTiles()
     batteryIconApplet->getTile()->setRegion(batteryTileX, batteryTileY, batteryTileWidth, batteryTileHeight);
 
     // QueueIcon
-    // Todo: tidy all this
     SystemApplet *queueIconApplet = ui->getSystemApplet("QueueIcon");
     const uint16_t queueHeight = batteryHeight;
     const uint16_t queueWidth = queueHeight * 1.5; // (Aesthetic choice)
@@ -449,17 +532,11 @@ void InkCore::WindowManager::placeSystemTiles()
     uint16_t queueTileWidth;
     uint16_t queueTileHeight;
 
-    if (settings->optionalFeatures.batteryIcon) {
-        queueTileX = batteryTileX - queueWidth - (2 * QueueIconApplet::paddingX);
-        queueTileY = batteryTileY;
-        queueTileWidth = queueWidth;
-        queueTileHeight = batteryTileHeight;
-    } else {
-        queueTileX = ui->width() - queueWidth - (2 * QueueIconApplet::paddingX);
-        queueTileY = batteryTileY;
-        queueTileWidth = queueWidth;
-        queueTileHeight = queueHeight;
-    }
+    // X position of the tile changes to make space for the battery icon
+    queueTileX = (batteryIconApplet->isForeground() ? batteryTileX : ui->width()) - queueWidth - (2 * QueueIconApplet::paddingX);
+    queueTileY = batteryTileY;
+    queueTileWidth = queueWidth;
+    queueTileHeight = batteryTileHeight;
 
     // Make sure icon has even width, for symmetry
     if (queueTileWidth % 2)
@@ -483,6 +560,7 @@ void InkCore::WindowManager::placeSystemTiles()
 // Called at boot, or after run-time config changes via menu
 // Note: this method does not instantiate the applets;
 // this is done in setupNicheGraphics, when passing to InkCore::addApplet
+// (apart from debugging applets)
 void InkCore::WindowManager::createUserApplets()
 {
     // Deactivate and remove any no-longer-needed applets
@@ -505,6 +583,17 @@ void InkCore::WindowManager::createUserApplets()
         if (!ui->userApplets.at(i)->isActive() && settings->userApplets.active[i])
             ui->userApplets.at(i)->activate();
     }
+}
+
+// Add applets used for debugging
+// Automatically included if MESH_DEBUG == 1
+void InkCore::WindowManager::createDebugApplets()
+{
+#if defined(MESH_DEBUG) && MESH_DEBUG == 1
+    DebugStatsApplet *dsa = new DebugStatsApplet();
+    addApplet("Debug Stats", dsa, true, false, -1);
+    dsa->activate();
+#endif
 }
 
 // Creates the tiles which will host user applets
@@ -646,7 +735,7 @@ int32_t InkCore::WindowManager::runOnce()
     }
 
     // To update distances, in case node moves
-    if (lp->isValid()) {
+    if (lp && lp->isValid()) {
         float lat = lp->getLatitude() / 1E6;
         float lon = lp->getLongitude() / 1E6;
 

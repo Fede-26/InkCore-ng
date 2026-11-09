@@ -10,7 +10,7 @@ This is a fork of [InkCore](https://codeberg.org/todd-herbert/InkCore), a MeshCo
 ## Features
 * Configurable selection of applets
 * Emoji
-* Font support for many languages https://fonts.google.com/noto/specimen/Noto+Sans/glyphs
+* Font support for [many languages](https://fonts.google.com/noto/specimen/Noto+Sans/glyphs)
 * Display Rotation
 * Periodic full-refresh (keeps E-Ink display clean)
 * Configurable aux button (ThinkNode M1)
@@ -19,7 +19,7 @@ This is a fork of [InkCore](https://codeberg.org/todd-herbert/InkCore), a MeshCo
 
 ## Supported Devices
 
-As of v1.16.2:
+As of v1.18.0:
 
 * Elecrow ThinkNode M1
 * Elecrow ThinkNode M5
@@ -65,11 +65,6 @@ Periodically re-adverts your position to nodes within direct range, so companion
 * Stops after the duration you choose, and on reboot
 * Needs a GPS fix, and location sharing enabled in the phone app
 * A flag in the title bar shows it is running. Hollow: armed, but waiting for a usable fix
-
-## Planned Features
-* DIY builds (ProMicro or T114 + WeAct)
-* UI translation to other languages (PRs open!)
-* Inverted "light-on-dark" color mode
 
 ## License
 InkCore firmware components are released under the GNU General Public License v3.0. Different licenses may apply to some components / dependencies.

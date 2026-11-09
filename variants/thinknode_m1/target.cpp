@@ -12,12 +12,14 @@
 #include "Applets/User/AllMessage/AllMessageApplet.h"
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
 #include "Applets/User/Advert/AdvertApplet.h"
-#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/GPSInfo/GPSInfoApplet.h"
 #include "Applets/User/GPSExtendedInfo/GPSExtendedInfoApplet.h"
 #include "Applets/User/Nearby/NearbyApplet.h"
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
+#include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
+#include "Applets/User/Clock/ClockApplet.h"
 
 #include "Fonts/NotoUniMoji16px.h"
 
@@ -160,7 +162,7 @@ bool ThinkNodeM1SensorManager::setSettingValue(const char* name, const char* val
   return false;  // not supported
 }
 
-void inkcore_init(BaseSerialInterface *serial) {
+void inkcore_init(MultiSerialInterface *interfaceManager) {
   using namespace InkCore;
 
   // SPI
@@ -184,10 +186,11 @@ void inkcore_init(BaseSerialInterface *serial) {
   // Set how unhealthy additional FAST updates beyond this number are
   ui->setDisplayResilience(10, 2);
 
-  // Pass MeshCore's serial interface, from main.cpp
-  ui->setSerialInterface(serial);
+  // Pass MeshCore's interfaces, from main.cpp
+  ui->setSerialInterfaces(interfaceManager);
 
   // Select fonts
+  Applet::fontHuge = AppletFont(u8g2_font_logisoso42_tr, 21, 42);
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
   // Applet::fontMedium = AppletFont(NotoUniMoji20px, 7, 20);
   Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
@@ -214,9 +217,11 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_NEARBY, new InkCore::NearbyApplet, true, false, 1);
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
-  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, true, false);
+  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfoApplet, true, false);
   ui->addApplet(STR_APPLET_GPSEXTINFO, new InkCore::GPSExtendedInfoApplet, false, false);
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, false, false);
+  ui->addApplet(STR_APPLET_CLOCK, new InkCore::ClockApplet, false, false);
 
   // Start running the InkCore UI
   ui->begin();
@@ -230,7 +235,7 @@ void inkcore_init(BaseSerialInterface *serial) {
 
   // #0: Main User Button
   // Labeled "Page Turn Button" by manual
-  buttons->setWiring(0, PIN_BUTTON1);
+  buttons->setWiring(0, PIN_BUTTON1, true);
   buttons->setTiming(0, 50, 500);
   buttons->setHandlerShortPress(0, [ui]() { ui->shortpress(); });
   buttons->setHandlerLongPress(0, [ui]() { ui->longpress(); });
@@ -238,7 +243,7 @@ void inkcore_init(BaseSerialInterface *serial) {
   // #1: Aux Button
   // Labeled "Function Button" by manual
   // Frontlight for display, plus whatever else the user picked in the menu
-  buttons->setWiring(1, PIN_BUTTON2);
+  buttons->setWiring(1, PIN_BUTTON2, true);
   Inputs::ButtonActions::getInstance()->attach(buttons, 1);
 
   // Begin handling button events

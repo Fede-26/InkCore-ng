@@ -8,7 +8,7 @@
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/ArduinoHelpers.h>
 #include <helpers/sensors/EnvironmentSensorManager.h>
-#include <helpers/BaseSerialInterface.h>
+#include <helpers/MultiSerialInterface.h>
 #ifdef DISPLAY_CLASS
   #if defined(WIO_TRACKER_L1_EINK)
     #include <helpers/ui/GxEPDDisplay.h>
@@ -34,4 +34,4 @@ extern EnvironmentSensorManager sensors;
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
 
-void inkcore_init(BaseSerialInterface *serial);
+void inkcore_init(MultiSerialInterface *interfaceManager);

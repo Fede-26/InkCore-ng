@@ -31,6 +31,9 @@ class MenuApplet : public SystemApplet, public OSThread
     void onJoystickCenter() override;
     void onKey(Inputs::SpecialKey k) override;
 
+    bool wantsBatteryIcon() override { return false; } // Do not draw battery icon overtop our applet
+    bool wantsQueueIcon() override { return false; }   // Do not draw message queue icon overtop our applet
+
     void show(Tile *t); // Open the menu, onto a user tile
     void goBack();      // Up one menu layer
 
@@ -97,6 +100,7 @@ class MenuApplet : public SystemApplet, public OSThread
 
     bool invertedColors = false; // Helper to display current state of config.display.displaymode in InkCore options
     bool bleEnabled = true;
+    bool wifiEnabled = false;
     bool gpsEnabled = false;
     bool frontlightEnabled = false; // Whether frontlight is kept on once menu closes
 
@@ -106,6 +110,7 @@ class MenuApplet : public SystemApplet, public OSThread
     bool beaconArmed = false;
 
     bool savePending = false; // Set when InkCore's settings have been updated in RAM, but not yet saved to flash
+    bool rebootPending = false;
 };
 
 } // namespace InkCore

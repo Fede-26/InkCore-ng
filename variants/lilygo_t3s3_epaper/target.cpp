@@ -14,6 +14,8 @@
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
+#include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
+#include "Applets/User/Clock/ClockApplet.h"
 
 #include "Inputs/TwoButton.h"
 #include "EInk/DEPG0213BNS800.h"
@@ -50,7 +52,7 @@ mesh::LocalIdentity radio_new_identity() {
   return mesh::LocalIdentity(&rng);  // create new random identity
 }
 
-void inkcore_init(BaseSerialInterface *serial) {
+void inkcore_init(MultiSerialInterface *interfaceManager) {
   using namespace InkCore;
 
   // SPI
@@ -76,10 +78,11 @@ void inkcore_init(BaseSerialInterface *serial) {
   // Set how unhealthy additional FAST updates beyond this number are
   ui->setDisplayResilience(15, 1.5);
 
-  // Pass MeshCore's serial interface, from main.cpp
-  ui->setSerialInterface(serial);
+  // Pass MeshCore's interfaces, from main.cpp
+  ui->setSerialInterfaces(interfaceManager);
 
   // Select fonts
+  Applet::fontHuge = AppletFont(u8g2_font_logisoso42_tr, 21, 42);
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
   Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
   Applet::fontSmall = AppletFont(u8g2_font_helvR08_te, 4, 14);
@@ -101,6 +104,8 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, false, false);
+  ui->addApplet(STR_APPLET_CLOCK, new InkCore::ClockApplet, false, false);
 
   // Start running the InkCore UI
   ui->begin();

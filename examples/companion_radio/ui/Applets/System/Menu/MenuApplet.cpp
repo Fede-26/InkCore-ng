@@ -18,9 +18,6 @@ InkCore::MenuApplet::MenuApplet() : OSThread("MenuApplet")
     if (settings->optionalMenuItems.frontlight)
         frontlight = Frontlight::getInstance();
 
-    // For disable/enable bluetooth
-    serial = ui->getSerialInterface();
-
     /*
     // Initialize the Canned Message store
     // This is a shared nicheGraphics component
@@ -56,9 +53,12 @@ void InkCore::MenuApplet::onForeground()
     SystemApplet::handleInput = true;
 
     // Update state of toggles
-    bleEnabled = serial->isEnabled();
+    bleEnabled = ui->getSerialInterfaces()->isBluetoothEnabled();
+#ifdef ENABLE_WIFI_INTERFACE
+    wifiEnabled = the_mesh.getNodePrefs()->wifi_enabled;
+#endif
     if (settings->optionalMenuItems.gps)
-        gpsEnabled = the_mesh.getNodePrefs()->gps_enabled; // May need to do this the long way... See GPSInfoApplet
+        gpsEnabled = the_mesh.getNodePrefs()->gps_enabled;
     if (settings->optionalMenuItems.frontlight)
         frontlightEnabled = frontlight->isLatched();
 
@@ -108,7 +108,14 @@ void InkCore::MenuApplet::onBackground()
     // If anything changed, write updated settings to flash
     if (savePending) {
         ui->persistence->save();
+        the_mesh.savePrefs();
         savePending = false;
+    }
+
+    // If we need to reboot to apply a change
+    if (rebootPending) {
+        ui->reboot();
+        // System reboots now
     }
 
     // Need to force an update, as a polite request wouldn't be honored, seeing how we are now in the background
@@ -301,13 +308,21 @@ void InkCore::MenuApplet::execute(MenuItem item)
 
     case TOGGLE_BLUETOOTH:
         if (bleEnabled) {
-            serial->disable();
+            ui->getSerialInterfaces()->disableBluetooth();
             bleEnabled = false;
         } else {
-            serial->enable();
+            ui->getSerialInterfaces()->enableBluetooth();
             bleEnabled = true;
         }
         break;
+
+#ifdef ENABLE_WIFI_INTERFACE
+    case TOGGLE_WIFI:
+        the_mesh.getNodePrefs()->wifi_enabled = !the_mesh.getNodePrefs()->wifi_enabled;
+        savePending = true;
+        rebootPending = true;
+        break;
+#endif
 
     case SET_TIMEZONE:
         ui->getSystemApplet("TimeZone")->bringToForeground();
@@ -407,6 +422,10 @@ void InkCore::MenuApplet::showPage(MenuPage page)
             items.push_back(MenuItem(STR_FRONTLIGHT, MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
 
         items.push_back(MenuItem(STR_BLUETOOTH, MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
+
+#ifdef ENABLE_WIFI_INTERFACE
+        items.push_back(MenuItem(STR_WIFI, MenuAction::TOGGLE_WIFI, MenuPage::EXIT, &wifiEnabled));
+#endif
 
         if (settings->optionalMenuItems.gps)
             items.push_back(MenuItem(STR_GNSS_ABRV, MenuAction::TOGGLE_GPS, MenuPage::EXIT, &gpsEnabled));
@@ -723,6 +742,12 @@ void InkCore::MenuApplet::populateAppletPage()
     for (uint8_t i = 0; i < ui->userApplets.size(); i++) {
         const char *name = ui->userApplets.at(i)->name;
         bool *isActive = &(settings->userApplets.active[i]);
+
+        // DebugStatsApplet is automatically added when built with MESH_DEBUG=1
+        // We do not need to activate / deactivate it
+        if (name == "Debug Stats")
+            continue;
+
         items.push_back(MenuItem(name, MenuAction::TOGGLE_APPLET, MenuPage::APPLETS, isActive));
     }
 }
@@ -739,6 +764,12 @@ void InkCore::MenuApplet::populateAutoshowPage()
         if (settings->userApplets.active[i]) {
             const char *name = ui->userApplets.at(i)->name;
             bool *isActive = &(settings->userApplets.autoshow[i]);
+
+            // DebugStatsApplet is only for debugging with MESH_DEBUG=1
+            // We do not need to consider it for autoshow
+            if (name == "Debug Stats")
+                continue;
+
             items.push_back(MenuItem(name, MenuAction::TOGGLE_AUTOSHOW_APPLET, MenuPage::AUTOSHOW, isActive));
         }
     }

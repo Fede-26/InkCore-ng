@@ -211,6 +211,10 @@ void InkCore::Renderer::render(bool async)
     // then check if this newly displayed applet makes a pending notification redundant
     ui->autoshow();
 
+    // Check whether the battery icon and or message queue icon should be drawn
+    // Considers user prefs and requests from applets
+    ui->updateIcons();
+
     // If an update is justified.
     // We don't know this until after autoshow has run, as new applets may now be in foreground
     if (shouldUpdate()) {
@@ -245,6 +249,7 @@ void InkCore::Renderer::render(bool async)
     // but that's all handled by NicheGraphics::Drivers::EInk
 
     // Tidy up, ready for a new request
+    clearAppletFlags();
     requested = false;
     forced = false;
 }
@@ -381,11 +386,6 @@ void InkCore::Renderer::renderSystemApplets()
         if (lockRendering && lockRendering != sa)
             continue;
 
-        // Don't draw the battery or notifications overtop the menu
-        // Todo: smarter way to handle this
-        if (menu->isForeground() && (sa == battery || sa == queue /*|| sa == notifications*/))
-            continue;
-
         assert(sa->getTile());
 
 #ifdef MESH_DEBUG
@@ -431,6 +431,17 @@ void InkCore::Renderer::renderPlaceholders()
     uint32_t stop = millis();
     MESH_DEBUG_PRINTLN("Placeholders took %dms to render", stop - start);
 #endif
+}
+
+// Reset any requests made by applets, ready for next render
+// (A clean up stage)
+void InkCore::Renderer::clearAppletFlags()
+{
+    for (Applet *ua : ui->userApplets)
+        ua->clearFlags();
+
+    for (Applet *sa : ui->systemApplets)
+        sa->clearFlags();
 }
 
 void InkCore::Renderer::invertColor(bool invert)

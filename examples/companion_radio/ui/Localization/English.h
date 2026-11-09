@@ -43,6 +43,7 @@
 #define STR_SHUTDOWN "Shut Down"     // Power off the device
 #define STR_EXIT "Exit"              // Close the menu
 #define STR_FRONTLIGHT "Front Light" // Light which illuminates the display
+#define STR_WIFI "WiFi"              // WiFi, WLAN
 #define STR_GNSS_ABRV "GPS"
 #define STR_MSGTONE_ABRV "Msg Tone" // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Key Tone" // Noise from buzzer when hardware button is pressed
@@ -119,6 +120,15 @@
 #define STR_COMPOSEMESSAGE "Compose Message"   // When typing a message to send
 #define STR_SELECTRECIPIENT "Select Recipient" // Choose destination for message
 
+#define STR_WIFIINFO "WiFi Info"            // Title of WiFi Info applet
+#define STR_WIFISSID "SSID"                 // Name of WiFi network
+#define STR_WIFICONNECTED "Connected"       // State of WiFi: connected
+#define STR_WIFIDISCONNECTED "Disconnected" // State of Wifi: not connected
+#define STR_WIFIDISABLED "Disabled"         // State of WiFi: hardware disabled by user
+#define STR_WIFIIP "IP"                     // Local IP address of our device
+
+#define STR_CLOCK_UNSET "Clock not set" // Displayed on fullscreen clock applet when time is unknown
+
 #define STR_APPLET_CONTACTMSG "Contact Msg"         // Applet menu label. Displays messages from contacts
 #define STR_APPLET_CHANNELMSG "Channel Msg"         // Applet menu label. Displays messages from group channel
 #define STR_APPLET_MESSAGES "Messages"              // Applet menu label. Displays all messages
@@ -129,3 +139,6 @@
 #define STR_APPLET_GPSEXTINFO "GPS Extra"           // Applet menu label. Display info derived from the GNSS position
 #define STR_APPLET_NOISEFLOOR "Noise Floor"         // Applet menu label. Displays info about noise floor level
 #define STR_APPLET_SENDERLOCATION "Sender Location" // Applet menu label. Displays position of message sender
+#define STR_APPLET_BATTERYPERCENT "Battery %"       // Applet menu label. Displays SOC of battery
+#define STR_APPLET_WIFIINFO "WiFi Info"             // Applet menu label. Displays info about WiFi
+#define STR_APPLET_CLOCK "Clock"                    // Applet menu label. Displays current time

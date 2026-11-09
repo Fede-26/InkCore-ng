@@ -12,12 +12,14 @@
 #include "Applets/User/AllMessage/AllMessageApplet.h"
 #include "Applets/User/ChannelMessage/ChannelMessageApplet.h"
 #include "Applets/User/Advert/AdvertApplet.h"
-#include "Applets/User/GPSInfo/GPSInfo.h"
+#include "Applets/User/GPSInfo/GPSInfoApplet.h"
 #include "Applets/User/GPSExtendedInfo/GPSExtendedInfoApplet.h"
 #include "Applets/User/Nearby/NearbyApplet.h"
 #include "Applets/User/NoiseFloor/NoiseFloorApplet.h"
 #include "Applets/User/PathPlot/PathPlotApplet.h"
 #include "Applets/User/SenderLocation/SenderLocationApplet.h"
+#include "Applets/User/BatteryPercent/BatteryPercentApplet.h"
+#include "Applets/User/Clock/ClockApplet.h"
 
 #include "Fonts/NotoUniMoji16px.h"
 
@@ -58,7 +60,7 @@ mesh::LocalIdentity radio_new_identity() {
   return mesh::LocalIdentity(&rng);  // create new random identity
 }
 
-void inkcore_init(BaseSerialInterface *serial) {
+void inkcore_init(MultiSerialInterface *interfaceManager) {
   using namespace InkCore;
 
   // SPI
@@ -82,10 +84,11 @@ void inkcore_init(BaseSerialInterface *serial) {
   // Set how unhealthy additional FAST updates beyond this number are
   ui->setDisplayResilience(10, 2);
 
-  // Pass MeshCore's serial interface, from main.cpp
-  ui->setSerialInterface(serial);
+  // Pass MeshCore's interfaces, from main.cpp
+  ui->setSerialInterfaces(interfaceManager);
 
   // Select fonts
+  Applet::fontHuge = AppletFont(u8g2_font_logisoso42_tr, 21, 42);
   Applet::fontLarge = AppletFont(u8g2_font_helvR18_te, 8, 28);
   // Applet::fontMedium = AppletFont(NotoUniMoji20px, 7, 20);
   Applet::fontMedium = AppletFont(NotoUniMoji16px, 5, 16);
@@ -114,9 +117,11 @@ void inkcore_init(BaseSerialInterface *serial) {
   ui->addApplet(STR_APPLET_NEARBY, new InkCore::NearbyApplet, true, false, 1);
   ui->addApplet(STR_APPLET_PATHPLOT, new InkCore::PathPlotApplet, false, false);
   ui->addApplet(STR_APPLET_SENDERLOCATION, new InkCore::SenderLocationApplet, true, false);
-  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfo, true, false);
+  ui->addApplet(STR_APPLET_GPSINFO, new InkCore::GPSInfoApplet, true, false);
   ui->addApplet(STR_APPLET_GPSEXTINFO, new InkCore::GPSExtendedInfoApplet, false, false);
   ui->addApplet(STR_APPLET_NOISEFLOOR, new InkCore::NoiseFloorApplet, true, false);
+  ui->addApplet(STR_APPLET_BATTERYPERCENT, new InkCore::BatteryPercentApplet, false, false);
+  ui->addApplet(STR_APPLET_CLOCK, new InkCore::ClockApplet, false, false);
 
   // Start running the InkCore UI
   ui->begin();

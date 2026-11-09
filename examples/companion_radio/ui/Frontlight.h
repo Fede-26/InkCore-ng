@@ -33,7 +33,7 @@ class Frontlight
 
     void write(uint8_t pin, bool val);
 
-    uint8_t pin = -1;
+    uint8_t pin = 0xFF;
     bool logicActive = HIGH; // Is light active HIGH or active LOW
 
     bool on = false;      // Is light on (either peek or latched)

@@ -6,7 +6,7 @@
 
 // Rate limit for display updates
 // Without this, GPS jitter redraws the screen every poll, and DisplayHealth
-// promotes every tenth redraw to a FULL refresh. Same limit used by GPSInfo
+// promotes every tenth redraw to a FULL refresh. Same limit used by GPSInfoApplet
 static const uint32_t MIN_UPDATE_INTERVAL = 60 * 1000UL;
 
 // How far we need to have moved before a redraw is worth it
@@ -36,7 +36,7 @@ InkCore::GPSExtendedInfoApplet::GPSExtendedInfoApplet() : OSThread("GPS Extended
 void InkCore::GPSExtendedInfoApplet::onForeground()
 {
     // Begin calling runOnce periodically
-    // Our values change slowly, so poll less often than GPSInfo
+    // Our values change slowly, so poll less often than GPSInfoApplet
     OSThread::setIntervalFromNow(10 * 1000UL);
     OSThread::enabled = true;
 }

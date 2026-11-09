@@ -61,6 +61,13 @@ void InkCore::NoiseFloorApplet::onRender()
     // This value is used to prune the vector, in runOnce()
     numPoints = (width() - wLabel - xSpacing) / xSpacing; // Make sure we have enough room to print the label
 
+    // Prune the vector
+    // This is also done in runOnce, but we don't know width() until rendering
+    if (noiseObservations.size() > numPoints) {
+        noiseObservations.resize(numPoints);
+        noiseObservations.shrink_to_fit();
+    }
+
     // Find scale for the graph
     // This scale persists between runs
     static int32_t loudest = noiseObservations.front();

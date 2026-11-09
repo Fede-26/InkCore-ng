@@ -14,7 +14,7 @@ using namespace InkCore;
 static constexpr uint32_t CHECK_INTERVAL_MS = 60 * 1000UL;
 
 // Runs unable to transmit before we admit there's a problem
-// The M5's receiver drops its fix for a moment at a time (see GPSInfo), and the icon shouldn't follow it
+// The M5's receiver drops its fix for a moment at a time (see GPSInfoApplet), and the icon shouldn't follow it
 static constexpr uint8_t BLOCKED_RUNS_ALLOWED = 3;
 
 // Runs with a fix before we trust it

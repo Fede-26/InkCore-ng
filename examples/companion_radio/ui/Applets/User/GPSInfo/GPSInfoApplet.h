@@ -15,10 +15,10 @@
 namespace InkCore
 {
 
-class GPSInfo : public Applet, public OSThread
+class GPSInfoApplet : public Applet, public OSThread
 {
   public:
-    GPSInfo();
+    GPSInfoApplet();
     void onRender() override;
     void onForeground() override;
     void onBackground() override;

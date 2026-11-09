@@ -59,13 +59,12 @@ void InkCore::SenderLocationApplet::onRender()
     headerText += getTimeString(timestamp);
 
     // If we got a time
-    if (!headerText.empty())
+    if (!headerText.empty() && !senderName.empty())
         headerText += ": ";
 
     // If we have name/channel, and spare room to print
-    if (!senderName.empty()) {
+    if (!senderName.empty())
         headerText += senderName; // This will be sender for peer data, or channel for group data
-    }
 
     drawHeader(headerText, true); // True: fill background
 }

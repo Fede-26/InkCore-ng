@@ -50,6 +50,8 @@
 #define ADC_MULTIPLIER          (2.0F)
 #define ADC_RESOLUTION          (12)
 
+#define BATT_CURVE              {4200, 3876, 3826, 3763, 3713, 3660, 3573, 3485, 3422, 3359, 3300}
+
 // Serial interfaces
 #define PIN_SERIAL1_RX          (7)
 #define PIN_SERIAL1_TX          (6)
