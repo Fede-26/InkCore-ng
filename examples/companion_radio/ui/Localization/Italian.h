@@ -122,7 +122,7 @@
 #define STR_WIFIINFO "Wi-Fi"               // Title of WiFi Info applet
 #define STR_WIFISSID "SSID"                // Name of WiFi network
 #define STR_WIFIIP "IP"                    // Local IP address of our device
-#define STR_WIFICONNECTED "Verbunden"      // State of WiFi: connected
+#define STR_WIFICONNECTED "Connesso"       // State of WiFi: connected
 #define STR_WIFIDISCONNECTED "Disconnesso" // State of Wifi: not connected
 #define STR_WIFIDISABLED "Disattivato"     // State of WiFi: hardware disabled by user
 
@@ -140,4 +140,4 @@
 #define STR_APPLET_SENDERLOCATION "Posizione Mittente" // Applet menu label. Displays position of message sender
 #define STR_APPLET_BATTERYPERCENT "Batteria"           // Applet menu label. Displays SOC of battery
 #define STR_APPLET_WIFIINFO "Info Wi-Fi"               // Applet menu label. Displays info about WiFi
-#define STR_APPLET_CLOCK "Uhr"                         // Applet menu label. Displays current time
+#define STR_APPLET_CLOCK "Orologio"                    // Applet menu label. Displays current time
