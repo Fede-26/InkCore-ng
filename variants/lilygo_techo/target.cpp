@@ -99,6 +99,7 @@ void inkcore_init(MultiSerialInterface *interfaceManager) {
   ui->persistence->settings.userTiles.maxCount = 2;              // Two applets side-by-side
   ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device definitely has a battery
   ui->persistence->settings.optionalMenuItems.gps = true; // Device has no hardware switch for gps
+  ui->persistence->settings.optionalMenuItems.frontlight = true; // Until user confirms capacitive touch works on their device by pressing it
 
   // Setup display frontlight controller
   // Note: button is attached further down
