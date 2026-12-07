@@ -14,8 +14,8 @@ InkCore::MenuApplet::MenuApplet() : OSThread("MenuApplet")
     // No timer tasks at boot
     OSThread::disable();
 
-    // If device doesn't have a dedicated frontlight hw button
-    if (settings->optionalMenuItems.frontlight)
+    // Grab reference to the frontlight object, if needed by menu
+    if (settings->optionalMenuItems.frontlight || settings->optionalMenuItems.frontlightBrightness)
         frontlight = Frontlight::getInstance();
 
     /*
@@ -316,6 +316,30 @@ void InkCore::MenuApplet::execute(MenuItem item)
         }
         break;
 
+    case CHANGE_FRONTLIGHT_BRIGHTNESS:
+        assert(settings->frontlightBrightness);
+
+        // Cycle through brightness options
+        settings->frontlightBrightness -= 0.25;
+        if (settings->frontlightBrightness <= 0.0)
+            settings->frontlightBrightness = 1.0;
+
+        savePending = true;
+        frontlight->setBrightness(settings->frontlightBrightness);
+
+        // If frontlight was already on, update the brightness
+        if (frontlight->isLatched())
+            frontlight->latch();
+
+        // If frontlight wasn't on, briefly blink to show the new brightness level
+        else {
+            frontlight->peek();
+            delay(500);
+            frontlight->off();
+        }
+
+        break;
+
 #ifdef ENABLE_WIFI_INTERFACE
     case TOGGLE_WIFI:
         the_mesh.getNodePrefs()->wifi_enabled = !the_mesh.getNodePrefs()->wifi_enabled;
@@ -370,6 +394,11 @@ void InkCore::MenuApplet::showPage(MenuPage page)
         // Optional: frontlight
         if (settings->optionalMenuItems.frontlight)
             items.push_back(MenuItem(STR_FRONTLIGHT, MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
+
+        // Optional: frontlight brightness control
+        if (settings->optionalMenuItems.frontlightBrightness)
+            items.push_back(
+                MenuItem(STR_FRONTLIGHT_BRIGHTNESS, MenuAction::CHANGE_FRONTLIGHT_BRIGHTNESS, MenuPage::SYSTEM_OPTIONS));
 
         items.push_back(MenuItem(STR_BLUETOOTH, MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
 

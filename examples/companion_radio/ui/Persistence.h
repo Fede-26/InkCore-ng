@@ -22,7 +22,7 @@ class Persistence
 
     // Used to invalidate old settings, if needed
     // Version 0 is reserved for testing, and will always load defaults
-    static constexpr uint32_t SETTINGS_VERSION = 3;
+    static constexpr uint32_t SETTINGS_VERSION = 4;
 
     struct Settings {
         struct Meta {
@@ -92,6 +92,9 @@ class Persistence
 
             // Whether to allow user to rotate joystick relative to display
             bool inputRotation = false;
+
+            // Used if frontlight should be dimmed by software
+            bool frontlightBrightness = false;
         } optionalMenuItems;
 
         /* Message persistence is mothballed
@@ -129,6 +132,9 @@ class Persistence
 
         // Kilometers rather than miles
         bool metricUnits = true;
+
+        // Brightness of frontlight, 0.0 to 1.0
+        float frontlightBrightness = 1.0;
     };
 
     void load();

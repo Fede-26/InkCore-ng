@@ -100,11 +100,7 @@ void inkcore_init(MultiSerialInterface *interfaceManager) {
   ui->persistence->settings.optionalFeatures.batteryIcon = true; // Device definitely has a battery
   ui->persistence->settings.optionalMenuItems.gps = true; // Device has no hardware switch for gps
   ui->persistence->settings.optionalMenuItems.frontlight = true; // Until user confirms capacitive touch works on their device by pressing it
-
-  // Setup display frontlight controller
-  // Note: button is attached further down
-  Frontlight *frontlight = Frontlight::getInstance();
-  frontlight->setPin(DISP_BACKLIGHT);
+  ui->persistence->settings.optionalMenuItems.frontlightBrightness = true; // Can use PWM to modify brightness
 
   // Applets
   ui->addApplet(STR_GROUPCHANNEL " 0", new InkCore::ThreadedMessageApplet(), true, true, 0);
@@ -124,6 +120,15 @@ void inkcore_init(MultiSerialInterface *interfaceManager) {
 
   // Start running the InkCore UI
   ui->begin();
+
+  // Front light
+  // -----------
+
+  // Note: button is attached further down
+  Frontlight *frontlight = Frontlight::getInstance();
+  frontlight->setPin(DISP_BACKLIGHT);
+  frontlight->setBrightness(ui->persistence->settings.frontlightBrightness);
+
 
   // Buttons
   // --------------------------
