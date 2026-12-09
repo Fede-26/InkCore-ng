@@ -396,9 +396,12 @@ void InkCore::MenuApplet::showPage(MenuPage page)
             items.push_back(MenuItem(STR_FRONTLIGHT, MenuAction::TOGGLE_FRONTLIGHT, MenuPage::EXIT, &frontlightEnabled));
 
         // Optional: frontlight brightness control
-        if (settings->optionalMenuItems.frontlightBrightness)
-            items.push_back(
-                MenuItem(STR_FRONTLIGHT_BRIGHTNESS, MenuAction::CHANGE_FRONTLIGHT_BRIGHTNESS, MenuPage::SYSTEM_OPTIONS));
+        if (settings->optionalMenuItems.frontlightBrightness) {
+            // Create label which includes the current brightness as a percentage
+            uint8_t percent = settings->frontlightBrightness * 100;
+            std::string label = STR_FRONTLIGHT_BRIGHTNESS ": " + to_string(percent) + "%";
+            items.push_back(MenuItem(label.c_str(), MenuAction::CHANGE_FRONTLIGHT_BRIGHTNESS, MenuPage::SYSTEM_OPTIONS));
+        }
 
         items.push_back(MenuItem(STR_BLUETOOTH, MenuAction::TOGGLE_BLUETOOTH, MenuPage::EXIT, &bleEnabled));
 
