@@ -317,8 +317,6 @@ void InkCore::MenuApplet::execute(MenuItem item)
         break;
 
     case CHANGE_FRONTLIGHT_BRIGHTNESS:
-        assert(settings->frontlightBrightness);
-
         // Cycle through brightness options
         settings->frontlightBrightness -= 0.25;
         if (settings->frontlightBrightness <= 0.0)
