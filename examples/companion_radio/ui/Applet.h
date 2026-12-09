@@ -133,6 +133,8 @@ class Applet : public U8G2GFX
                     uint8_t thicknessY); // Faux bold
     void printWrapped(int16_t left, int16_t top, uint16_t width, const std::string &text,
                       const std::string &delimiters = " \n"); // Per-word line wrapping
+    void printRightWrapped(int16_t right, int16_t top, uint16_t width, const std::string &text,
+                           const std::string &delimiters = " \n"); // Per-word line wrapping, aligned to right edge
 
     void hatchRegion(int16_t x, int16_t y, uint16_t w, uint16_t h, uint8_t spacing, Color color); // Fill with sparse lines
     void drawHeader(const std::string &text, bool fillBg = false); // Draw the standard applet header

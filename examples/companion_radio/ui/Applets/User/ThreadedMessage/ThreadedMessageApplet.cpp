@@ -105,12 +105,8 @@ void InkCore::ThreadedMessageApplet::onRender()
 
         // Print message
         // - if outgoing
-        else {
-            if (getTextWidth(m.text) < width())          // If short,
-                printAt(msgR, bodyT, m.text, RIGHT);     // print right align
-            else                                         // If long,
-                printWrapped(msgL, bodyT, msgW, m.text); // need printWrapped(), which doesn't support right align
-        }
+        else
+            printRightWrapped(msgR, bodyT, msgW, m.text);
 
         // Move cursor up
         // - above message text
