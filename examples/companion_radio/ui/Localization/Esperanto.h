@@ -36,14 +36,15 @@
 #define STR_FORMATTING_1 "Restrukturas."
 #define STR_FORMATTING_2 "Daŭros kelkajn minutojn."
 
-#define STR_NEXTTILE "Kahelo Sekva" // When layout shows multiple applets side-by-side
-#define STR_ADVERT "Nomdissendi"    // Announce our device to mesh
-#define STR_SYSTEM "Sistemo"        // Options which affect device hardware
-#define STR_DISPLAY "Ekrano"        // Options which affet the UI
-#define STR_SHUTDOWN "Malŝalti"     // Power off the device
-#define STR_EXIT "Eliri"            // Close the menu
-#define STR_FRONTLIGHT "Lumo"       // Light which illuminates the display
-#define STR_WIFI "Vifio"            // WiFi, WLAN
+#define STR_NEXTTILE "Kahelo Sekva"        // When layout shows multiple applets side-by-side
+#define STR_ADVERT "Nomdissendi"           // Announce our device to mesh
+#define STR_SYSTEM "Sistemo"               // Options which affect device hardware
+#define STR_DISPLAY "Ekrano"               // Options which affet the UI
+#define STR_SHUTDOWN "Malŝalti"            // Power off the device
+#define STR_EXIT "Eliri"                   // Close the menu
+#define STR_FRONTLIGHT "Lumo"              // Light which illuminates the display
+#define STR_FRONTLIGHT_BRIGHTNESS "Heleco" // Brightness of the light which illuminates the display
+#define STR_WIFI "Vifio"                   // WiFi, WLAN
 #define STR_GNSS_ABRV "TLS"
 #define STR_MSGTONE_ABRV "Mesaĝtonoj" // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Butontonoj" // Noise from buzzer when hardware button is pressed

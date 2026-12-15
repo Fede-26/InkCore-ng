@@ -18,6 +18,7 @@ class Frontlight
   public:
     static Frontlight *getInstance(); // Create or get the singleton instance
     void setPin(uint8_t pin, bool activeWhen = HIGH);
+    void setBrightness(float brightness); // Partially on, using PWM
 
     void onShutdown(); // On device shutdown
 
@@ -32,12 +33,18 @@ class Frontlight
     Frontlight() {} // Constructor made private: force use of getInstance
 
     void write(uint8_t pin, bool val);
+    void write(uint8_t pin, float brightness);
+#ifdef NRF52_PLATFORM
+    void analogWriteReleasePin(uint8_t pin); // Workaround for NRF52 bug
+#endif
 
     uint8_t pin = 0xFF;
     bool logicActive = HIGH; // Is light active HIGH or active LOW
 
-    bool on = false;      // Is light on (either peek or latched)
-    bool latched = false; // Is light latched on
+    bool on = false;        // Is light on (either peek or latched)
+    bool latched = false;   // Is light latched on
+    float brightness = 1.0; // How bright should the light be
+    bool pwm = false;       // Is the light currently using PWM for reduced brightness
 };
 
 } // namespace InkCore

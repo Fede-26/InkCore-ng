@@ -402,7 +402,6 @@ void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, co
 
     // How wide a space character is
     // Used when simulating print, for dimensioning
-    // Works around issues where getTextDimensions() doesn't account for whitespace
     const uint8_t wSp = getUTF8Width(" ");
 
     // Move through our text, character by character
@@ -468,6 +467,101 @@ void InkCore::Applet::printWrapped(int16_t left, int16_t top, uint16_t width, co
             wordStart = i + 1; // New word begins after the newline. Otherwise print will add an *extra* line
         }
     }
+}
+
+// Print text, with word wrapping, right aligned
+// Avoids splitting words in half, instead moving the entire word to a new line wherever possible
+void InkCore::Applet::printRightWrapped(int16_t right, int16_t top, uint16_t width, const std::string &text,
+                                        const std::string &delimiters)
+{
+    // How wide a space character is
+    // Used when simulating print, for dimensioning
+    const uint8_t wSp = getUTF8Width(" ");
+
+    // Move through our text, character by character
+    uint16_t wordStart = 0;
+    std::string pendingChars;
+    int16_t cY = top;
+    for (uint16_t i = 0; i < text.length(); i++) {
+
+        // Found: end of word (split by spaces, newline, etc)
+        // Also handles end of string
+        if (delimiters.find(text[i]) != std::string::npos // Usually: space or newline. See delimeters arg.
+            || i == text.length() - 1)                    // End of string
+        {
+            // Isolate this word
+            uint16_t wordLength = (i - wordStart) + 1; // Plus one. Imagine: "a". End - Start is 0, but length is 1
+            std::string word = text.substr(wordStart, wordLength);
+            wordStart = i + 1; // Next word starts *after* the space
+
+            // If word is terminated by a newline char, don't actually print it.
+            // We'll manually add a new line later
+            if (word.back() == '\n')
+                word.pop_back();
+
+            // Measure the word, in px
+            uint16_t w = getUTF8Width(word.c_str());
+
+            // Word is short
+            if (w < width) {
+                // Word fits on current line
+                uint16_t pcWidth = getUTF8Width(pendingChars.c_str());
+                if (right - pcWidth - w + wSp > right - width) { // Note: + wSp because we will drop any line-ending whitespace
+                    pendingChars += word;
+                }
+
+                // Word doesn't fit on current line
+                else {
+                    // Omit any whitespace up against the right margin
+                    while (pendingChars.back() == ' ')
+                        pendingChars.pop_back();
+
+                    printAt(right, cY, pendingChars, RIGHT); // Print the pending line, without our new word
+
+                    cY += getLineHeight(); // Newline
+                    pendingChars = word;   // Add our new word to the new pending line
+                }
+            }
+
+            // Word is really long
+            // (wider than applet)
+            else {
+                char cstr[] = {0, 0};
+                for (uint16_t c = 0; c < word.length(); c++) {
+                    // Shove next char into a c string
+                    cstr[0] = word[c];
+
+                    // If can fit another character without wrapping
+                    if (getUTF8Width(pendingChars.c_str()) + getUTF8Width(cstr) <= width)
+                        pendingChars += word[c];
+
+                    // If cannot fit another character
+                    else {
+                        printAt(right, cY, pendingChars, RIGHT); // Print the pending line
+
+                        cY += getLineHeight();  // Newline
+                        pendingChars = word[c]; // Add this character to the new pending line
+                    }
+                }
+            }
+        }
+
+        // If word was terminated by a newline char, manually add the new line now
+        if (text[i] == '\n') {
+            printAt(right, cY, pendingChars, RIGHT);
+
+            cY += getLineHeight();
+            pendingChars = "";
+
+            wordStart = i + 1; // New word begins after the newline. Otherwise print will add an *extra* line
+        }
+    }
+
+    // We have now finished iterating the string
+
+    // If we have a partial line still pending, print this now
+    if (!pendingChars.empty())
+        printAt(right, cY, pendingChars, RIGHT);
 }
 
 // Simulate running printWrapped, to determine how tall the block of text will be.

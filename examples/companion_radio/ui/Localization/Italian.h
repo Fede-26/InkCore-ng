@@ -36,14 +36,15 @@
 #define STR_FORMATTING_1 "Formattazione, attendere."
 #define STR_FORMATTING_2 "Può richiedere diversi minuti."
 
-#define STR_NEXTTILE "Prossima scheda" // When layout shows multiple applets side-by-side
-#define STR_ADVERT "Advert"            // Announce our device to mesh
-#define STR_SYSTEM "Sistema"           // Options which affect device hardware
-#define STR_DISPLAY "Display"          // Options which affet the UI
-#define STR_SHUTDOWN "Spegni"          // Power off the device
-#define STR_EXIT "Esci"                // Close the menu
-#define STR_FRONTLIGHT "Illuminazione" // Light which illuminates the display
-#define STR_WIFI "WiFi"                // WiFi, WLAN
+#define STR_NEXTTILE "Prossima scheda"         // When layout shows multiple applets side-by-side
+#define STR_ADVERT "Advert"                    // Announce our device to mesh
+#define STR_SYSTEM "Sistema"                   // Options which affect device hardware
+#define STR_DISPLAY "Display"                  // Options which affet the UI
+#define STR_SHUTDOWN "Spegni"                  // Power off the device
+#define STR_EXIT "Esci"                        // Close the menu
+#define STR_FRONTLIGHT "Illuminazione"         // Light which illuminates the display
+#define STR_FRONTLIGHT_BRIGHTNESS "Luminosità" // Brightness of the light which illuminates the display
+#define STR_WIFI "WiFi"                        // WiFi, WLAN
 #define STR_GNSS_ABRV "GPS"
 #define STR_MSGTONE_ABRV "Tono Msg"   // Noise from buzzer when message is received
 #define STR_KEYTONE_ABRV "Tono Tasto" // Noise from buzzer when hardware button is pressed
