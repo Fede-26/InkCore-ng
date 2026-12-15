@@ -183,5 +183,8 @@ public:
   int findChannelIdx(const mesh::GroupChannel& ch);
   void fixBadContactTimes(uint32_t now_secs);
 
+  virtual void savePrefs() { }
+  virtual void enterCLIRescue() { }
+
   void loop();
 };

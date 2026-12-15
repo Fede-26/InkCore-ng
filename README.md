@@ -19,7 +19,7 @@ This is a fork of [InkCore](https://codeberg.org/todd-herbert/InkCore), a MeshCo
 
 ## Supported Devices
 
-As of v1.18.0:
+As of v1.19.0:
 
 * Elecrow ThinkNode M1
 * Elecrow ThinkNode M5

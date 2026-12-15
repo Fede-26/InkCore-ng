@@ -56,7 +56,7 @@ GPSBeacon::Blocker GPSBeacon::blocker()
     if (the_mesh.getNodePrefs()->advert_loc_policy == ADVERT_LOC_NONE)
         return Blocker::LOCATION_POLICY;
 
-    if (!lp || !lp->isEnabled())
+    if (!lp || !lp->isActive())
         return Blocker::GPS_OFF;
 
     if (!lp->isValid())

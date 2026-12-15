@@ -5,7 +5,7 @@
 # =================
 
 # Define version
-version=1.18.0
+version=1.19.0
 
 # Define devices
 E213=("Heltec_E213_companion_radio_ble" "E213" "ESP32")
